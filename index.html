@@ -92,7 +92,7 @@
   .ans .btn:hover, .ans .btn:focus-visible { color: var(--fg2); }
 
   /* Three previews, each already in its own site's look */
-  .ans .peek { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px var(--pad); min-height: 0; padding: clamp(28px, 4vw, 56px) var(--pad); text-decoration: none; color: inherit; align-items: center; }
+  .ans .peek { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px var(--pad); min-height: 100svh; padding: clamp(28px, 4vw, 56px) var(--pad); text-decoration: none; color: inherit; align-items: center; align-content: center; }
   .ans .peek-k { font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; }
   .ans .peek-k::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
   .ans .peek h2 { line-height: 0.92; margin-bottom: 18px; }
@@ -105,7 +105,7 @@
   .ans .peek-video p { max-width: 40ch; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.45; }
   .ans .peek-video ul { margin: 22px 0 30px; gap: 8px; font-size: 16px; }
   .ans .peek-video h2 { margin-top: 0; }
-  .ans .peek-video { align-items: start; }
+  .ans .peek-video { align-items: start; align-content: center; }
   .ans .peek-video .frame { margin-top: 0; }
   .ans .peek-video ul { margin: 20px 0 32px; gap: 6px; }
   .ans .peek-video h2 em { font-style: normal; color: var(--c1); }
@@ -320,8 +320,20 @@
     if (cur) { ans.classList.remove("in"); await wait(350); }
     wrap.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "pk-" + k; });
     cur = k; ans.classList.add("in");
-    await wait(80);
-    ans.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var top = ans.getBoundingClientRect().top + window.scrollY;
+    if (reduce) { window.scrollTo(0, top); return; }
+    await glide(top, 700);
+    if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top: top, behavior: "smooth" });
+  }
+  function glide(to, ms) {
+    var from = window.scrollY, t0 = performance.now();
+    return new Promise(function (res) {
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+        window.scrollTo(0, from + (to - from) * e);
+        if (p < 1) requestAnimationFrame(step); else res();
+      })(t0);
+    });
   }
   wrap.addEventListener("submit", async function (e) {
     var f = e.target; if (!f.classList.contains("cform")) return; e.preventDefault();
