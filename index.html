@@ -167,8 +167,15 @@
   .ans .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ans .duo figure { margin: 0; }
   .ans .duo .pic { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #ddd; }
-  .ans .duo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
-  .ans .duo figure:hover img { transform: scale(1.03); }
+  .ans .duo img, .ans .duo video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
+  .ans .duo figure:hover img, .ans .duo figure:hover video { transform: scale(1.03); }
+  .ans .credits { grid-column: 1 / -1; overflow: hidden; border-top: 1px solid #111; border-bottom: 1px solid #111; padding: 10px 0; margin-bottom: 8px; white-space: nowrap; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+  .ans .credits-track { display: inline-flex; animation: credits 48s linear infinite; }
+  .ans .credits span { display: inline-flex; align-items: center; padding-right: 0; }
+  .ans .credits i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c1); margin: 0 18px; }
+  .ans .credits i:nth-of-type(3n+2) { background: var(--c3); } .ans .credits i:nth-of-type(3n) { background: var(--c2); }
+  .ans .peek-about:hover .credits-track { animation-play-state: paused; }
+  @keyframes credits { to { transform: translateX(-50%); } }
   .ans .duo figcaption { font-size: 12px; padding: 8px 2px 0; display: flex; justify-content: space-between; gap: 8px; color: #767672; }
   .ans .duo figcaption b { color: #111; font-weight: 600; }
   .ans .peek-contact { background: #141414; color: #fff; --dot: var(--text); }
@@ -194,11 +201,13 @@
     .ans .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ans .sheet { grid-template-columns: minmax(0, 1fr); }
     .ans .cform { justify-self: start; max-width: 100%; }
+    .ans .peek-about .credits { order: -2; }
     .ans .peek-about .duo { order: -1; }
     .ans .facts { grid-template-columns: 1fr; max-width: 100%; }
     .ans .duo figcaption { flex-direction: column; gap: 2px; }
   }
-  @media (prefers-reduced-motion: reduce) { .big .ftg { animation: none; } *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks, .picks .big, .picks .row.links { opacity: 1 !important; transform: none !important; } .big .ftg { opacity: 0.5 !important; } .big .slides img { animation: none !important; opacity: 0.5 !important; } .big .slides img:not(:first-child) { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+  .ans .credits-track { animation: none; } .big .ftg { animation: none; } *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks, .picks .big, .picks .row.links { opacity: 1 !important; transform: none !important; } .big .ftg { opacity: 0.5 !important; } .big .slides img { animation: none !important; opacity: 0.5 !important; } .big .slides img:not(:first-child) { display: none; } }
 </style>
 </head>
 <body>
@@ -276,6 +285,9 @@
   </section>
   <section class="panel" id="pk-about" hidden>
     <div class="peek peek-about">
+      <div class="credits" aria-label="Credits">
+        <div class="credits-track"><span>On camera for Uber<i></i>Discovery Channel<i></i>A Barry Manilow Christmas special<i></i>Behind it for Delta<i></i>BattleBots<i></i>Money 20/20<i></i>XGIMI<i></i>Neutonic<i></i>AMP<i></i>Eric Roy LLP<i></i>Master Kim's<i></i>Prodrome<i></i></span><span aria-hidden="true">On camera for Uber<i></i>Discovery Channel<i></i>A Barry Manilow Christmas special<i></i>Behind it for Delta<i></i>BattleBots<i></i>Money 20/20<i></i>XGIMI<i></i>Neutonic<i></i>AMP<i></i>Eric Roy LLP<i></i>Master Kim's<i></i>Prodrome<i></i></span></div>
+      </div>
       <div>
         <h2>Same person, both sides of the camera.</h2>
         <p>I'm Jason Snow, an actor, director, videographer and photographer in Las Vegas. Ten years in production: on camera for Uber, Discovery Channel and a Barry Manilow Christmas special, behind it for Delta, BattleBots, Money 20/20 and a lot of actors who needed a headshot that looks like them.</p>
@@ -288,7 +300,7 @@
         </dl>
       </div>
       <div class="duo">
-        <figure><div class="pic"><img src="/assets/about-prodrome.jpg" alt="Jason Snow in a white robe in a kitchen, a frame from the short film Prodrome" loading="lazy"></div><figcaption><b>On camera</b><span>Prodrome</span></figcaption></figure>
+        <figure><div class="pic"><video class="roll" muted loop playsinline autoplay preload="metadata" poster="/assets/about-prodrome.jpg" aria-label="A scene from Prodrome, the short film Jason Snow wrote, directed and shot"><source src="/assets/about-prodrome.mp4" type="video/mp4"></video></div><figcaption><b>Wrote, directed, shot</b><span>Prodrome</span></figcaption></figure>
         <figure><div class="pic"><img src="/assets/about-battlebots.jpg" alt="Cast and crew on the BattleBots set in Las Vegas" loading="lazy"></div><figcaption><b>On set</b><span>BattleBots, Las Vegas</span></figcaption></figure>
       </div>
     </div>
