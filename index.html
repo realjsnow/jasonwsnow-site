@@ -85,9 +85,10 @@
   .ans.in { grid-template-rows: 1fr; }
   .ans > div { overflow: hidden; }
   /* Pill buttons: the dot floods the button */
-  .ans .btn { --bg: var(--dot); --fg: #fff; --wipe: #fff; --fg2: #000; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; height: 56px; padding: 0 28px; border: 0; border-radius: 0; font-weight: 800; font-stretch: 80%; font-size: 19px; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1; text-decoration: none; background: var(--bg); color: var(--fg); cursor: pointer; transition: color 0.3s var(--ease); }
-  .ans .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wipe); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease); }
-  .ans .btn:hover::before, .ans .btn:focus-visible::before { transform: scaleX(1); }
+  .ans .btn { --fg: #fff; --bar: var(--dot); --bar2: #fff; --fg2: var(--dot); position: relative; display: inline-block; padding: 0 0 0.22em; margin-left: -0.02em; border: 0; border-radius: 0; background: none; font-weight: 900; font-stretch: 78%; font-size: clamp(1.7rem, 2.7vw, 2.7rem); letter-spacing: -0.025em; text-transform: uppercase; line-height: 1; text-decoration: none; color: var(--fg); cursor: pointer; transition: color 0.35s var(--ease); }
+  .ans .btn::before, .ans .btn::after { content: ""; position: absolute; left: 0.02em; right: 0; bottom: 0; height: 0.14em; background: var(--bar); }
+  .ans .btn::after { background: var(--bar2); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .ans .btn:hover::after, .ans .btn:focus-visible::after { transform: scaleX(1); }
   .ans .btn:hover, .ans .btn:focus-visible { color: var(--fg2); }
 
   /* Three previews, each already in its own site's look */
@@ -108,7 +109,7 @@
   .ans .peek-video .frame { margin-top: 0; }
   .ans .peek-video ul { margin: 20px 0 32px; gap: 6px; }
   .ans .peek-video h2 em { font-style: normal; color: var(--c1); }
-  .ans .peek-video .btn { --bg: var(--c1); --fg: #fff; --wipe: #fff; --fg2: #000; }
+  .ans .peek-video .btn { --fg: #f3f3f0; --bar: var(--c1); --bar2: #f3f3f0; --fg2: var(--c1); }
   .ans .peek-video .inl { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--c1); text-decoration-thickness: 2px; }
   .ans .peek-video .inl:hover { color: var(--c1); }
   .ans .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; isolation: isolate; }
@@ -127,7 +128,7 @@
 
   .ans .peek-photo { --dot: var(--c3); background: #ffffff; color: #111; }
   .ans .peek-photo h2 { font-weight: 300; letter-spacing: -0.03em; font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
-  .ans .peek-photo .btn { --bg: var(--c3); --fg: #000; --wipe: #000; --fg2: #fff; }
+  .ans .peek-photo .btn { --fg: #111; --bar: var(--c3); --bar2: #111; --fg2: #111; }
   .ans .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .ans .strip figure { margin: 0; }
   .ans .strip .pic { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #f1f1ee; }
@@ -139,7 +140,7 @@
 
   .ans .peek-acting { --dot: var(--c2); background: #ebebe8; color: #111; }
   .ans .peek-acting h2 { font-weight: 800; letter-spacing: -0.045em; font-size: clamp(2.6rem, 6vw, 6.4rem); }
-  .ans .peek-acting .btn { --bg: #ff2d8a; --fg: #fff; --wipe: #111; --fg2: #fff; }
+  .ans .peek-acting .btn { --fg: #111; --bar: #ff2d8a; --bar2: #111; --fg2: #ff2d8a; }
   .ans .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
   .ans .sheet .pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: #ddd; }
   .ans .sheet .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
@@ -164,7 +165,7 @@
   .ans .cform input[type="text"], .ans .cform input[type="email"], .ans .cform textarea { font: inherit; color: #fff; background: transparent; border: 0; border-bottom: 1px solid #fff; padding: 10px 0; border-radius: 0; outline: none; resize: vertical; }
   .ans .cform input:focus-visible, .ans .cform textarea:focus-visible { border-bottom-width: 2px; outline: none; }
   .ans .cform .botcheck { position: absolute; left: -9999px; }
-  .ans .cform .btn { justify-self: start; --bg: #fff; --fg: #000; --wipe: var(--c1); --fg2: #fff; }
+  .ans .cform .btn { justify-self: start; --fg: #fff; --bar: #fff; --bar2: var(--c1); --fg2: #fff; font-size: clamp(1.4rem, 2vw, 2rem); }
   .ans .cstatus { margin: 0; font-size: 14px; min-height: 1.4em; }
 
   @media (max-width: 860px) {
