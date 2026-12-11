@@ -18,7 +18,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jason Snow","url":"https://jasonwsnow.com/","image":"https://jasonwsnow.com/assets/jason-snow-headshot.jpg","jobTitle":["Actor","Videographer","Photographer"],"address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"sameAs":["https://www.imdb.com/name/nm17354321/","https://www.backstage.com/tal/jason-w-snow","https://www.instagram.com/realjsnow/"]}
 </script>
@@ -43,29 +43,23 @@
   .head { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; border-radius: 0; overflow: hidden; background: #222; justify-self: start; }
   .head img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .say { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-  .say h1, .say p { max-width: 36ch; }
+  .bubble { position: relative; align-self: flex-start; width: max-content; max-width: 100%; display: flex; flex-direction: column; justify-content: center; padding: 44px 44px 50px 52px; border-radius: 50%; background: #fff; color: #000; font-family: "American Typewriter", "Courier Prime", "Courier New", monospace; transform: scale(0.4); transform-origin: 6% 100%; opacity: 0; transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s var(--ease); margin: 0 0 18px 22px; }
+  .bubble.in { transform: none; opacity: 1; }
+  .bubble::after { content: ""; position: absolute; left: 4%; bottom: 2%; width: 20%; height: 22%; background: #fff; clip-path: polygon(38% 0, 100% 10%, 0 100%); transform-origin: top right; }
+  .say .bubble h1 { font: inherit; font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.08; letter-spacing: -0.01em; font-weight: 700; max-width: none; color: #000; transition: none; white-space: nowrap; }
+  .say p { max-width: 36ch; }
   .say h1, .say p { margin: 0; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.3; letter-spacing: -0.01em; font-weight: 500; opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
   .say h1.in, .say p.in { opacity: 1; transform: none; }
   .say h1 { font: inherit; }
   .say h1 b, .say p b { font-weight: 800; }
   .picks { display: grid; justify-items: start; gap: 0; margin-top: 0; padding-top: 22px; margin-left: -0.06em; opacity: 0; transition: opacity 0.2s var(--ease); }
   .picks.in { opacity: 1; }
-  .big { position: relative; display: inline-block; text-align: left; text-decoration: none; font-weight: 900; font-stretch: 78%; font-size: clamp(3.2rem, 12.2vw, 15.5rem); line-height: 0.82; letter-spacing: -0.045em; text-transform: uppercase; color: transparent; padding: 0 0.04em; transition: color 0.25s var(--ease), opacity 0.25s var(--ease); isolation: isolate; }
-  .big::before { content: ""; position: absolute; inset: 0.02em -0.02em; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 0.38s var(--ease); z-index: -1; }
-  .big::after { content: ""; position: absolute; inset: 0.02em -0.02em; background: var(--text); transform: scaleX(0); transform-origin: left; z-index: 1; }
-  .picks.in .big { animation: ink 0.01s linear forwards; animation-delay: calc(var(--i) * 0.16s + 0.42s); }
-  .picks.in .big::after { animation: wipe 0.84s var(--ease) forwards; animation-delay: calc(var(--i) * 0.16s); }
-  @keyframes wipe { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 50.01% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
-  @keyframes ink { to { color: var(--text); } }
-  .picks.done .big { color: var(--text); animation: none; }
-  .picks.done .big::after { display: none; }
-  .big:hover, .big:focus-visible, .big[aria-pressed="true"] { color: var(--paper) !important; }
-  .big:hover::before, .big:focus-visible::before, .big[aria-pressed="true"]::before { transform: scaleX(1); }
+  .big { position: relative; display: inline-block; text-align: left; text-decoration: none; font-weight: 900; font-stretch: 78%; font-size: clamp(3.2rem, 12.2vw, 15.5rem); line-height: 0.82; letter-spacing: -0.045em; text-transform: uppercase; color: var(--text); padding: 0 0.04em; transition: opacity 0.25s var(--ease); isolation: isolate; background: var(--paper); }
+  .big .ftg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15) brightness(1.05); opacity: 0; transition: opacity 0.6s var(--ease); pointer-events: none; animation: drift 16s ease-in-out infinite alternate; }
+  .big:hover .ftg, .big:focus-visible .ftg, .big[aria-pressed="true"] .ftg, .picks.intro .big .ftg { opacity: 1; }
+  @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1.26) translate(-3%, 3%); } }
   .picks .big.dim { opacity: 0.3; }
-  .row:nth-child(1) .big { --i: 0; } .row:nth-child(2) .big { --i: 1; } .row:nth-child(3) .big { --i: 2; } .row:nth-child(4) .big { --i: 3; } .row:nth-child(5) .big { --i: 4; }
-  .big.small { color: var(--text); padding: 0; }
-  .big.small::before, .big.small::after { display: none; }
-  .big.small:hover, .big.small:focus-visible, .big.small[aria-pressed="true"] { color: var(--text) !important; }
+  .row:nth-child(1) .big { --i: 0; } .row:nth-child(2) .big { --i: 1; } .row:nth-child(3) .big { --i: 2; }
   .big.small { font-weight: 500; font-stretch: 100%; font-size: clamp(1rem, 1.3vw, 1.25rem); margin: 22px 0 0 0.04em; letter-spacing: -0.01em; text-transform: none; line-height: 1.3; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
   .big.small:hover, .big.small:focus-visible, .big.small[aria-pressed="true"] { color: var(--text); text-decoration-thickness: 2px; }
   .big.small + .row .big.small { margin-top: 8px; }
@@ -151,7 +145,8 @@
   @media (max-width: 860px) {
     .open { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 18px; align-items: start; padding-top: 22px; }
     .head { width: 128px; aspect-ratio: 1 / 1; }
-    .say h1, .say p { max-width: none; }
+    .bubble { margin-left: 10px; padding: 34px 34px 40px 40px; }
+    .say .bubble h1 { font-size: 1.35rem; }
     .picks { margin-top: 0; padding-top: 18px; }
     .big { font-size: 27vw; }
 
@@ -160,20 +155,20 @@
     .ans .sheet { grid-template-columns: minmax(0, 1fr); }
     .ans .peek-about .plate, .ans .cform { justify-self: start; max-width: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks { opacity: 1; transform: none; } .big { color: var(--text); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks, .bubble { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
   <section class="open" aria-label="Introduction">
     <div class="head" id="head"><img src="/assets/headshot.webp" alt="Jason Snow, headshot" fetchpriority="high"></div>
     <div class="say" id="say">
-      <h1>Hey, I'm <b>Jason</b>.</h1>
+      <div class="bubble" id="bubble"><h1>Hey,<br>I'm Jason.</h1></div>
       <p>I do video production, photography and acting here in Las Vegas.</p>
       <p>Which would you like to see more of?</p>
       <div class="picks" id="picks" role="group" aria-label="Pick one">
-        <div class="row"><a class="big" href="/video/" data-k="video" aria-pressed="false">Videos</a></div>
-        <div class="row"><a class="big" href="/photo/" data-k="photo" aria-pressed="false">Photos</a></div>
-        <div class="row"><a class="big" href="/acting/" data-k="acting" aria-pressed="false">Acting</a></div>
+        <div class="row"><a class="big" href="/video/" data-k="video" aria-pressed="false">Videos<video class="ftg" muted loop playsinline autoplay poster="/assets/donny-osmond-battlebots-las-vegas.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-video.mp4" type="video/mp4"></video></a></div>
+        <div class="row"><a class="big" href="/photo/" data-k="photo" aria-pressed="false">Photos<video class="ftg" muted loop playsinline autoplay poster="/assets/travel-photography-prague-street.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-photo.mp4" type="video/mp4"></video></a></div>
+        <div class="row"><a class="big" href="/acting/" data-k="acting" aria-pressed="false">Acting<video class="ftg" muted loop playsinline autoplay poster="/assets/headshot.webp" aria-hidden="true" tabindex="-1"><source src="/assets/clip-acting.mp4" type="video/mp4"></video></a></div>
         <div class="row"><a class="big small" href="#pk-about" data-k="about" aria-pressed="false">More about me</a></div>
         <div class="row"><a class="big small" href="#pk-contact" data-k="contact" aria-pressed="false">Contact me</a></div>
       </div>
@@ -278,10 +273,12 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   var lines = document.querySelectorAll("#say h1, #say p"), picks = document.getElementById("picks");
   (async function () {
-    await wait(500);
-    for (var i = 0; i < lines.length; i++) { lines[i].classList.add("in"); await wait(i === 0 ? 900 : 1100); }
-    picks.classList.add("in");
-    await wait(1700); picks.classList.add("done");
+    await wait(450);
+    document.getElementById("bubble").classList.add("in");
+    await wait(380);
+    for (var i = 0; i < lines.length; i++) { lines[i].classList.add("in"); await wait(i === 0 ? 800 : 1000); }
+    picks.classList.add("in", "intro");
+    await wait(2800); picks.classList.remove("intro");
   })();
 
   var ans = document.getElementById("ans"), wrap = document.getElementById("ans-wrap"), cur = null, SITES = ["video", "photo", "acting"];
