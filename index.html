@@ -154,10 +154,23 @@
   .ans .sheet .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; letter-spacing: 0.04em; margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; }
   .ans .sheet .mono::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff2d8a; }
 
-  .ans .peek-about { background: #ffffff; color: #111; --dot: var(--text); }
-  .ans .peek-about h2 { font-size: clamp(2rem, 4.4vw, 4.6rem); letter-spacing: -0.035em; }
-  .ans .peek-about .plate { aspect-ratio: 4 / 5; overflow: hidden; background: #ddd; max-width: 460px; justify-self: end; width: 100%; }
-  .ans .peek-about .plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+  .ans .peek-about { background: #f4f4f1; color: #111; --dot: #111; align-items: start; align-content: center; }
+  .ans .peek-about h2 { font-stretch: 74%; font-weight: 900; font-size: clamp(2.6rem, 5.2vw, 5.6rem); line-height: 0.92; letter-spacing: -0.015em; margin: 0 0 24px; }
+  .ans .peek-about p { max-width: 44ch; font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.45; }
+  .ans .peek-about p + p { margin-top: 0.9em; }
+  .ans .peek-about .inl { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  .ans .peek-about .inl:hover { color: var(--c1); }
+  .ans .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 30px; max-width: 520px; }
+  .ans .facts div { padding: 12px 0 14px; border-top: 1px solid #111; }
+  .ans .facts dt { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #6c6c68; margin-bottom: 4px; }
+  .ans .facts dd { margin: 0; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; line-height: 1.3; }
+  .ans .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ans .duo figure { margin: 0; }
+  .ans .duo .pic { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #ddd; }
+  .ans .duo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
+  .ans .duo figure:hover img { transform: scale(1.03); }
+  .ans .duo figcaption { font-size: 12px; padding: 8px 2px 0; display: flex; justify-content: space-between; gap: 8px; color: #767672; }
+  .ans .duo figcaption b { color: #111; font-weight: 600; }
   .ans .peek-contact { background: #141414; color: #fff; --dot: var(--text); }
   .ans .peek-contact h2 { font-size: clamp(2rem, 4.4vw, 4.6rem); letter-spacing: -0.035em; }
   .ans .cform { display: grid; gap: 14px; max-width: 520px; width: 100%; justify-self: end; }
@@ -180,7 +193,10 @@
     .ans .peek-video .frame { order: -1; margin: 0 0 6px; }
     .ans .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ans .sheet { grid-template-columns: minmax(0, 1fr); }
-    .ans .peek-about .plate, .ans .cform { justify-self: start; max-width: 100%; }
+    .ans .cform { justify-self: start; max-width: 100%; }
+    .ans .peek-about .duo { order: -1; }
+    .ans .facts { grid-template-columns: 1fr; max-width: 100%; }
+    .ans .duo figcaption { flex-direction: column; gap: 2px; }
   }
   @media (prefers-reduced-motion: reduce) { .big .ftg { animation: none; } *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks, .picks .big, .picks .row.links { opacity: 1 !important; transform: none !important; } .big .ftg { opacity: 0.5 !important; } .big .slides img { animation: none !important; opacity: 0.5 !important; } .big .slides img:not(:first-child) { display: none; } }
 </style>
@@ -261,12 +277,20 @@
   <section class="panel" id="pk-about" hidden>
     <div class="peek peek-about">
       <div>
-        <h2>One person, three trades.</h2>
-        <p>I'm Jason Snow, an actor, director, videographer and photographer based in Las Vegas. I've been on camera for Uber, Discovery Channel and a Barry Manilow Christmas special, and behind it for brands, teams and a lot of actors who needed a headshot that looks like them.</p>
-        <ul><li>Lead and supporting roles, commercial, television and theater</li><li>Brand and social video, directed, shot and cut solo</li><li>Headshots and portraits from a daylight studio in Las Vegas</li></ul>
-        <span class="mono">LAS VEGAS, NEVADA · NON-UNION · TRAVELS</span>
+        <h2>Same person, both sides of the camera.</h2>
+        <p>I'm Jason Snow, an actor, director, videographer and photographer in Las Vegas. Ten years in production: on camera for Uber, Discovery Channel and a Barry Manilow Christmas special, behind it for Delta, BattleBots, Money 20/20 and a lot of actors who needed a headshot that looks like them.</p>
+        <p>Doing all three is the point. Directors get an actor who knows where the coverage is. Clients get a crew of one who has stood where their talent stands.</p>
+        <dl class="facts">
+          <div><dt>Based</dt><dd>Las Vegas, Nevada</dd></div>
+          <div><dt>Travel</dt><dd>Anywhere, often</dd></div>
+          <div><dt>Short film</dt><dd><a class="inl" href="https://theprodrome.com">Prodrome</a>, wrote, directed, shot</dd></div>
+          <div><dt>Headshots</dt><dd>Daylight studio, by appointment</dd></div>
+        </dl>
       </div>
-      <div class="plate"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow"></div>
+      <div class="duo">
+        <figure><div class="pic"><img src="/assets/about-prodrome.jpg" alt="Jason Snow in a white robe in a kitchen, a frame from the short film Prodrome" loading="lazy"></div><figcaption><b>On camera</b><span>Prodrome</span></figcaption></figure>
+        <figure><div class="pic"><img src="/assets/about-battlebots.jpg" alt="Cast and crew on the BattleBots set in Las Vegas" loading="lazy"></div><figcaption><b>On set</b><span>BattleBots, Las Vegas</span></figcaption></figure>
+      </div>
     </div>
   </section>
   <section class="panel" id="pk-contact" hidden>
