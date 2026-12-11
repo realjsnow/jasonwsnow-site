@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jason Snow Video | Brand, Social and Event Video, Las Vegas</title>
+<meta name="description" content="Brand video, social content and event coverage in Las Vegas, directed, shot and edited by Jason Snow. One person, whole crew, and a face for camera if you need one.">
+<link rel="canonical" href="https://jasonwsnow.com/video/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jason Snow Video | Brand, Social and Event Video, Las Vegas">
+<meta property="og:description" content="Directed, shot and edited by one person. Brand spots, social content and event coverage.">
+<meta property="og:url" content="https://jasonwsnow.com/video/">
+<meta property="og:image" content="https://jasonwsnow.com/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jasonwsnow.com/video/#service","name":"Jason Snow Video","url":"https://jasonwsnow.com/video/","image":"https://jasonwsnow.com/assets/og-share.jpg","description":"Brand video, social content and event coverage in Las Vegas, directed, shot and edited by Jason Snow.","areaServed":{"@type":"City","name":"Las Vegas"},"founder":{"@id":"https://jasonwsnow.com/#person"},"serviceType":["Brand video","Social content","Event video","Short film"]}
+</script>
+<style>
+  /* VIDEO. Light on black: the photo is three colours of light (R, G, B) on a dark stage.
+     Condensed, heavy, letterboxed. The only paper on this site is a cyan block. */
+  :root {
+    --bg: #0b0b0c; --fg: #f3f3f0; --dim: #8e8e8a; --line: #2a2a2c;
+    --cyan: #3ae3ff; --r: #ff3b3b; --g: #39ff8a; --b: #3b7bff;
+    --pad: clamp(18px, 3vw, 56px); --ease: cubic-bezier(0.7, 0, 0.2, 1);
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  p { max-width: 58ch; }
+  .cond { font-stretch: 72%; font-weight: 900; letter-spacing: -0.015em; line-height: 0.9; }
+  .small { font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .dim { color: var(--dim); }
+  .tc { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+  /* Buttons: a pill whose dot floods the button */
+  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px 14px 16px; border-radius: 999px; background: var(--fg); color: #000; font-weight: 700; font-size: 16px; line-height: 1; text-decoration: none; border: 1.5px solid var(--fg); transition: color 0.35s var(--ease); }
+  .btn::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); flex: none; transition: transform 0.5s var(--ease); z-index: -1; }
+  .btn:hover::before, .btn:focus-visible::before { transform: scale(40); }
+  .btn--ghost { background: transparent; color: var(--fg); border-color: #4a4a4c; }
+  .btn--ghost:hover { color: #000; }
+
+  .top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 12px var(--pad); background: linear-gradient(var(--bg) 60%, transparent); }
+  .wordmark { text-decoration: none; display: flex; align-items: baseline; gap: 10px; font-weight: 800; letter-spacing: -0.03em; font-size: 20px; }
+  .wordmark i { font-style: normal; color: var(--cyan); font-weight: 500; font-size: 15px; }
+  .top-links { display: flex; gap: 22px; align-items: center; }
+  .top-links a { text-decoration: none; font-weight: 500; }
+  .top-links a:not(.btn):hover { color: var(--cyan); }
+
+  /* Hero frame */
+  .frame { position: relative; margin: 0 var(--pad); aspect-ratio: 16 / 9; max-height: calc(100svh - 120px); overflow: hidden; background: #000; border-radius: 10px; cursor: crosshair; }
+  .light { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; object-position: 50% 35%; mix-blend-mode: screen; transform: translate3d(calc(var(--x, 0px) * var(--kx)), calc(var(--y, 0px) * var(--ky)), 0); will-change: transform; }
+  .l-r { filter: url(#lr); --kx: 1; --ky: 0.5; } .l-g { filter: url(#lg); --kx: -0.9; --ky: -0.6; } .l-b { filter: url(#lb); --kx: 0.3; --ky: 1; }
+  .frame.idle .l-r { animation: dr 7s ease-in-out infinite alternate; } .frame.idle .l-g { animation: dg 9s ease-in-out infinite alternate; } .frame.idle .l-b { animation: db 8s ease-in-out infinite alternate; }
+  @keyframes dr { from { transform: translate3d(-12px, -5px, 0); } to { transform: translate3d(12px, 6px, 0); } }
+  @keyframes dg { from { transform: translate3d(10px, 7px, 0); } to { transform: translate3d(-11px, -6px, 0); } }
+  @keyframes db { from { transform: translate3d(4px, 12px, 0); } to { transform: translate3d(-5px, -12px, 0); } }
+  .bar { position: absolute; left: 0; right: 0; height: 12%; background: var(--bg); z-index: 3; transition: transform 1s var(--ease) 0.2s; }
+  .bar.t { top: 0; transform-origin: top; } .bar.b { bottom: 0; transform-origin: bottom; }
+  .frame.open .bar.t { transform: translateY(-100%); } .frame.open .bar.b { transform: translateY(100%); }
+  .hud { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(14px, 2.4vw, 32px); pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  .hud-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .rec { display: inline-flex; align-items: center; gap: 8px; }
+  .rec::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--r); animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { to { opacity: 0; } }
+  .hud-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .hero-h { font-size: clamp(2.6rem, 7.4vw, 8.4rem); max-width: 11ch; text-shadow: 0 2px 30px rgba(0,0,0,0.5); }
+  .hero-h em { font-style: normal; color: var(--cyan); }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 5; }
+  .frame.playing .light, .frame.playing .hud, .frame.playing .bar { display: none; }
+  .under { display: flex; justify-content: space-between; gap: 24px; padding: 14px var(--pad) 0; }
+
+  /* Client marquee */
+  .marquee { overflow: hidden; margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee ul { display: flex; gap: 0; width: max-content; animation: slide 38s linear infinite; list-style: none; }
+  .marquee:hover ul { animation-play-state: paused; }
+  .marquee li { font-stretch: 72%; font-weight: 900; font-size: clamp(1.6rem, 3.4vw, 3rem); letter-spacing: -0.01em; padding: 0 clamp(18px, 2.4vw, 36px); white-space: nowrap; color: var(--fg); }
+  .marquee li:nth-child(odd) { color: var(--dim); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  .sec { padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: clamp(20px, 3vw, 40px); }
+  .sec-title { font-size: clamp(2.4rem, 5.6vw, 5.6rem); }
+  .lede { font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.3; letter-spacing: -0.015em; max-width: 34ch; text-wrap: pretty; }
+
+  /* Rows that open */
+  .rows { border-top: 1px solid var(--line); }
+  .row { border-bottom: 1px solid var(--line); }
+  .row-h { width: 100%; display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 22px 0; }
+  .row-h .n { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .row-h b { font-stretch: 72%; font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 3.4rem); letter-spacing: -0.01em; line-height: 1; transition: color 0.25s; }
+  .row-h:hover b, .row.open .row-h b { color: var(--cyan); }
+  .row-h .plus { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #4a4a4c; position: relative; transition: transform 0.4s var(--ease), background 0.3s; }
+  .row-h .plus::before, .row-h .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+  .row-h .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .row.open .row-h .plus { transform: rotate(45deg); background: var(--cyan); color: #000; border-color: var(--cyan); }
+  .row-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+  .row.open .row-b { grid-template-rows: 1fr; }
+  .row-b > div { overflow: hidden; }
+  .row-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 48px; padding: 0 0 28px 72px; }
+  .row-in p { color: #cfcfcb; }
+  .row-in ul { list-style: none; display: grid; gap: 6px; color: var(--dim); font-size: 15px; }
+  .row-in li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); margin-right: 10px; vertical-align: 2px; }
+
+  /* Work tiles: each tile is three lights that split on hover */
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tile { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: #000; text-decoration: none; isolation: isolate; }
+  .tile img { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; mix-blend-mode: screen; transition: transform 0.6s var(--ease); }
+  .tile .t-r { filter: url(#lr); } .tile .t-g { filter: url(#lg); } .tile .t-b { filter: url(#lb); }
+  .tile:hover .t-r { transform: translate(-9px, -4px); } .tile:hover .t-g { transform: translate(8px, 5px); } .tile:hover .t-b { transform: translate(2px, 9px); }
+  .tile-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 16px 18px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); }
+  .tile-cap b { font-stretch: 72%; font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -0.01em; }
+  .tile-cap .dur { font-family: var(--mono); font-size: 12px; color: var(--cyan); white-space: nowrap; }
+
+  /* Crew block: the one cyan page on this site */
+  .crew { margin: clamp(56px, 8vw, 120px) var(--pad) 0; background: var(--cyan); color: #000; border-radius: 14px; padding: clamp(28px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; }
+  .crew h2 { font-size: clamp(2.6rem, 6.4vw, 6.8rem); max-width: 7ch; }
+  .crew p { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.35; max-width: 40ch; }
+  .crew-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; border-top: 1.5px solid #000; padding-top: 18px; }
+  .crew-list b { display: block; font-stretch: 72%; font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1; margin-bottom: 8px; }
+  .crew-list span { font-size: 15px; line-height: 1.35; display: block; }
+  .crew .btn { background: #000; color: var(--fg); border-color: #000; }
+  .crew .btn::before { background: var(--fg); } .crew .btn:hover { color: #000; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-height: 220px; display: flex; flex-direction: column; }
+  .step .n { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
+  .step h3 { font-stretch: 72%; font-weight: 900; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1; margin: auto 0 12px; }
+  .step p { color: #cfcfcb; font-size: 15.5px; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; }
+  form { display: grid; gap: 14px; }
+  .field { display: grid; gap: 6px; }
+  .field span { font-size: 13px; color: var(--dim); }
+  input, select, textarea { font: inherit; color: var(--fg); background: #141416; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 0; border-color: var(--cyan); }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .send-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .form-status { color: var(--cyan); }
+
+  /* Footer with the quiet switch */
+  .foot { margin-top: clamp(56px, 8vw, 120px); border-top: 1px solid var(--line); padding: 28px var(--pad) 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: start; }
+  .switch { color: var(--dim); max-width: 48ch; }
+  .switch a { color: var(--fg); text-decoration: none; border-bottom: 1px solid #4a4a4c; }
+  .switch a:hover { color: var(--cyan); border-color: var(--cyan); }
+  .socials { display: flex; gap: 18px; flex-wrap: wrap; }
+  .socials a { text-decoration: none; } .socials a:hover { color: var(--cyan); }
+  .copy { grid-column: 1 / -1; color: var(--dim); }
+
+  .mock-note { position: fixed; right: 10px; bottom: 10px; z-index: 60; background: var(--fg); color: #000; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; }
+
+  @media (max-width: 860px) {
+    .wordmark { white-space: nowrap; font-size: 18px; }
+    .top .btn { padding: 11px 14px 11px 12px; font-size: 14px; white-space: nowrap; }
+    .hud-bottom { background: linear-gradient(transparent, rgba(0,0,0,0.6)); margin: 0 -14px -14px; padding: 60px 14px 14px; }
+    .hero-h { font-size: clamp(2.2rem, 11vw, 4rem); }
+    .top-links a:not(.btn) { display: none; }
+    .frame { margin: 0 10px; aspect-ratio: 4 / 5; max-height: none; border-radius: 8px; }
+    .hud-bottom { flex-direction: column; align-items: flex-start; }
+    .under { flex-direction: column; gap: 8px; }
+    .row-h { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; }
+    .row-in { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+    .tiles, .steps, .crew, .contact, .crew-list { grid-template-columns: minmax(0, 1fr); }
+    .two { grid-template-columns: 1fr; }
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    .mock-note { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .frame .bar { display: none; }
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="lr" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.1 0 0 0 0  0.1 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="lg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0.1 0 0 0  0 1 0 0 0  0 0.3 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="lb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0.1 0 0  0 0 0.3 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+  </svg>
+
+  <header class="top">
+    <a class="wordmark" href="/">Jason Snow <i>video</i></a>
+    <nav class="top-links small" aria-label="Page">
+      <a href="#work">Work</a><a href="#make">What I make</a><a href="#how">How it works</a>
+      <a class="btn" href="#contact">Get a quote</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Reel">
+    <div class="frame idle" id="frame">
+      <img class="light l-r" src="/assets/jason-snow-las-vegas-photographer.jpg" alt="">
+      <img class="light l-g" src="/assets/jason-snow-las-vegas-photographer.jpg" alt="">
+      <img class="light l-b" src="/assets/jason-snow-las-vegas-photographer.jpg" alt="Jason Snow behind the camera">
+      <div class="bar t"></div><div class="bar b"></div>
+      <div class="hud">
+        <div class="hud-top tc"><span class="rec">REC</span><span id="tc">00:00:00:00</span></div>
+        <div class="hud-bottom">
+          <h1 class="hero-h cond">Brand video, social and events. <em>One person, whole crew.</em></h1>
+          <button class="btn" id="play" type="button">Play the reel</button>
+        </div>
+      </div>
+    </div>
+    <div class="under small dim">
+      <span>Las Vegas and on location. Directed, shot and edited by Jason Snow.</span>
+      <span class="tc">Reel 2026 &nbsp;·&nbsp; 01:12</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Clients">
+    <ul>
+      <li>Uber</li><li>Delta</li><li>Discovery Channel</li><li>XGIMI</li><li>Money 20/20</li><li>TOSSIT</li><li>Neutonic</li><li>BattleBots</li><li>Master Kim's</li><li>Eric Roy LLP</li><li>AMP</li><li>Prodrome</li>
+      <li aria-hidden="true">Uber</li><li aria-hidden="true">Delta</li><li aria-hidden="true">Discovery Channel</li><li aria-hidden="true">XGIMI</li><li aria-hidden="true">Money 20/20</li><li aria-hidden="true">TOSSIT</li><li aria-hidden="true">Neutonic</li><li aria-hidden="true">BattleBots</li><li aria-hidden="true">Master Kim's</li><li aria-hidden="true">Eric Roy LLP</li><li aria-hidden="true">AMP</li><li aria-hidden="true">Prodrome</li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="sec" id="make" aria-labelledby="h-make">
+      <header class="sec-head"><h2 class="sec-title cond" id="h-make">What I make</h2><p class="lede dim">Most videographers hand you footage. I hand you a finished spot, cut for where it will run.</p></header>
+      <div class="rows">
+        <div class="row open">
+          <button class="row-h" type="button" aria-expanded="false"><span class="n">01</span><b>Brand and product video</b><span class="plus"></span></button>
+          <div class="row-b"><div><div class="row-in">
+            <p>Launch films, product demos and ads for e-commerce brands. Scripted, shot and cut for the platform they'll run on, with the hooks and the aspect ratios each one needs.</p>
+            <ul><li>Script and shot plan included</li><li>Studio or on location in Las Vegas</li><li>Finished cuts in 16:9, 9:16 and 1:1</li><li>Talent on camera if you want it</li></ul>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="row-h" type="button" aria-expanded="false"><span class="n">02</span><b>Social content</b><span class="plus"></span></button>
+          <div class="row-b"><div><div class="row-in">
+            <p>Reels, TikToks and UGC-style spots. I write it, shoot it, perform it if you want, and deliver it in every aspect ratio. Batches of five or ten at a time so your calendar stays full.</p>
+            <ul><li>Batch days for a month of posts</li><li>Native captions and cover frames</li><li>Hooks tested on an account with 100K followers</li></ul>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="row-h" type="button" aria-expanded="false"><span class="n">03</span><b>Events</b><span class="plus"></span></button>
+          <div class="row-b"><div><div class="row-in">
+            <p>Conference recaps, live shows and appearances in Las Vegas. A same-week highlight cut while the event is still news, and clean coverage you can use all year.</p>
+            <ul><li>Same-week highlight edit</li><li>Speaker and sponsor cutdowns</li><li>Stills from the same day if you need them</li></ul>
+          </div></div></div>
+        </div>
+        <div class="row">
+          <button class="row-h" type="button" aria-expanded="false"><span class="n">04</span><b>Short film and narrative</b><span class="plus"></span></button>
+          <div class="row-b"><div><div class="row-in">
+            <p>Writing, directing and editing. Prodrome is mine start to finish. If your brand story needs an actual story, this is the door.</p>
+            <ul><li>Script to final grade</li><li>Casting through a working actor's network</li></ul>
+          </div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="work" aria-labelledby="h-work">
+      <header class="sec-head"><h2 class="sec-title cond" id="h-work">Selected work</h2><span class="tc dim">Full reel in the edit</span></header>
+      <div class="tiles">
+        <a class="tile" href="https://theprodrome.com" target="_blank" rel="noopener">
+          <img class="t-r" src="/assets/prodrome-censored.jpg" alt=""><img class="t-g" src="/assets/prodrome-censored.jpg" alt=""><img class="t-b" src="/assets/prodrome-censored.jpg" alt="Prodrome short film poster">
+          <div class="tile-cap"><b>Prodrome</b><span class="dur">Short film · writer, director</span></div>
+        </a>
+        <a class="tile" href="https://tossitusa.com" target="_blank" rel="noopener">
+          <img class="t-r" src="/assets/donny-osmond-battlebots-las-vegas.jpg" alt=""><img class="t-g" src="/assets/donny-osmond-battlebots-las-vegas.jpg" alt=""><img class="t-b" src="/assets/donny-osmond-battlebots-las-vegas.jpg" alt="">
+          <div class="tile-cap"><b>TOSSIT USA</b><span class="dur">Brand spots · reels</span></div>
+        </a>
+        <a class="tile" href="https://instagram.com/realjsnow" target="_blank" rel="noopener">
+          <img class="t-r" src="/assets/jason-snow-las-vegas-photographer.jpg" alt=""><img class="t-g" src="/assets/jason-snow-las-vegas-photographer.jpg" alt=""><img class="t-b" src="/assets/jason-snow-las-vegas-photographer.jpg" alt="">
+          <div class="tile-cap"><b>@realjsnow</b><span class="dur">Creator · 100K followers</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="crew" aria-labelledby="h-crew">
+      <div>
+        <h2 class="cond" id="h-crew">One person, whole crew.</h2>
+      </div>
+      <div>
+        <p>You brief one person. That person writes the shot plan, lights it, shoots it, cuts it and delivers it. No hand-offs, no telephone game, and if the spot needs a face, you've already hired one who has been on camera for Uber, Discovery Channel and a Barry Manilow Christmas special.</p>
+        <div class="crew-list">
+          <div><b>Direct</b><span>Script, shot plan, casting, location.</span></div>
+          <div><b>Shoot</b><span>Camera, lighting and sound, studio or on location.</span></div>
+          <div><b>Cut</b><span>Edit, colour, captions, every aspect ratio.</span></div>
+        </div>
+        <p style="margin-top:22px"><a class="btn" href="#contact">Tell me what you're making</a></p>
+      </div>
+    </section>
+
+    <section class="sec" id="how" aria-labelledby="h-how">
+      <header class="sec-head"><h2 class="sec-title cond" id="h-how">How it works</h2><span class="tc dim">Quote within a day</span></header>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3 class="cond">Brief</h3><p>Tell me what you need and where it will run. You get a quote and a shot plan back within a day.</p></div>
+        <div class="step"><span class="n">02</span><h3 class="cond">Shoot</h3><p>In my studio or on location around Las Vegas. Half-day and full-day rates, talent included if you want me on camera.</p></div>
+        <div class="step"><span class="n">03</span><h3 class="cond">Deliver</h3><p>Finished cuts in every aspect ratio you need, usually within a week. Raw footage is yours on request.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" id="contact" aria-labelledby="h-contact">
+      <header class="sec-head"><h2 class="sec-title cond" id="h-contact">Get a quote</h2><span class="tc dim">Replies within a day</span></header>
+      <div class="contact">
+        <div>
+          <p class="lede">Dates, where it will run, and what you're hoping it does. I'll come back with a price and a plan.</p>
+          <p class="dim" style="margin-top:16px">Las Vegas, Nevada. Available for travel.</p>
+        </div>
+        <form id="contact-form">
+          <input type="hidden" name="need" value="video">
+          <div class="two">
+            <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <div class="two">
+            <label class="field"><span>Company or brand</span><input name="company" autocomplete="organization"></label>
+            <label class="field"><span>What kind of video</span>
+              <select name="kind"><option>Brand or product video</option><option>Social content</option><option>Event coverage</option><option>Short film or narrative</option><option>Not sure yet</option></select>
+            </label>
+          </div>
+          <label class="field"><span>Details</span><textarea name="message" rows="4" placeholder="Dates, location, where it will run" required></textarea></label>
+          <div class="send-row"><button class="btn" type="submit">Send the brief</button><span class="form-status small" id="form-status" role="status"></span></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot small">
+    <p class="switch">Jason also shoots <a href="/photo/">headshots and photography</a> and works as an <a href="/acting/">actor</a>. Different sites, same inbox.</p>
+    <nav class="socials" aria-label="Elsewhere">
+      <a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tiktok.com/@realjsnow" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://youtube.com/@realjsnow" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://theprodrome.com" target="_blank" rel="noopener">Prodrome</a>
+    </nav>
+    <span class="copy">&copy; Jason Snow, Las Vegas, Nevada</span>
+  </footer>
+  <div class="mock-note">Mockup v7, video</div>
+
+<script>
+  (function () {
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var frame = document.getElementById("frame");
+    requestAnimationFrame(function () { frame.classList.add("open"); });
+
+    // Timecode at 24 fps
+    var tcEl = document.getElementById("tc"), t0 = performance.now();
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    (function tick() {
+      var s = (performance.now() - t0) / 1000, f = Math.floor((s % 1) * 24);
+      tcEl.textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(Math.floor(s) % 60) + ":" + pad(f);
+      if (!frame.classList.contains("playing")) requestAnimationFrame(tick);
+    })();
+
+    // Three lights follow the pointer
+    var raf = null, px = 0, py = 0, idle = null;
+    function apply() { raf = null; frame.style.setProperty("--x", px.toFixed(1) + "px"); frame.style.setProperty("--y", py.toFixed(1) + "px"); }
+    frame.addEventListener("pointermove", function (e) {
+      if (reduce) return;
+      var r = frame.getBoundingClientRect();
+      px = (((e.clientX - r.left) / r.width) - 0.5) * 44; py = (((e.clientY - r.top) / r.height) - 0.5) * 44;
+      frame.classList.remove("idle");
+      if (!raf) raf = requestAnimationFrame(apply);
+      clearTimeout(idle); idle = setTimeout(function () { frame.classList.add("idle"); }, 1800);
+    });
+
+    // Play: swap the frame for the player (stand-in: the acting reel until the video reel is cut)
+    document.getElementById("play").addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://player.vimeo.com/video/1214481794?h=3023fa62c9&autoplay=1&badge=0&title=0&byline=0&portrait=0";
+      f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = "Jason Snow reel";
+      frame.appendChild(f); frame.classList.add("playing");
+    });
+
+    // Rows: close the others when one opens
+    var rows = document.querySelectorAll(".row");
+    function setRow(r, on) { r.classList.toggle("open", on); r.querySelector(".row-h").setAttribute("aria-expanded", on); }
+    rows.forEach(function (r) {
+      setRow(r, r.classList.contains("open"));
+      r.querySelector(".row-h").addEventListener("click", function () {
+        var on = !r.classList.contains("open");
+        rows.forEach(function (o) { setRow(o, o === r && on); });
+      });
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("form-status").textContent = "Mockup: nothing was sent.";
+    });
+  })();
+</script>
+</body>
+</html>
