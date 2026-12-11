@@ -60,7 +60,8 @@
   .say h1 b, .say p b { font-weight: 800; }
   .picks { display: flex; flex-direction: column; align-items: start; flex: 1; min-height: 0; margin-left: -0.04em; }
   .picks .row:first-child { margin-top: auto; }
-  .picks .row.links { margin-top: auto; align-self: stretch; margin-left: 0.04em; display: flex; gap: 28px; padding-top: 16px; border-top: 1px solid #2a2a2a; }
+  .picks .row.links { margin-top: auto; align-self: stretch; margin-left: 0.04em; display: flex; gap: 28px; padding-top: 16px; border-top: 1px solid #2a2a2a; opacity: 0; transition: opacity 0.6s var(--ease) 0.6s; }
+  .picks.in .row.links { opacity: 1; }
   .picks .big.small { opacity: 0; transition: opacity 0.5s var(--ease) 0.5s, color 0.25s var(--ease); }
   .picks.in .big.small { opacity: 1; }
   .big { position: relative; display: inline-block; overflow: hidden; isolation: isolate; text-align: left; text-decoration: none; font-weight: 900; font-stretch: 78%; font-size: clamp(2.8rem, 7.6vw, 7.4rem); line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase; color: var(--ink); background: none; padding: 0; margin-left: -0.04em; transition: opacity 0.25s var(--ease); }
@@ -172,7 +173,7 @@
     .ans .sheet { grid-template-columns: minmax(0, 1fr); }
     .ans .peek-about .plate, .ans .cform { justify-self: start; max-width: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) { .big .ftg { animation: none; } *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks, .picks .big { opacity: 1 !important; transform: none !important; } .big .ftg { opacity: 0.5 !important; } .big .slides img { animation: none !important; opacity: 0.5 !important; } .big .slides img:not(:first-child) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .big .ftg { animation: none; } *, *::before, *::after { animation: none !important; transition: none !important; } .say h1, .say p, .picks, .picks .big, .picks .row.links { opacity: 1 !important; transform: none !important; } .big .ftg { opacity: 0.5 !important; } .big .slides img { animation: none !important; opacity: 0.5 !important; } .big .slides img:not(:first-child) { display: none; } }
 </style>
 </head>
 <body>
