@@ -52,6 +52,8 @@
   .picks.in { opacity: 1; }
   .big { position: relative; display: inline-block; overflow: hidden; isolation: isolate; text-align: left; text-decoration: none; font-weight: 900; font-stretch: 78%; font-size: clamp(2.8rem, 7.6vw, 7.4rem); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; color: var(--ink); background: var(--paper); padding: 0 0.04em; margin-left: -0.04em; transition: color 0.25s var(--ease), opacity 0.25s var(--ease), filter 0.25s var(--ease); }
   .big .ftg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.1) brightness(2.1); opacity: 0.6; pointer-events: none; animation: drift 9s ease-in-out infinite alternate; transition: filter 0.35s var(--ease), opacity 0.35s var(--ease); }
+  .big .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; animation: slide 17.5s linear infinite; animation-delay: calc(var(--n) * 3.5s); }
+  @keyframes slide { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 26% { opacity: 0; } 100% { opacity: 0; } }
   .big::after { content: ""; position: absolute; inset: 0; background: #fff; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.35s var(--ease); pointer-events: none; }
   .big:hover .ftg, .big:focus-visible .ftg, .big[aria-pressed="true"] .ftg { filter: grayscale(1) contrast(1.4) brightness(1.3); opacity: 0.9; animation-duration: 4s; }
   .big:hover::after, .big:focus-visible::after, .big[aria-pressed="true"]::after { opacity: 1; }
@@ -167,7 +169,7 @@
       <p>Which would you like to see more of?</p>
       <div class="picks" id="picks" role="group" aria-label="Pick one">
         <div class="row"><a class="big" href="/video/" data-k="video" aria-pressed="false">Videos<video class="ftg" muted loop playsinline autoplay poster="/assets/donny-osmond-battlebots-las-vegas.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-video.mp4" type="video/mp4"></video></a></div>
-        <div class="row"><a class="big" href="/photo/" data-k="photo" aria-pressed="false">Photos<video class="ftg" muted loop playsinline autoplay poster="/assets/travel-photography-prague-street.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-photo.mp4" type="video/mp4"></video></a></div>
+        <div class="row"><a class="big" href="/photo/" data-k="photo" aria-pressed="false">Photos<span class="ftg slides" aria-hidden="true"><img src="/assets/travel-photography-prague-street.jpg" alt="" style="--n:0"><img src="/assets/las-vegas-actor-headshot-jason-snow-01.jpg" alt="" style="--n:1"><img src="/assets/lifestyle-product-photography.jpg" alt="" style="--n:2"><img src="/assets/las-vegas-actor-headshot-jason-snow-05.jpg" alt="" style="--n:3"><img src="/assets/las-vegas-actor-headshot-jason-snow-08.jpg" alt="" style="--n:4"></span></a></div>
         <div class="row"><a class="big" href="/acting/" data-k="acting" aria-pressed="false">Acting<video class="ftg" muted loop playsinline autoplay poster="/assets/lifestyle-product-photography.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-acting.mp4" type="video/mp4"></video></a></div>
         <div class="row"><a class="big small" href="#pk-about" data-k="about" aria-pressed="false">More about me</a></div>
         <div class="row"><a class="big small" href="#pk-contact" data-k="contact" aria-pressed="false">Contact me</a></div>
