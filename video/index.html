@@ -12,10 +12,10 @@
 <meta property="og:url" content="https://jasonwsnow.com/video/">
 <meta property="og:image" content="https://jasonwsnow.com/assets/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -91,7 +91,22 @@
 
   /* Portfolio grid */
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--blue); color: var(--fg); text-decoration: none; isolation: isolate; padding: 18px 20px; }
+  .grid { grid-auto-flow: dense; }
+  .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--blue); color: var(--fg); text-decoration: none; isolation: isolate; padding: 18px 20px; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+  .tile.tall { grid-row: span 2; aspect-ratio: auto; }
+  .tile.media::before { content: "Play"; position: absolute; top: 16px; right: 18px; z-index: 1; font-weight: 800; font-stretch: 78%; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 2px; border-bottom: 2px solid var(--fg); opacity: 0; transform: translateY(-4px); transition: opacity 0.3s, transform 0.3s var(--ease); }
+  .tile.media:hover::before, .tile.media:focus-visible::before { opacity: 1; transform: none; }
+  .also { margin-top: 22px; font-size: 15px; color: var(--dim); max-width: 70ch; }
+  .player { border: 0; padding: 0; background: var(--ink); color: var(--fg); width: min(1200px, 94vw); max-width: none; border-radius: 10px; overflow: hidden; }
+  .player::backdrop { background: rgba(0,0,0,0.82); }
+  .player-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; }
+  .player-bar b { font-stretch: 72%; font-weight: 900; font-size: 20px; letter-spacing: -0.01em; }
+  .player-close { font-weight: 800; font-stretch: 78%; text-transform: uppercase; font-size: 14px; letter-spacing: 0.04em; border-bottom: 2px solid var(--blue2); padding-bottom: 2px; }
+  .player-close:hover { color: var(--blue2); }
+  .player-frame { aspect-ratio: 16 / 9; background: #000; }
+  .player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .player.vertical { width: min(520px, 94vw); }
+  .player.vertical .player-frame { aspect-ratio: 9 / 16; }
   .tile.alt { background: var(--blue2); }
   .tile.pale { background: var(--paper); color: var(--ink); }
   .tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 0.7s var(--ease); }
@@ -147,6 +162,8 @@
     .tile b { font-size: clamp(1.3rem, 6.4vw, 2rem); }
     .tile span { font-size: 12px; }
     .tile.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+    .tile.tall { grid-row: span 2; }
+    .tile.media::before { display: none; }
     .two { grid-template-columns: 1fr; }
     .foot { grid-template-columns: minmax(0, 1fr); }
   }
@@ -190,26 +207,49 @@
     <section class="sec on-ink" id="work" aria-labelledby="h-work">
       <header class="sec-head"><h2 class="sec-title cond" id="h-work">Selected work</h2><p class="lede">Commercials, conference coverage, social content and one short film. Pick a tile.</p></header>
       <div class="grid">
-        <a class="tile media wide" href="https://theprodrome.com" target="_blank" rel="noopener">
-          <video muted loop playsinline autoplay preload="metadata" poster="/assets/clip-video.jpg" aria-hidden="true"><source src="/assets/clip-video.mp4" type="video/mp4"></video>
+        <button class="tile media wide" type="button" data-drive="1elTqPyKkCcwi8pVI1QjIvp7TCd-PfqHf" data-title="Prodrome">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-prodrome.jpg" aria-hidden="true"><source src="/assets/work-prodrome.mp4" type="video/mp4"></video>
           <b>Prodrome</b><span>Short film. Wrote, directed, shot and cut.</span>
-        </a>
-        <a class="tile media" href="https://www.imdb.com/name/nm17354321/" target="_blank" rel="noopener">
-          <img src="/assets/donny-osmond-battlebots-las-vegas.jpg" alt="Cast and crew on the BattleBots set in Las Vegas" loading="lazy">
-          <b>BattleBots</b><span>Television, Las Vegas.</span>
-        </a>
-        <div class="tile"><b>Money 20/20</b><span>Conference production.</span></div>
-        <div class="tile alt"><b>Uber</b><span>Commercial.</span></div>
-        <a class="tile pale" href="https://tossitusa.com" target="_blank" rel="noopener"><b>TOSSIT</b><span>Brand films and social content.</span></a>
-        <div class="tile alt"><b>Delta</b></div>
-        <div class="tile"><b>Discovery Channel</b></div>
-        <div class="tile"><b>XGIMI</b></div>
-        <div class="tile pale"><b>Neutonic</b></div>
-        <div class="tile alt"><b>Master Kim's</b></div>
-        <div class="tile"><b>AMP</b></div>
-        <div class="tile alt"><b>Eric Roy LLP</b></div>
+        </button>
+        <button class="tile media tall" type="button" data-drive="1HuuE5FwlZ1FcSZluIfm67WT36AVUrrTq" data-title="BattleBots">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-battlebots.jpg" aria-hidden="true"><source src="/assets/work-battlebots.mp4" type="video/mp4"></video>
+          <b>BattleBots</b><span>Vertical series from the arena floor, Las Vegas.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1j7BVJ0Pk6Ee-JQBsSAmEqf-qv1xn8jbQ" data-title="Money 20/20">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-money2020.jpg" aria-hidden="true"><source src="/assets/work-money2020.mp4" type="video/mp4"></video>
+          <b>Money 20/20</b><span>SmartMeet conference promo, Las Vegas.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1nseU6pZLRyuqABCJgEoMlNqk5pnT-nPO" data-title="VinFast">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-vinfast.jpg" aria-hidden="true"><source src="/assets/work-vinfast.mp4" type="video/mp4"></video>
+          <b>VinFast</b><span>CES 2024 recap.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1Yqcx6kIwe8chXfGgm1hIzg_N1OhRMuXP" data-title="Sorensen Motorsports">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-sorensen.jpg" aria-hidden="true"><source src="/assets/work-sorensen.mp4" type="video/mp4"></video>
+          <b>Sorensen Motorsports</b><span>Formula Drift driver profile.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1PCJo8RKhrw2WifAJrq8nwaJ4mnQQcXIN" data-title="G-Sight">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-gsight.jpg" aria-hidden="true"><source src="/assets/work-gsight.mp4" type="video/mp4"></video>
+          <b>G-Sight</b><span>Product commercial.</span>
+        </button>
+        <button class="tile media tall" type="button" data-drive="1_vquMRWNCghT7ChT6_SHSL5RlMly0ewy" data-title="TOSSIT">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-tossit-strip.jpg" aria-hidden="true"><source src="/assets/work-tossit-strip.mp4" type="video/mp4"></video>
+          <b>TOSSIT</b><span>Social content, shot on the Strip.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1iji8glx9JLzbG9xlbNTl5jwa4U-WYRGZ" data-title="Brewing &amp; Distilling Center">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-brewing.jpg" aria-hidden="true"><source src="/assets/work-brewing.mp4" type="video/mp4"></video>
+          <b>Brewing &amp; Distilling Center</b><span>Course film.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1erRnv9d0o40qqfoLDsUCM21ujSOfqElZ" data-title="TOSSIT">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-tossit-howto.jpg" aria-hidden="true"><source src="/assets/work-tossit-howto.mp4" type="video/mp4"></video>
+          <b>TOSSIT</b><span>How to play, in 4K.</span>
+        </button>
+        <button class="tile media " type="button" data-drive="1jge_hpCDTSCxlnY_46A_m-mpGSw1a6Ak" data-title="Formula Drift">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-fdrift.jpg" aria-hidden="true"><source src="/assets/work-fdrift.mp4" type="video/mp4"></video>
+          <b>Formula Drift</b><span>Long-form episode with Sorensen Motorsports.</span>
+        </button>
         <a class="tile pale wide" href="https://instagram.com/realjsnow" target="_blank" rel="noopener"><b>@realjsnow</b><span>Reels and TikToks for an audience of 100K.</span></a>
       </div>
+      <p class="also">Also shot or cut for Uber, Delta, Discovery Channel, XGIMI, Neutonic, AMP, Master Kim's and Eric Roy LLP.</p>
     </section>
 
     <section class="sec on-blue" id="make" aria-labelledby="h-make">
@@ -248,6 +288,11 @@
     </section>
   </main>
 
+  <dialog class="player" id="player" aria-label="Video player">
+    <div class="player-bar"><b id="player-title"></b><button class="player-close" type="button" id="player-close" aria-label="Close">Close</button></div>
+    <div class="player-frame"><iframe id="player-frame" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  </dialog>
+
   <footer class="foot small on-ink">
     <p class="switch">Jason also shoots <a href="/photo/">headshots and photography</a> and works as an <a href="/acting/">actor</a>. One site, same person.</p>
     <nav class="socials" aria-label="Elsewhere">
@@ -268,6 +313,19 @@
       f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = "Jason Snow reel";
       frame.appendChild(f); frame.classList.add("playing");
     });
+
+    var dlg = document.getElementById("player"), pf = document.getElementById("player-frame"), pt = document.getElementById("player-title");
+    document.querySelectorAll(".tile[data-drive]").forEach(function (t) {
+      t.addEventListener("click", function () {
+        pt.textContent = t.dataset.title; dlg.classList.toggle("vertical", t.classList.contains("tall"));
+        pf.src = "https://drive.google.com/file/d/" + t.dataset.drive + "/preview";
+        dlg.showModal();
+      });
+    });
+    function closePlayer() { pf.src = "about:blank"; if (dlg.open) dlg.close(); }
+    document.getElementById("player-close").addEventListener("click", closePlayer);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closePlayer(); });
+    dlg.addEventListener("close", function () { pf.src = "about:blank"; });
 
     var form = document.getElementById("contact-form"), st = document.getElementById("form-status");
     form.addEventListener("submit", async function (e) {
