@@ -165,9 +165,12 @@
     .top-links a:not(.quote) { display: none; }
     .hero-h { font-size: clamp(2.6rem, 13vw, 4.6rem); }
     .hero-row { grid-template-columns: minmax(0, 1fr); }
-    .frame { aspect-ratio: 4 / 5; }
-    .frame .play { flex-direction: column; align-items: flex-start; }
-    .frame .play .meta { text-align: left; }
+    /* Phone: nothing sits on top of moving picture. The reel frame gets an ink strip under the video for the CTA, tiles put their captions below the loop. */
+    .frame { aspect-ratio: auto; padding-bottom: 66px; background: var(--ink); }
+    .frame video { position: static; display: block; aspect-ratio: 16 / 9; height: auto; }
+    .frame .play { background: none; align-items: flex-end; padding: 0 14px 18px; }
+    .frame .play .cta { font-size: 1.5rem; }
+    .frame .play .meta { font-size: 12px; }
     .sec-head, .row, .contact { grid-template-columns: minmax(0, 1fr); }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .tile { padding: 12px 12px; }
@@ -175,7 +178,16 @@
     .tile span { font-size: 12px; }
     .tile.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
     .tile.tall { grid-row: span 2; }
-    .tile.media::before { display: none; }
+    .tile.media::before, .tile.media::after { display: none; }
+    .tile.media { aspect-ratio: auto; padding: 0; justify-content: flex-start; }
+    .tile.media video, .tile.media img { position: static; display: block; aspect-ratio: 16 / 10; height: auto; z-index: 0; }
+    .tile.media.tall video, .tile.media.tall img { aspect-ratio: 9 / 16; }
+    .tile.media b { padding: 10px 12px 0; }
+    .tile.media span { padding: 0 12px 12px; margin-top: 4px; }
+    .player { width: 100vw; border-radius: 0; }
+    .player-frame { max-height: 72vh; }
+    .player.vertical { width: 100vw; }
+    .player.vertical .player-frame { aspect-ratio: auto; height: 72vh; }
     .two { grid-template-columns: 1fr; }
     .foot { grid-template-columns: minmax(0, 1fr); }
   }
