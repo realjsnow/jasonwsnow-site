@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jason Snow Video | Commercial, Conference and Social Video, Las Vegas</title>
-<meta name="description" content="Commercial video director and editor in Las Vegas with a specialty in conferences. Ten years of commercial, social media and conference production, directed, shot and cut by Jason Snow.">
+<meta name="description" content="Commercial video director and editor in Las Vegas with a specialty in conferences. Ten years of commercial, social media and conference production, with a crew sized to the job.">
 <link rel="canonical" href="https://jasonwsnow.com/video/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jason Snow Video | Commercial, Conference and Social Video, Las Vegas">
-<meta property="og:description" content="Commercial, conference and social video, directed, shot and cut in Las Vegas.">
+<meta property="og:description" content="Commercial, conference and social video, produced in Las Vegas.">
 <meta property="og:url" content="https://jasonwsnow.com/video/">
 <meta property="og:image" content="https://jasonwsnow.com/assets/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jasonwsnow.com/video/#service","name":"Jason Snow Video","url":"https://jasonwsnow.com/video/","image":"https://jasonwsnow.com/assets/og-share.jpg","description":"Commercial video director and editor in Las Vegas with a specialty in conferences. Commercial, social media and conference production, directed, shot and cut by Jason Snow.","areaServed":{"@type":"City","name":"Las Vegas"},"founder":{"@id":"https://jasonwsnow.com/#person"},"serviceType":["Brand video","Social content","Event video","Short film"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jasonwsnow.com/video/#service","name":"Jason Snow Video","url":"https://jasonwsnow.com/video/","image":"https://jasonwsnow.com/assets/og-share.jpg","description":"Commercial video director and editor in Las Vegas with a specialty in conferences. Commercial, social media and conference production, with a crew sized to the job.","areaServed":{"@type":"City","name":"Las Vegas"},"founder":{"@id":"https://jasonwsnow.com/#person"},"serviceType":["Brand video","Social content","Event video","Short film"]}
 </script>
 <style>
   /* VIDEO portfolio. The front door's language, in the video ink: blue is the ground here, not an accent. */
@@ -75,13 +75,18 @@
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 5; }
   .frame.playing .play, .frame.playing video { display: none; }
 
-  /* Client marquee, white on blue */
-  .marquee { overflow: hidden; border-top: 1px solid rgba(255,255,255,0.45); border-bottom: 1px solid rgba(255,255,255,0.45); padding: 16px 0; }
-  .marquee ul { display: flex; width: max-content; animation: slide 40s linear infinite; list-style: none; }
-  .marquee:hover ul { animation-play-state: paused; }
-  .marquee li { font-stretch: 72%; font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 3.2rem); letter-spacing: -0.01em; padding: 0 clamp(18px, 2.4vw, 36px); white-space: nowrap; }
-  .marquee li:nth-child(even) { color: var(--ink); }
-  @keyframes slide { to { transform: translateX(-50%); } }
+  /* Client logo wall, white on blue */
+  .clients { border-top: 1px solid rgba(255,255,255,0.45); border-bottom: 1px solid rgba(255,255,255,0.45); padding: 34px var(--pad); }
+  .clients ul { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 34px 28px; align-items: center; justify-items: center; max-width: 1400px; margin: 0 auto; }
+  .clients li { display: flex; align-items: center; justify-content: center; height: 40px; width: 100%; }
+  .clients img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: brightness(0) invert(1); }
+  .clients .l-uber img, .clients .l-xgimi img, .clients .l-tossit img { max-height: 28px; }
+  .clients .l-vinfast img, .clients .l-bdc img { max-height: 44px; }
+  .clients .l-delta img, .clients .l-neutonic img { max-height: 24px; }
+  .clients .l-battlebots img, .clients .l-formuladrift img, .clients .l-discovery img, .clients .l-sorensen img { max-height: 30px; }
+  .clients .l-money2020 img, .clients .l-gsight img, .clients .l-ericroy img { max-height: 36px; }
+  .clients .l-formuladrift img { filter: none; } /* pre-coloured: DRIFT letters carry the ground blue */
+  .clients .word { font-stretch: 72%; font-weight: 900; font-size: 1.55rem; letter-spacing: -0.01em; white-space: nowrap; }
 
   /* Sections */
   .sec { padding: clamp(56px, 7vw, 110px) var(--pad); }
@@ -104,7 +109,7 @@
   .player-close { font-weight: 800; font-stretch: 78%; text-transform: uppercase; font-size: 14px; letter-spacing: 0.04em; border-bottom: 2px solid var(--blue2); padding-bottom: 2px; }
   .player-close:hover { color: var(--blue2); }
   .player-frame { aspect-ratio: 16 / 9; background: #000; }
-  .player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .player-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
   .player.vertical { width: min(520px, 94vw); }
   .player.vertical .player-frame { aspect-ratio: 9 / 16; }
   .tile.alt { background: var(--blue2); }
@@ -149,6 +154,12 @@
   .copy { grid-column: 1 / -1; color: var(--dim); }
 
   @media (max-width: 860px) {
+    .clients { padding: 26px var(--pad); }
+    .clients ul { grid-template-columns: repeat(3, 1fr); gap: 26px 18px; }
+    .clients li { height: 32px; }
+    .clients .l-vinfast img, .clients .l-bdc img { max-height: 36px; }
+    .clients .l-money2020 img, .clients .l-gsight img, .clients .l-ericroy img { max-height: 30px; }
+    .clients .word { font-size: 1.25rem; }
     .wordmark { white-space: nowrap; font-size: 18px; }
     .top-links a:not(.quote) { display: none; }
     .hero-h { font-size: clamp(2.6rem, 13vw, 4.6rem); }
@@ -185,7 +196,7 @@
       <h1 class="hero-h cond">Commercial video director and editor, <em>with a specialty in conferences.</em></h1>
       <div class="hero-row">
         <div>
-          <p class="hero-p">Ten years in video production, focused on commercial, social media and conference work in Las Vegas and on location. Directed, shot and cut by me.</p>
+          <p class="hero-p">Ten years in video production, focused on commercial, social media and conference work in Las Vegas and on location. One director from brief to delivery, with a crew built for the job.</p>
           <a class="cta" href="#work">See the work</a>
         </div>
         <div class="frame" id="frame">
@@ -195,55 +206,69 @@
       </div>
     </section>
 
-    <div class="marquee" aria-label="Clients">
+    <section class="clients" aria-label="Clients">
       <ul>
-        <li>Uber</li><li>Delta</li><li>Discovery Channel</li><li>XGIMI</li><li>Money 20/20</li><li>TOSSIT</li><li>Neutonic</li><li>BattleBots</li><li>Master Kim's</li><li>Eric Roy LLP</li><li>AMP</li><li>Prodrome</li>
-        <li aria-hidden="true">Uber</li><li aria-hidden="true">Delta</li><li aria-hidden="true">Discovery Channel</li><li aria-hidden="true">XGIMI</li><li aria-hidden="true">Money 20/20</li><li aria-hidden="true">TOSSIT</li><li aria-hidden="true">Neutonic</li><li aria-hidden="true">BattleBots</li><li aria-hidden="true">Master Kim's</li><li aria-hidden="true">Eric Roy LLP</li><li aria-hidden="true">AMP</li><li aria-hidden="true">Prodrome</li>
+        <li class="l-uber"><img src="/assets/logo-uber.svg" alt="Uber" loading="lazy"></li>
+        <li class="l-delta"><img src="/assets/logo-delta.svg" alt="Delta" loading="lazy"></li>
+        <li class="l-discovery"><img src="/assets/logo-discovery.svg" alt="Discovery Channel" loading="lazy"></li>
+        <li class="l-vinfast"><img src="/assets/logo-vinfast.svg" alt="VinFast" loading="lazy"></li>
+        <li class="l-battlebots"><img src="/assets/logo-battlebots.png" alt="BattleBots" loading="lazy"></li>
+        <li class="l-money2020"><img src="/assets/logo-money2020.png" alt="Money 20/20" loading="lazy"></li>
+        <li class="l-formuladrift"><img src="/assets/logo-formuladrift.svg" alt="Formula Drift" loading="lazy"></li>
+        <li class="l-xgimi"><img src="/assets/logo-xgimi.svg" alt="XGIMI" loading="lazy"></li>
+        <li class="l-neutonic"><img src="/assets/logo-neutonic.svg" alt="Neutonic" loading="lazy"></li>
+        <li class="l-gsight"><img src="/assets/logo-gsight.png" alt="G-Sight" loading="lazy"></li>
+        <li class="l-sorensen"><img src="/assets/logo-sorensen.png" alt="Sorensen Motorsports" loading="lazy"></li>
+        <li class="l-bdc"><img src="/assets/logo-bdc.svg" alt="Brewing &amp; Distilling Center" loading="lazy"></li>
+        <li class="l-ericroy"><img src="/assets/logo-ericroy.png" alt="Eric Roy Law Firm" loading="lazy"></li>
+        <li class="l-tossit"><img src="/assets/logo-tossit.png" alt="TOSSIT" loading="lazy"></li>
+        <li class="word">Master Kim's</li>
+        <li class="word">AMP</li>
       </ul>
-    </div>
+    </section>
   </div>
 
   <main>
     <section class="sec on-ink" id="work" aria-labelledby="h-work">
       <header class="sec-head"><h2 class="sec-title cond" id="h-work">Selected work</h2><p class="lede">Commercials, conference coverage, social content and one short film. Pick a tile.</p></header>
       <div class="grid">
-        <button class="tile media wide" type="button" data-drive="1elTqPyKkCcwi8pVI1QjIvp7TCd-PfqHf" data-title="Prodrome">
+        <button class="tile media wide" type="button" data-src="/assets/full-prodrome.mp4" data-title="Prodrome">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-prodrome.jpg" aria-hidden="true"><source src="/assets/work-prodrome.mp4" type="video/mp4"></video>
           <b>Prodrome</b><span>Short film. Wrote, directed, shot and cut.</span>
         </button>
-        <button class="tile media tall" type="button" data-drive="1HuuE5FwlZ1FcSZluIfm67WT36AVUrrTq" data-title="BattleBots">
+        <button class="tile media tall" type="button" data-src="/assets/full-battlebots.mp4" data-title="BattleBots">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-battlebots.jpg" aria-hidden="true"><source src="/assets/work-battlebots.mp4" type="video/mp4"></video>
           <b>BattleBots</b><span>Vertical series from the arena floor, Las Vegas.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1j7BVJ0Pk6Ee-JQBsSAmEqf-qv1xn8jbQ" data-title="Money 20/20">
+        <button class="tile media " type="button" data-src="/assets/full-money2020.mp4" data-title="Money 20/20">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-money2020.jpg" aria-hidden="true"><source src="/assets/work-money2020.mp4" type="video/mp4"></video>
           <b>Money 20/20</b><span>SmartMeet conference promo, Las Vegas.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1nseU6pZLRyuqABCJgEoMlNqk5pnT-nPO" data-title="VinFast">
+        <button class="tile media " type="button" data-src="/assets/full-vinfast.mp4" data-title="VinFast">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-vinfast.jpg" aria-hidden="true"><source src="/assets/work-vinfast.mp4" type="video/mp4"></video>
           <b>VinFast</b><span>CES 2024 recap.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1Yqcx6kIwe8chXfGgm1hIzg_N1OhRMuXP" data-title="Sorensen Motorsports">
+        <button class="tile media " type="button" data-src="/assets/full-sorensen.mp4" data-title="Sorensen Motorsports">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-sorensen.jpg" aria-hidden="true"><source src="/assets/work-sorensen.mp4" type="video/mp4"></video>
           <b>Sorensen Motorsports</b><span>Formula Drift driver profile.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1PCJo8RKhrw2WifAJrq8nwaJ4mnQQcXIN" data-title="G-Sight">
+        <button class="tile media " type="button" data-src="/assets/full-gsight.mp4" data-title="G-Sight">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-gsight.jpg" aria-hidden="true"><source src="/assets/work-gsight.mp4" type="video/mp4"></video>
           <b>G-Sight</b><span>Product commercial.</span>
         </button>
-        <button class="tile media tall" type="button" data-drive="1_vquMRWNCghT7ChT6_SHSL5RlMly0ewy" data-title="TOSSIT">
+        <button class="tile media tall" type="button" data-src="/assets/full-tossit-strip.mp4" data-title="TOSSIT">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-tossit-strip.jpg" aria-hidden="true"><source src="/assets/work-tossit-strip.mp4" type="video/mp4"></video>
           <b>TOSSIT</b><span>Social content, shot on the Strip.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1iji8glx9JLzbG9xlbNTl5jwa4U-WYRGZ" data-title="Brewing &amp; Distilling Center">
+        <button class="tile media " type="button" data-src="/assets/full-brewing.mp4" data-title="Brewing &amp; Distilling Center">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-brewing.jpg" aria-hidden="true"><source src="/assets/work-brewing.mp4" type="video/mp4"></video>
           <b>Brewing &amp; Distilling Center</b><span>Course film.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1erRnv9d0o40qqfoLDsUCM21ujSOfqElZ" data-title="TOSSIT">
+        <button class="tile media " type="button" data-src="/assets/full-tossit-howto.mp4" data-title="TOSSIT">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-tossit-howto.jpg" aria-hidden="true"><source src="/assets/work-tossit-howto.mp4" type="video/mp4"></video>
           <b>TOSSIT</b><span>How to play, in 4K.</span>
         </button>
-        <button class="tile media " type="button" data-drive="1jge_hpCDTSCxlnY_46A_m-mpGSw1a6Ak" data-title="Formula Drift">
+        <button class="tile media " type="button" data-src="/assets/full-fdrift.mp4" data-title="Formula Drift">
           <video muted loop playsinline autoplay preload="metadata" poster="/assets/work-fdrift.jpg" aria-hidden="true"><source src="/assets/work-fdrift.mp4" type="video/mp4"></video>
           <b>Formula Drift</b><span>Long-form episode with Sorensen Motorsports.</span>
         </button>
@@ -253,12 +278,12 @@
     </section>
 
     <section class="sec on-blue" id="make" aria-labelledby="h-make">
-      <header class="sec-head"><h2 class="sec-title cond" id="h-make">What I make</h2><p class="lede">You brief one person. That person writes the shot plan, shoots it, cuts it and delivers it for wherever it will run.</p></header>
+      <header class="sec-head"><h2 class="sec-title cond" id="h-make">What I make</h2><p class="lede">One point of contact from brief to delivery. The crew scales with the job, from a single camera to a full production team.</p></header>
       <div class="rows">
         <div class="row"><h3>Commercials and brand films</h3><div><p>Launch films, product demos and ads. Scripted, shot and cut for the platform they will run on, with the hooks and aspect ratios each one needs.</p><ul><li>Script and shot plan included</li><li>Studio or on location</li><li>Finished cuts in 16:9, 9:16 and 1:1</li></ul></div></div>
         <div class="row"><h3>Conference and event production</h3><div><p>Keynotes, panels, sponsor spots and recaps. A same-week highlight cut while the event is still news, and clean coverage you can use all year.</p><ul><li>Same-week highlight edit</li><li>Speaker and sponsor cutdowns</li><li>Stills from the same day if you need them</li></ul></div></div>
-        <div class="row"><h3>Social media content</h3><div><p>Reels, TikToks and UGC-style spots, written, shot and cut in batches so your calendar stays full. On camera myself if you want a face.</p><ul><li>Batch days for a month of posts</li><li>Native captions and cover frames</li><li>Hooks tested on an account of 100K</li></ul></div></div>
-        <div class="row"><h3>Short film and narrative</h3><div><p>Writing, directing and editing. Prodrome is mine start to finish. If your brand story needs an actual story, this is the door.</p><ul><li>Script to final grade</li><li>Casting through a working actor's network</li></ul></div></div>
+        <div class="row"><h3>Social media content</h3><div><p>Reels, TikToks and UGC-style spots, written, shot and cut in batches so your calendar stays full. Talent cast as the piece needs, me included if you want a familiar face.</p><ul><li>Batch days for a month of posts</li><li>Native captions and cover frames</li><li>Hooks tested on an account of 100K</li></ul></div></div>
+        <div class="row"><h3>Short film and narrative</h3><div><p>Writing, directing and editing. Prodrome went from script to screen with a cast and crew I put together. If your brand story needs an actual story, this is the door.</p><ul><li>Script to final grade</li><li>Casting through a working actor's network</li></ul></div></div>
       </div>
     </section>
 
@@ -290,7 +315,7 @@
 
   <dialog class="player" id="player" aria-label="Video player">
     <div class="player-bar"><b id="player-title"></b><button class="player-close" type="button" id="player-close" aria-label="Close">Close</button></div>
-    <div class="player-frame"><iframe id="player-frame" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+    <div class="player-frame"><video id="player-video" controls playsinline preload="none"></video></div>
   </dialog>
 
   <footer class="foot small on-ink">
@@ -314,18 +339,19 @@
       frame.appendChild(f); frame.classList.add("playing");
     });
 
-    var dlg = document.getElementById("player"), pf = document.getElementById("player-frame"), pt = document.getElementById("player-title");
-    document.querySelectorAll(".tile[data-drive]").forEach(function (t) {
+    var dlg = document.getElementById("player"), pv = document.getElementById("player-video"), pt = document.getElementById("player-title");
+    document.querySelectorAll(".tile[data-src]").forEach(function (t) {
       t.addEventListener("click", function () {
         pt.textContent = t.dataset.title; dlg.classList.toggle("vertical", t.classList.contains("tall"));
-        pf.src = "https://drive.google.com/file/d/" + t.dataset.drive + "/preview";
-        dlg.showModal();
+        pv.poster = t.querySelector("video").poster; pv.src = t.dataset.src;
+        dlg.showModal(); var p = pv.play(); if (p && p.catch) p.catch(function () {});
       });
     });
-    function closePlayer() { pf.src = "about:blank"; if (dlg.open) dlg.close(); }
+    function stopPlayer() { pv.pause(); pv.removeAttribute("src"); pv.load(); }
+    function closePlayer() { stopPlayer(); if (dlg.open) dlg.close(); }
     document.getElementById("player-close").addEventListener("click", closePlayer);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) closePlayer(); });
-    dlg.addEventListener("close", function () { pf.src = "about:blank"; });
+    dlg.addEventListener("close", stopPlayer);
 
     var form = document.getElementById("contact-form"), st = document.getElementById("form-status");
     form.addEventListener("submit", async function (e) {
