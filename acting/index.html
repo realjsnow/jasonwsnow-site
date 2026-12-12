@@ -23,78 +23,119 @@
 {"@context":"https://schema.org","@type":"Person","@id":"https://jasonwsnow.com/#person","name":"Jason Snow","url":"https://jasonwsnow.com/acting/","image":"https://jasonwsnow.com/assets/jason-snow-headshot.jpg","jobTitle":"Actor","height":"6 ft 1 in","weight":"160 lb","homeLocation":{"@type":"City","name":"Las Vegas"},"sameAs":["https://www.imdb.com/name/nm17354321/","https://www.backstage.com/u/jason-w-snow/","https://resumes.actorsaccess.com/jasonsnow","https://instagram.com/realjsnow"]}
 </script>
 <style>
-  /* ACTING. A call sheet: grey paper, black type set in columns, one magenta mark.
-     Nothing is sold here; it is a document a casting director can scan in ten seconds. */
   :root {
-    --paper: #ebebe8; --card: #f6f6f4; --ink: #111111; --mute: #6c6c68; --line: #cfcfca; --mag: #ff2d8a;
+    --mag: #ff2d8a; --mag2: #ff5ea6; --ink: #000; --paper: #f4f4f1; --fg: #fff; --dim: #8e8e8a; --line: #2a2a2c; --line-paper: #cfcfca; --mute: #6c6c68;
+    --imdb: #f5c518; --bstage: #6c5ce7;
     --pad: clamp(18px, 3vw, 56px); --ease: cubic-bezier(0.7, 0, 0.2, 1);
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.45; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  html.now *, html.now *::before, html.now *::after { transition: none !important; }
+  body { font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.45; background: var(--ink); color: var(--fg); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  img { display: block; max-width: 100%; }
+  img, video { display: block; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .small { font-size: 12.5px; line-height: 1.35; }
-  .mute { color: var(--mute); }
-  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .cond { font-stretch: 72%; font-weight: 900; letter-spacing: -0.015em; line-height: 0.9; }
+  .small { font-size: 13px; line-height: 1.35; }
 
-  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; padding: 13px 20px 13px 15px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; line-height: 1; text-decoration: none; transition: color 0.35s var(--ease); }
-  .btn::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--mag); flex: none; z-index: -1; transition: transform 0.5s var(--ease); }
-  .btn:hover, .btn:focus-visible { color: #fff; }
-  .btn:hover::before, .btn:focus-visible::before { transform: scale(40); }
-  .btn--line { background: transparent; color: var(--ink); }
-  .btn--line:hover { color: #fff; }
+  /* Underlined bar CTA, as on the video page */
+  .cta { --bar: var(--fg); --bar2: var(--ink); position: relative; display: inline-block; padding: 0 0 0.22em; margin-left: -0.02em; font-weight: 900; font-stretch: 78%; font-size: clamp(1.5rem, 2.4vw, 2.4rem); letter-spacing: -0.025em; text-transform: uppercase; line-height: 1; text-decoration: none; color: inherit; }
+  .cta::before, .cta::after { content: ""; position: absolute; left: 0.02em; right: 0; bottom: 0; height: 0.14em; background: var(--bar); }
+  .cta::after { background: var(--bar2); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .cta:hover::after, .cta:focus-visible::after { transform: scaleX(1); }
+  .on-mag { background: var(--mag); color: var(--fg); }
+  .on-ink { background: var(--ink); color: var(--fg); }
+  .on-ink .cta { --bar: var(--mag); --bar2: var(--fg); }
+  .on-paper { background: var(--paper); color: var(--ink); }
+  .on-paper .cta { --bar: var(--mag); --bar2: var(--ink); }
 
-  .top { position: sticky; top: 0; z-index: 20; background: rgba(235,235,232,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-bottom: 1px solid var(--ink); }
-  .wordmark { text-decoration: none; font-weight: 700; letter-spacing: -0.02em; font-size: 18px; }
+  .top { position: sticky; top: 0; z-index: 20; color: var(--fg); background: rgba(255,45,138,0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 16px var(--pad); }
+  .wordmark { text-decoration: none; display: flex; align-items: baseline; gap: 10px; font-weight: 800; letter-spacing: -0.03em; font-size: 20px; }
   .wordmark::before { content: "\2190"; display: inline-block; font-weight: 500; margin-right: 2px; transition: transform 0.3s var(--ease); }
   .wordmark:hover::before, .wordmark:focus-visible::before { transform: translateX(-5px); }
-  .wordmark i { font-style: normal; font-weight: 400; color: var(--mute); margin-left: 8px; }
+  .wordmark i { font-style: normal; font-weight: 500; font-size: 15px; opacity: 0.8; }
   .top-links { display: flex; gap: 22px; align-items: center; }
-  .top-links a:not(.btn) { text-decoration: none; font-size: 14px; font-weight: 500; } .top-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .top-links a { text-decoration: none; font-size: 14px; font-weight: 500; } .top-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .top-links .casting { font-weight: 900; font-stretch: 78%; text-transform: uppercase; font-size: 15px; letter-spacing: 0.02em; padding-bottom: 2px; border-bottom: 3px solid var(--fg); } .top-links .casting:hover { text-decoration: none; border-color: var(--ink); }
 
-  /* Sheet header */
-  .sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; border-bottom: 1px solid var(--ink); }
-  .head-pic { position: relative; border-right: 1px solid var(--ink); background: #ddd; overflow: hidden; aspect-ratio: 4 / 5; }
-  .head-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-  .head-pic .m { filter: url(#mag); transition: opacity 0.6s var(--ease); }
-  .head-pic:hover .m { opacity: 0; }
-  .head-copy { padding: var(--pad); display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-  .kicker { display: flex; justify-content: space-between; gap: 16px; }
-  .kicker .status { display: inline-flex; align-items: center; gap: 8px; }
-  .kicker .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mag); }
-  h1 { position: relative; z-index: 2; font-weight: 800; letter-spacing: -0.05em; line-height: 0.86; font-size: clamp(3.2rem, 10.4vw, 10.2rem); margin-left: calc(-1 * clamp(36px, 11vw, 200px)); text-wrap: balance; }
-  h1 span { display: block; }
-  h1 span + span { padding-left: clamp(36px, 11vw, 200px); }
-  .line { font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.3; letter-spacing: -0.015em; max-width: 36ch; text-wrap: pretty; }
-  .stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px clamp(22px, 3.4vw, 56px); border-top: 1px solid var(--ink); padding-top: 14px; }
-  .stats dt { font-size: 12px; color: var(--mute); }
-  .stats dd { font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.35rem); letter-spacing: -0.02em; }
-  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: auto; }
-  .ctas .txt { font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: inset 0 -2px var(--mag); padding-bottom: 1px; transition: color 0.2s var(--ease); }
-  .ctas .txt:hover { color: var(--mag); }
+  /* Hero on magenta: the line, then the reel and the headshot side by side */
+  .hero { padding: clamp(16px, 2.6vw, 36px) var(--pad) clamp(28px, 4vw, 56px); display: grid; gap: clamp(20px, 2.6vw, 34px); }
+  .hero-h { font-size: clamp(2.4rem, 4.7vw, 5.2rem); max-width: 26ch; }
+  .hero-h em { font-style: normal; color: var(--ink); }
+  .hero-row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--pad); align-items: start; }
+  .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border-radius: 8px; isolation: isolate; }
+  .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame .play { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: clamp(14px, 2vw, 28px); background: linear-gradient(transparent 55%, rgba(0,0,0,0.6)); width: 100%; color: var(--fg); }
+  .frame .play .cta { --bar: var(--mag); --bar2: var(--fg); font-size: clamp(1.4rem, 2.6vw, 2.6rem); }
+  .frame .play .meta { font-size: 13px; font-weight: 500; opacity: 0.85; text-align: right; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 5; }
+  .frame.playing .play, .frame.playing video { display: none; }
+  .hero-under { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; margin-top: 20px; }
+  .hero-p { font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.4; max-width: 40ch; text-wrap: pretty; }
+  .stats { display: grid; grid-auto-flow: column; gap: 6px clamp(18px, 2.4vw, 40px); }
+  .stats dt { font-size: 12px; opacity: 0.75; }
+  .stats dd { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .shot { position: relative; display: block; width: 100%; text-decoration: none; color: inherit; }
+  .shot .pic { aspect-ratio: 4 / 5; overflow: hidden; background: #222; border-radius: 8px; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 0.7s var(--ease); }
+  .shot:hover img { transform: scale(1.03); }
+  .shot .cap { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px 0; font-size: 13px; font-weight: 500; }
+  .shot .cap span:last-child { opacity: 0.8; }
 
-  /* Sections as rows of the sheet */
-  .sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px var(--pad); padding: clamp(28px, 4vw, 48px) var(--pad); border-bottom: 1px solid var(--ink); }
-  .sec-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
-  .sec-aside { display: block; margin-top: 8px; color: var(--mute); font-size: 13px; }
+  /* Brands acted for, white on magenta */
+  .clients { border-top: 1px solid rgba(255,255,255,0.45); border-bottom: 1px solid rgba(255,255,255,0.45); padding: 30px var(--pad); }
+  .clients ul { --n: 6; --g: 28px; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px var(--g); align-items: center; max-width: 1400px; margin: 0 auto; }
+  .clients li { display: flex; align-items: center; justify-content: center; height: 36px; flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); }
+  .clients img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: brightness(0) invert(1); }
+  .clients .l-uber img, .clients .l-xgimi img, .clients .l-tossit img { max-height: 26px; }
+  .clients .l-delta img, .clients .l-neutonic img { max-height: 22px; }
+  .clients .l-battlebots img, .clients .l-discovery img, .clients .l-amp img { max-height: 28px; }
+  .clients .l-money2020 img, .clients .l-ericroy img { max-height: 34px; }
+  .clients .l-masterkims img { max-height: 38px; }
 
-  .reel { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; cursor: pointer; }
-  .reel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.8s var(--ease); }
-  .reel:hover img { transform: scale(1.02); }
-  .reel .play { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 14px; color: #fff; font-weight: 600; font-size: 15px; }
-  .reel .play::before { content: ""; width: 56px; height: 56px; border-radius: 50%; background: var(--mag); flex: none; background-image: linear-gradient(#fff, #fff); background-size: 0 0; }
-  .reel .play i { position: absolute; left: 22px; bottom: 36px; width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent #fff; }
-  .reel .play b { font-weight: 600; } .reel .play span { font-family: var(--mono); font-size: 12px; opacity: 0.85; margin-left: 2px; }
-  .reel:hover .play::before { transform: scale(1.08); } .reel .play::before { transition: transform 0.4s var(--ease); }
-  .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .sec { padding: clamp(56px, 7vw, 110px) var(--pad); }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 16px 48px; margin-bottom: clamp(24px, 3vw, 44px); }
+  .sec-title { font-size: clamp(2.6rem, 6.2vw, 6.4rem); }
+  .lede { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 36ch; text-wrap: pretty; }
 
-  .group { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .group:first-child { border-top: 0; padding-top: 0; }
-  .group-name { font-size: 13px; font-weight: 600; padding-top: 3px; }
+  /* Looks, on black: tiles like the video page's work grid */
+  .looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: #1a1a1a; color: var(--fg); isolation: isolate; padding: 16px; width: 100%; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; z-index: -1; transition: transform 0.7s var(--ease); }
+  .tile.tight img { object-position: 50% 8%; transform: scale(1.5); transform-origin: 50% 20%; } .tile.tight:hover img { transform: scale(1.56); }
+  .tile.low img { object-position: 50% 60%; }
+  .tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 55%, rgba(0,0,0,0.72)); }
+  .tile:hover img { transform: scale(1.04); }
+  .tile b { font-stretch: 72%; font-weight: 900; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: 0.92; letter-spacing: -0.015em; }
+  .tile span { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; opacity: 0.85; }
+  .tile::before { content: "View"; position: absolute; top: 14px; right: 16px; z-index: 1; font-weight: 800; font-stretch: 78%; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 2px; border-bottom: 2px solid var(--mag); opacity: 0; transform: translateY(-4px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+  .tile:hover::before, .tile:focus-visible::before { opacity: 1; transform: none; }
+  .looks-note { margin-top: 18px; color: var(--dim); font-size: 14px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .looks-note a { color: var(--fg); text-decoration: none; box-shadow: inset 0 -2px var(--mag); } .looks-note a:hover { color: var(--mag2); }
+
+  /* Resume on paper, with the Backstage strip and the big profile links first */
+  .resume-meta { display: grid; gap: 14px; }
+  .resume-meta .cta { justify-self: start; }
+  .verified { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 18px clamp(18px, 3vw, 44px); align-items: center; padding: 20px 24px; border: 3px solid var(--ink); border-radius: 14px; text-decoration: none; margin-bottom: 14px; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); background: #fff; }
+  .verified:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--bstage); }
+  .verified .vtag { background: var(--bstage); color: #fff; font-weight: 900; font-stretch: 78%; text-transform: uppercase; letter-spacing: 0.03em; font-size: 14px; padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
+  .verified .badge { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; }
+  .verified .badge i { font-style: normal; font-size: 22px; line-height: 1; grid-row: span 2; }
+  .verified .badge b { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; line-height: 1.1; }
+  .verified .badge span { font-size: 13px; color: var(--mute); line-height: 1.2; }
+  .verified .go { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .verified .go::after { content: " \2197"; }
+  .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(28px, 4vw, 56px); }
+  .links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 10px; text-decoration: none; font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.01em; line-height: 1; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+  .links a::after { content: "\2197"; font-weight: 500; font-stretch: 100%; font-size: 1.1rem; }
+  .links a:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -12px rgba(0,0,0,0.5); }
+  .links .imdb { background: var(--imdb); color: var(--ink); }
+  .links .bstage { background: var(--bstage); color: #fff; }
+  .links .aa { background: var(--ink); color: #fff; }
+  .group { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line-paper); }
+  .group:first-child { border-top: 1px solid var(--ink); }
+  .group-name { font-size: 13px; font-weight: 700; padding-top: 3px; }
   .group-name span { color: var(--mute); margin-left: 6px; font-weight: 400; }
   .credit-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 4px 20px; align-items: baseline; padding: 6px 0; }
   .credit-title { font-weight: 600; letter-spacing: -0.01em; }
@@ -104,126 +145,159 @@
   .skills { list-style: none; columns: 3; column-gap: 28px; font-size: 15px; line-height: 1.5; }
   .skills li { break-inside: avoid; }
 
-  .shots { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px clamp(28px, 4vw, 64px); align-items: start; }
-  .shot { display: block; width: 100%; background: #fff; padding: 14px 14px 0; box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 18px 40px -18px rgba(0,0,0,0.35); transition: transform 0.5s var(--ease); }
-  .shot:hover { transform: translateY(-3px) rotate(-0.4deg); }
-  .shot .pic { aspect-ratio: 4 / 5; overflow: hidden; background: #ddd; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-  .shot .cap { display: flex; justify-content: space-between; gap: 10px; padding: 12px 2px 14px; font-size: 13px; letter-spacing: 0.02em; }
-  .shot .cap span:last-child { color: var(--mute); }
-  .shot-notes { display: grid; gap: 18px; max-width: 40ch; font-size: 15px; line-height: 1.45; }
-  .shot-notes p { text-wrap: pretty; }
-  .shot-notes ul { list-style: none; display: grid; gap: 10px; }
-  .shot-notes li { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
-  .shot-notes li a { font-weight: 600; text-decoration: none; box-shadow: inset 0 -2px var(--mag); } .shot-notes li a:hover { color: var(--mag); }
-  .shot-notes li span { color: var(--mute); font-size: 13px; }
-
-  .links { display: grid; }
-  .links a { display: flex; justify-content: flex-start; align-items: baseline; gap: 22px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
-  .links a:first-child { border-top: 0; padding-top: 0; }
-  .links a:hover b { color: var(--mag); box-shadow: inset 0 -2px var(--mag); }
-  .links b { font-weight: 700; font-size: clamp(1.3rem, 2vw, 1.8rem); letter-spacing: -0.025em; transition: color 0.2s var(--ease); }
-  .links span { font-size: 14px; color: var(--mute); }
-
+  /* Casting on magenta */
   .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 640px; }
-  .field { display: grid; gap: 6px; } .field span { font-size: 13px; color: var(--mute); }
-  input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid #b9b9b4; border-radius: 4px; padding: 13px 15px; width: 100%; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+  .field { display: grid; gap: 6px; } .field span { font-size: 13px; color: rgba(255,255,255,0.82); }
+  input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid transparent; border-radius: 6px; padding: 13px 15px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--ink); outline-offset: 0; }
+  ::placeholder { color: #8a8a86; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .send-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .send-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 8px; }
+  .botcheck { position: absolute; left: -9999px; }
 
-  .foot { padding: 24px var(--pad) 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; }
-  .switch { color: var(--mute); max-width: 48ch; font-size: 14px; }
-  .switch a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); } .switch a:hover { color: var(--mag); border-color: var(--mag); }
+  .foot { padding: 24px var(--pad) 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; border-top: 1px solid var(--line); }
+  .switch { color: var(--dim); max-width: 48ch; font-size: 14px; }
+  .switch a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--fg); } .switch a:hover { color: var(--mag2); border-color: var(--mag2); }
   .socials { display: flex; gap: 18px; font-size: 14px; } .socials a { text-decoration: none; } .socials a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .copy { grid-column: 1 / -1; color: var(--mute); font-size: 13px; }
+  .copy { grid-column: 1 / -1; color: var(--dim); font-size: 13px; }
 
-  .lb { --bar: 56px; --foot: 64px; position: fixed; inset: 0; z-index: 100; background: rgba(235,235,232,0.97); display: none; }
+  /* Lightbox: fixed stage, as on the photo page, on black */
+  .lb { --bar: 56px; --foot: 104px; --wing: clamp(56px, 8vw, 120px); position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.96); display: none; color: var(--fg); }
   .lb.open { display: block; }
-  .lb-bar { position: absolute; top: 0; left: 0; right: 0; height: var(--bar); display: flex; justify-content: space-between; align-items: center; padding: 0 var(--pad); font-size: 14px; border-bottom: 1px solid var(--ink); }
+  .lb-bar { position: absolute; top: 0; left: 0; right: 0; height: var(--bar); display: flex; justify-content: space-between; align-items: center; padding: 0 var(--pad); font-size: 14px; border-bottom: 1px solid var(--line); }
+  .lb-bar .n { color: var(--dim); font-variant-numeric: tabular-nums; }
   .lb-bar .actions { display: flex; gap: 18px; } .lb-bar button, .lb-bar a { font-weight: 600; }
-  .lb-stage { position: absolute; top: var(--bar); bottom: var(--foot); left: 10px; right: 10px; }
-  .lb-stage img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: calc(100% - 24px); width: auto; height: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.18); opacity: 0; transition: opacity 0.25s var(--ease); }
+  .lb-stage { position: absolute; top: var(--bar); bottom: var(--foot); left: var(--wing); right: var(--wing); }
+  .lb-stage img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: calc(100% - 32px); width: auto; height: auto; border-radius: 4px; opacity: 0; transition: opacity 0.25s var(--ease); }
   .lb-stage img.ready { opacity: 1; }
-  .lb-foot { position: absolute; left: 0; right: 0; bottom: 0; height: var(--foot); display: flex; align-items: center; justify-content: center; padding: 0 var(--pad); font-size: 14px; border-top: 1px solid var(--ink); }
+  .lb-arrow { position: absolute; top: var(--bar); bottom: var(--foot); width: var(--wing); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 300; line-height: 1; opacity: 0.55; transition: opacity 0.2s var(--ease); }
+  .lb-arrow:hover, .lb-arrow:focus-visible { opacity: 1; }
+  .lb-arrow.prev { left: 0; } .lb-arrow.next { right: 0; }
+  .lb-foot { position: absolute; left: 0; right: 0; bottom: 0; height: var(--foot); display: grid; grid-template-rows: auto auto; align-content: center; gap: 10px; padding: 0 var(--pad); border-top: 1px solid var(--line); }
+  .lb-cap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; font-size: 14px; text-align: center; }
+  .lb-cap button { font-weight: 600; visibility: hidden; }
+  .lb-thumbs { display: flex; justify-content: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 3px; }
+  .lb-thumbs::-webkit-scrollbar { display: none; }
+  .lb-thumbs button { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 4px; overflow: hidden; opacity: 0.4; transition: opacity 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  .lb-thumbs button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .lb-thumbs button:hover { opacity: 0.8; }
+  .lb-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--mag); }
 
-
-
-  /* Between pages: the front door's word floods in this colour, this page fades up under it; the wordmark floods back out */
+  /* Between pages */
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: 0.45s var(--ease) both vt-out; }
   ::view-transition-new(root) { animation: 0.45s var(--ease) both vt-in; }
   @keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
   .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--mag); clip-path: circle(0px at 50% 50%); }
-  .botcheck { position: absolute; left: -9999px; }
+
   @media (max-width: 860px) {
-    .wordmark { white-space: nowrap; font-size: 16px; }
-    .top .btn { padding: 11px 14px 11px 12px; font-size: 14px; white-space: nowrap; }
-    .top-links a:not(.btn) { display: none; }
-    .sheet, .sec, .foot { grid-template-columns: minmax(0, 1fr); }
-    .head-pic { border-right: 0; border-bottom: 1px solid var(--ink); aspect-ratio: 4 / 4.4; }
-    .head-copy { padding: 0 var(--pad) 24px; gap: 16px; }
-    .kicker { order: 1; justify-content: flex-start; } .kicker span:last-child { display: none; }
-    .ctas { order: 2; margin-top: 4px; }
-    h1 { margin-left: 0; margin-top: -0.46em; font-size: clamp(3.6rem, 19vw, 5.6rem); }
-    h1 span + span { padding-left: 0.9em; }
-    .stats { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
-    .shots { grid-template-columns: minmax(0, 1fr); } .shot { max-width: 320px; }
-    .links a { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .wordmark { white-space: nowrap; font-size: 17px; }
+    .top-links a:not(.casting) { display: none; }
+    .hero-row { grid-template-columns: minmax(0, 1fr); }
+    .hero-row .shot { max-width: 320px; }
+    .hero-under { grid-template-columns: minmax(0, 1fr); }
+    .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .clients { padding: 24px var(--pad); } .clients ul { --n: 3; --g: 18px; gap: 24px var(--g); } .clients li { height: 30px; }
+    .sec-head, .foot { grid-template-columns: minmax(0, 1fr); }
+    .looks { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; }
+    .verified { grid-template-columns: 1fr; gap: 14px; padding: 16px; } .verified .vtag { justify-self: start; }
+    .links { grid-template-columns: minmax(0, 1fr); }
     .group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .credit-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .credit-title { grid-column: 1 / -1; }
+    .skills { columns: 2; }
     .two { grid-template-columns: 1fr; }
+    .lb { --wing: 10px; --foot: 64px; }
+    .lb-stage img { max-height: calc(100% - 20px); }
+    .lb-arrow, .lb-thumbs { display: none; }
+    .lb-foot { grid-template-rows: auto; }
+    .lb-cap button { visibility: visible; }
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .head-pic .m { display: none; } }
+  @media (max-width: 430px) { .wordmark i { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="mag" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0.82 0 0 0.18  0 0.46 0 0 0.54  0 0 0 1 0"/></filter>
-  </svg>
-
+  <div class="on-mag">
   <header class="top">
-    <a class="wordmark" href="/" title="Back to the front door">Jason Snow<i>actor</i></a>
+    <a class="wordmark" href="/" title="Back to the front door">Jason Snow <i>actor</i></a>
     <nav class="top-links" aria-label="Page">
-      <a href="#reel">Reel</a><a href="#resume">Resume</a><a href="#headshots">Headshots</a>
-      <a class="btn" href="#contact">Casting</a>
+      <a href="#looks">Looks</a><a href="#resume">Resume</a><a class="casting" href="#contact">Casting</a>
     </nav>
   </header>
 
-  <section class="sheet" aria-label="Profile">
-    <div class="head-pic">
-      <img src="/assets/headshot.webp" alt="Jason Snow, headshot">
-      <img class="m" src="/assets/headshot.webp" alt="" aria-hidden="true">
-    </div>
-    <div class="head-copy">
-      <div class="kicker mono"><span class="status">Available, Las Vegas and travel</span><span>Headshot 2025</span></div>
-      <h1><span>Jason</span><span>Snow</span></h1>
-      <p class="line">Lead and supporting in commercial, television and theater. On camera for Uber, Discovery Channel and a Barry Manilow Christmas special; Frank N' Furter on stage; a brand face for TOSSIT and Master Kim's.</p>
-      <dl class="stats">
-        <div><dt>Height</dt><dd>6′1″</dd></div>
-        <div><dt>Weight</dt><dd>160 lbs</dd></div>
-        <div><dt>Union</dt><dd>Non-Union</dd></div>
-        <div><dt>Base</dt><dd>Las Vegas</dd></div>
-      </dl>
-      <div class="ctas">
-        <a class="btn" href="#reel">Watch the reel</a>
-        <a class="txt" href="/assets/jason-snow-headshot.jpg" download="Jason-Snow-Headshot.jpg">Headshot, JPG</a>
-        <a class="txt" href="/assets/jason-snow-resume.pdf" download="Jason-Snow-Resume.pdf">Resume, PDF</a>
+  <section class="hero" aria-label="Reel and headshot">
+    <h1 class="hero-h cond">Actor. Lead and supporting in commercial, television and theater, <em>based in Las Vegas.</em></h1>
+    <div class="hero-row">
+      <div>
+        <div class="frame" id="frame">
+          <video muted loop playsinline autoplay preload="metadata" poster="/assets/clip-reel.jpg" aria-label="Jason Snow on camera for TOSSIT"><source src="/assets/clip-reel.mp4" type="video/mp4"></video>
+          <button class="play" id="play" type="button" aria-label="Play the acting reel"><span class="cta">Play the reel</span><span class="meta">Acting reel<br>2:15</span></button>
+        </div>
+        <div class="hero-under">
+          <p class="hero-p">On camera for Uber, Discovery Channel and a Barry Manilow Christmas special. Frank N' Furter on stage. A brand face for TOSSIT and Master Kim's. Non-Union, available for travel.</p>
+          <dl class="stats">
+            <div><dt>Height</dt><dd>6′1″</dd></div>
+            <div><dt>Weight</dt><dd>160 lbs</dd></div>
+            <div><dt>Union</dt><dd>Non-Union</dd></div>
+            <div><dt>Base</dt><dd>Las Vegas</dd></div>
+          </dl>
+        </div>
       </div>
+      <button class="shot" type="button" aria-label="Open the headshot full size">
+        <span class="pic"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, headshot" width="2500" height="3743"></span>
+        <span class="cap"><span>Headshot</span><span>2025</span></span>
+      </button>
     </div>
   </section>
 
+  <section class="clients" aria-label="On camera for">
+    <ul>
+      <li class="l-uber"><img src="/assets/logo-uber.svg" alt="Uber" loading="lazy"></li>
+      <li class="l-delta"><img src="/assets/logo-delta.svg" alt="Delta" loading="lazy"></li>
+      <li class="l-discovery"><img src="/assets/logo-discovery.svg" alt="Discovery Channel" loading="lazy"></li>
+      <li class="l-battlebots"><img src="/assets/logo-battlebots.png" alt="BattleBots" loading="lazy"></li>
+      <li class="l-money2020"><img src="/assets/logo-money2020.png" alt="Money 20/20" loading="lazy"></li>
+      <li class="l-xgimi"><img src="/assets/logo-xgimi.svg" alt="XGIMI" loading="lazy"></li>
+      <li class="l-tossit"><img src="/assets/logo-tossit.png" alt="TOSSIT" loading="lazy"></li>
+      <li class="l-masterkims"><img src="/assets/logo-masterkims.png" alt="Master Kim's Korean BBQ" loading="lazy"></li>
+      <li class="l-ericroy"><img src="/assets/logo-ericroy.png" alt="Eric Roy Law Firm" loading="lazy"></li>
+      <li class="l-neutonic"><img src="/assets/logo-neutonic.svg" alt="Neutonic" loading="lazy"></li>
+      <li class="l-amp"><img src="/assets/logo-amp.png" alt="AMP" loading="lazy"></li>
+    </ul>
+  </section>
+  </div>
+
   <main>
-    <section class="sec" id="reel" aria-labelledby="h-reel">
-      <div><h2 class="sec-title" id="h-reel">Reel</h2><span class="sec-aside">Two minutes fifteen. Commercial, television, theater.</span></div>
-      <div class="reel" id="reelbox">
-        <img src="/assets/jason-snow-las-vegas-photographer.jpg" alt="">
-        <button class="play" id="play" type="button"><i aria-hidden="true"></i><b>Play the reel</b><span>2:15</span></button>
+    <section class="sec on-ink" id="looks" aria-labelledby="h-looks">
+      <header class="sec-head"><h2 class="sec-title cond" id="h-looks">Looks</h2><p class="lede">The current headshot and more looks. Full size on click, print files on request.</p></header>
+      <div class="looks">
+        <button class="tile" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Headshot, 2025"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, headshot" loading="lazy"><b>Headshot</b><span>2025</span></button>
+        <button class="tile tight" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Close, 2025"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, close" loading="lazy"><b>Close</b><span>2025</span></button>
+        <button class="tile low" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Three quarter, 2025"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, three quarter" loading="lazy"><b>Three quarter</b><span>2025</span></button>
+        <button class="tile" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Commercial, 2025"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, commercial look" loading="lazy"><b>Commercial</b><span>2025</span></button>
       </div>
+      <p class="looks-note"><a href="/assets/jason-snow-headshot.jpg" download="Jason-Snow-Headshot.jpg">Download the headshot</a><span>2500 × 3743, print ready</span></p>
     </section>
 
-    <section class="sec" id="resume" aria-labelledby="h-resume">
-      <div><h2 class="sec-title" id="h-resume">Resume</h2><span class="sec-aside">Marked Experienced and Trending on <a href="https://www.backstage.com/u/jason-w-snow/" target="_blank" rel="noopener">Backstage</a>.</span></div>
+    <section class="sec on-paper" id="resume" aria-labelledby="h-resume">
+      <header class="sec-head">
+        <h2 class="sec-title cond" id="h-resume">Resume</h2>
+        <div class="resume-meta">
+          <p class="lede">Television, film, theater and commercial. The full sheet below, and the profiles casting already uses.</p>
+          <a class="cta" href="/assets/jason-snow-resume.pdf" download="Jason-Snow-Resume.pdf">Resume PDF</a>
+        </div>
+      </header>
+      <a class="verified" href="https://www.backstage.com/u/jason-w-snow/" target="_blank" rel="noopener">
+        <span class="vtag">Backstage Verified</span>
+        <span class="badge"><i aria-hidden="true">&#9733;</i><b>Experienced</b><span>Seasoned pro with multiple credits</span></span>
+        <span class="badge"><i aria-hidden="true">&#128293;</i><b>Trending</b><span>In demand with employers</span></span>
+        <span class="go">View the profile</span>
+      </a>
+      <nav class="links" aria-label="Profiles">
+        <a class="imdb" href="https://www.imdb.com/name/nm17354321/" target="_blank" rel="noopener">IMDb</a>
+        <a class="bstage" href="https://www.backstage.com/u/jason-w-snow/" target="_blank" rel="noopener">Backstage</a>
+        <a class="aa" href="https://resumes.actorsaccess.com/jasonsnow" target="_blank" rel="noopener">Actors Access</a>
+      </nav>
       <div>
         <div class="group"><div class="group-name">Television<span>3</span></div><div>
           <div class="credit-row"><span class="credit-title">Ghost Adventures</span><span class="credit-role">Background</span><span class="credit-co">Discovery Channel</span></div>
@@ -262,36 +336,11 @@
             <li>Console gamer</li><li>Licensed driver</li><li>Voiceover</li><li>Whistler</li>
           </ul>
         </div></div>
-      
       </div>
     </section>
 
-    <section class="sec" id="headshots" aria-labelledby="h-shots">
-      <div><h2 class="sec-title" id="h-shots">Headshot</h2><span class="sec-aside">Current look, 2025. Click for full size.</span></div>
-      <div class="shots">
-        <button class="shot" data-src="/assets/jason-snow-headshot.jpg" data-cap="Jason Snow, headshot, 2025"><span class="pic"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, headshot"></span><span class="cap"><span>Jason Snow</span><span>2025</span></span></button>
-        <div class="shot-notes">
-          <p>Taken in 2025. What walks into the room is what's on the print.</p>
-          <ul>
-            <li><a href="/assets/jason-snow-headshot.jpg" download="Jason-Snow-Headshot.jpg">Full resolution JPG</a><span>2500 × 3743, for print</span></li>
-            <li><a href="/assets/jason-snow-resume.pdf" download="Jason-Snow-Resume.pdf">Resume with headshot</a><span>PDF, one page</span></li>
-          </ul>
-          <p class="mute">Other looks on request.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="profiles" aria-labelledby="h-prof">
-      <div><h2 class="sec-title" id="h-prof">Profiles</h2></div>
-      <div class="links">
-        <a href="https://www.imdb.com/name/nm17354321/" target="_blank" rel="noopener"><b>IMDb</b><span>Credits and stills</span></a>
-        <a href="https://www.backstage.com/u/jason-w-snow/" target="_blank" rel="noopener"><b>Backstage</b><span>Verified profile</span></a>
-        <a href="https://resumes.actorsaccess.com/jasonsnow" target="_blank" rel="noopener"><b>Actors Access</b><span>Resume and media</span></a>
-      </div>
-    </section>
-
-    <section class="sec" id="contact" aria-labelledby="h-contact">
-      <div><h2 class="sec-title" id="h-contact">Casting</h2><span class="sec-aside">Replies within a day. Self-tapes within 24 hours.</span></div>
+    <section class="sec on-mag" id="contact" aria-labelledby="h-contact">
+      <header class="sec-head"><h2 class="sec-title cond" id="h-contact">Casting</h2><p class="lede">Role, sides and dates. Replies within a day, self-tapes within 24 hours.</p></header>
       <form class="contact" id="contact-form">
         <input type="hidden" name="access_key" value="8d0ae2dd-05eb-44ef-8c92-e0a61a79b38d">
         <input type="hidden" name="subject" value="Casting inquiry from jasonwsnow.com">
@@ -306,12 +355,12 @@
           <label class="field"><span>Dates</span><input name="dates" placeholder="Audition and shoot dates"></label>
         </div>
         <label class="field"><span>Details</span><textarea name="message" rows="4" placeholder="Role, sides, where to send a self-tape" required></textarea></label>
-        <div class="send-row"><button class="btn" type="submit">Send</button><span class="small" id="form-status" role="status"></span></div>
+        <div class="send-row"><button class="cta" type="submit">Send</button><span class="small" id="form-status" role="status"></span></div>
       </form>
     </section>
   </main>
 
-  <footer class="foot">
+  <footer class="foot small on-ink">
     <p class="switch">Here for the video or photography work? <a href="/">Start from the front door.</a></p>
     <nav class="socials" aria-label="Elsewhere">
       <a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a>
@@ -321,32 +370,71 @@
     <span class="copy">&copy; Jason Snow, Las Vegas, Nevada</span>
   </footer>
 
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-size headshot">
-    <div class="lb-bar"><span class="mono">Full size</span><span class="actions"><a id="lb-dl" href="#" download>Download</a><button type="button" id="lb-close">Close</button></span></div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-size photograph">
+    <div class="lb-bar"><span class="n" id="lb-n"></span><span class="actions"><a id="lb-dl" href="#" download>Download</a><button type="button" id="lb-close">Close</button></span></div>
+    <button type="button" class="lb-arrow prev" id="lb-prev" aria-label="Previous">&larr;</button>
     <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
-    <div class="lb-foot"><span id="lb-cap"></span></div>
+    <button type="button" class="lb-arrow next" id="lb-next" aria-label="Next">&rarr;</button>
+    <div class="lb-foot">
+      <div class="lb-cap"><button type="button" id="lb-mprev">Previous</button><span id="lb-cap"></span><button type="button" id="lb-mnext">Next</button></div>
+      <div class="lb-thumbs" id="lb-thumbs" aria-label="All looks"></div>
+    </div>
   </div>
 
 <script>
   (function () {
-    document.getElementById("reelbox").addEventListener("click", function () {
-      if (document.querySelector("#reelbox iframe")) return;
-      var box = document.getElementById("reelbox"), f = document.createElement("iframe");
+    // Reel: the loop plays on load, the reel itself replaces it on click
+    var frame = document.getElementById("frame");
+    document.getElementById("play").addEventListener("click", function () {
+      var f = document.createElement("iframe");
       f.src = "https://player.vimeo.com/video/1214481794?h=3023fa62c9&autoplay=1&badge=0&title=0&byline=0&portrait=0";
       f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = "Jason Snow acting reel";
-      box.innerHTML = ""; box.appendChild(f);
+      frame.appendChild(f); frame.classList.add("playing");
     });
-    var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), cap = document.getElementById("lb-cap"), dl = document.getElementById("lb-dl"), stage = document.getElementById("lb-stage"), last = null;
-    function close() { lb.classList.remove("open"); document.body.style.overflow = ""; if (last) last.focus(); }
-    document.querySelectorAll(".shot").forEach(function (s) {
-      s.addEventListener("click", function () {
-        last = s; img.classList.remove("ready"); img.onload = function () { img.classList.add("ready"); }; img.src = s.dataset.src; img.alt = s.dataset.cap; if (img.complete) img.onload();
-        cap.textContent = s.dataset.cap; dl.href = s.dataset.src; lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus();
-      });
-    });
-    document.getElementById("lb-close").addEventListener("click", close);
+
+    // Lightbox over the hero headshot and the looks tiles
+    var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), cap = document.getElementById("lb-cap"), num = document.getElementById("lb-n"), dl = document.getElementById("lb-dl"),
+        thumbs = document.getElementById("lb-thumbs"), stage = document.getElementById("lb-stage"), set = Array.prototype.slice.call(document.querySelectorAll(".tile")), cur = -1, last = null, pushed = false;
+    function preload(i) { var p = set[(i + set.length) % set.length]; var im = new Image(); im.src = p.dataset.src; }
+    function show(i) {
+      cur = (i + set.length) % set.length; var p = set[cur];
+      img.classList.remove("ready");
+      var next = new Image();
+      next.onload = function () { if (set[cur] !== p) return; img.src = p.dataset.src; img.alt = p.dataset.cap; requestAnimationFrame(function () { img.classList.add("ready"); }); };
+      next.src = p.dataset.src; if (next.complete) next.onload();
+      cap.textContent = p.dataset.cap; num.textContent = (cur + 1) + " / " + set.length; dl.href = p.dataset.src;
+      Array.prototype.forEach.call(thumbs.children, function (t, k) { t.setAttribute("aria-current", k === cur); });
+      preload(cur + 1); preload(cur - 1);
+    }
+    function open(p, from) {
+      last = from || p;
+      if (!thumbs.children.length) set.forEach(function (q, k) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", q.dataset.cap); var t = document.createElement("img"); t.src = q.querySelector("img").src; t.alt = ""; b.appendChild(t); b.addEventListener("click", function () { show(k); }); thumbs.appendChild(b); });
+      show(set.indexOf(p)); lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus();
+      if (history.pushState) { history.pushState({ lb: 1 }, ""); pushed = true; }
+    }
+    function close(fromPop) {
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open"); document.body.style.overflow = ""; if (last) last.focus();
+      if (pushed && !fromPop) { pushed = false; history.back(); } else { pushed = false; }
+    }
+    set.forEach(function (p) { p.addEventListener("click", function () { open(p); }); });
+    var hs = document.querySelector(".hero .shot"); hs.addEventListener("click", function () { open(set[0], hs); });
+    document.getElementById("lb-close").addEventListener("click", function () { close(); });
+    ["lb-prev", "lb-mprev"].forEach(function (id) { document.getElementById(id).addEventListener("click", function () { show(cur - 1); }); });
+    ["lb-next", "lb-mnext"].forEach(function (id) { document.getElementById(id).addEventListener("click", function () { show(cur + 1); }); });
     stage.addEventListener("click", function (e) { if (e.target === stage) close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+    });
+    window.addEventListener("popstate", function () { if (lb.classList.contains("open")) close(true); });
+    var tx = null, ty = null;
+    lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (tx === null) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = ty = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+
     var form = document.getElementById("contact-form"), st = document.getElementById("form-status");
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
