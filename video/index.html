@@ -79,8 +79,8 @@
 
   /* Client logo wall, white on blue */
   .clients { border-top: 1px solid rgba(255,255,255,0.45); border-bottom: 1px solid rgba(255,255,255,0.45); padding: 34px var(--pad); }
-  .clients ul { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 34px 28px; align-items: center; justify-items: center; max-width: 1400px; margin: 0 auto; }
-  .clients li { display: flex; align-items: center; justify-content: center; height: 40px; width: 100%; }
+  .clients ul { --n: 6; --g: 28px; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 34px var(--g); align-items: center; max-width: 1400px; margin: 0 auto; }
+  .clients li { display: flex; align-items: center; justify-content: center; height: 40px; flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); }
   .clients img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: brightness(0) invert(1); }
   .clients .l-uber img, .clients .l-xgimi img, .clients .l-tossit img { max-height: 28px; }
   .clients .l-vinfast img, .clients .l-bdc img { max-height: 44px; }
@@ -90,6 +90,7 @@
   .clients .l-formuladrift img { filter: none; } /* pre-coloured: DRIFT letters carry the ground blue */
   .clients .l-masterkims img { max-height: 40px; }
   .clients .l-amp img { max-height: 30px; }
+  .clients .l-trak img { max-height: 26px; }
 
   /* Sections */
   .sec { padding: clamp(56px, 7vw, 110px) var(--pad); }
@@ -161,7 +162,7 @@
   .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--blue); clip-path: circle(0px at 50% 50%); }
   @media (max-width: 860px) {
     .clients { padding: 26px var(--pad); }
-    .clients ul { grid-template-columns: repeat(3, 1fr); gap: 26px 18px; }
+    .clients ul { --n: 3; --g: 18px; gap: 26px var(--g); }
     .clients li { height: 32px; }
     .clients .l-vinfast img, .clients .l-bdc img { max-height: 36px; }
     .clients .l-money2020 img, .clients .l-gsight img, .clients .l-ericroy img { max-height: 30px; }
@@ -242,6 +243,7 @@
         <li class="l-tossit"><img src="/assets/logo-tossit.png" alt="TOSSIT" loading="lazy"></li>
         <li class="l-masterkims"><img src="/assets/logo-masterkims.png" alt="Master Kim's Korean BBQ" loading="lazy"></li>
         <li class="l-amp"><img src="/assets/logo-amp.png" alt="AMP" loading="lazy"></li>
+        <li class="l-trak"><img src="/assets/logo-trak.svg" alt="TRAK Machine Tools" loading="lazy"></li>
       </ul>
     </section>
   </div>
@@ -296,7 +298,7 @@
         </button>
         <a class="tile pale wide" href="https://instagram.com/realjsnow" target="_blank" rel="noopener"><b>@realjsnow</b><span>Reels and TikToks for an audience of 100K.</span></a>
       </div>
-      <p class="also">Also shot or cut for Uber, Delta, Discovery Channel, XGIMI, Neutonic, AMP and Master Kim's.</p>
+      <p class="also">Also shot or cut for Uber, Delta, Discovery Channel, TRAK Machine Tools, XGIMI, Neutonic, AMP and Master Kim's.</p>
     </section>
 
 
