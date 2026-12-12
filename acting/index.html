@@ -10,9 +10,12 @@
 <meta property="og:title" content="Jason Snow | Actor, Las Vegas">
 <meta property="og:description" content="Reel, resume and headshots. Television, film, theater and commercial.">
 <meta property="og:url" content="https://jasonwsnow.com/acting/">
-<meta property="og:image" content="https://jasonwsnow.com/assets/og-share.jpg">
+<meta property="og:image" content="https://jasonwsnow.com/assets/og-acting.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -45,8 +48,10 @@
   .btn--line { background: transparent; color: var(--ink); }
   .btn--line:hover { color: #fff; }
 
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-bottom: 1px solid var(--ink); }
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(235,235,232,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-bottom: 1px solid var(--ink); }
   .wordmark { text-decoration: none; font-weight: 700; letter-spacing: -0.02em; font-size: 18px; }
+  .wordmark::before { content: "\2190"; display: inline-block; font-weight: 500; margin-right: 2px; transition: transform 0.3s var(--ease); }
+  .wordmark:hover::before, .wordmark:focus-visible::before { transform: translateX(-5px); }
   .wordmark i { font-style: normal; font-weight: 400; color: var(--mute); margin-left: 8px; }
   .top-links { display: flex; gap: 22px; align-items: center; }
   .top-links a:not(.btn) { text-decoration: none; font-size: 14px; font-weight: 500; } .top-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -93,7 +98,7 @@
   .skills { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
   .skills li { border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 13px; background: var(--card); }
 
-  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .shots .shot { max-width: 420px; }
   .shot { display: block; text-decoration: none; }
   .shot .pic { aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #ddd; }
   .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
@@ -127,8 +132,15 @@
   .lb-stage { flex: 1; display: grid; place-items: center; padding: 16px; min-height: 0; }
   .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
 
-  .mock-note { position: fixed; right: 10px; bottom: 10px; z-index: 60; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 999px; }
 
+
+  /* Between pages: the front door's word floods in this colour, this page fades up under it; the wordmark floods back out */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 0.45s var(--ease) both vt-out; }
+  ::view-transition-new(root) { animation: 0.45s var(--ease) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
+  .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--mag); clip-path: circle(0px at 50% 50%); }
+  .botcheck { position: absolute; left: -9999px; }
   @media (max-width: 860px) {
     .wordmark { white-space: nowrap; font-size: 16px; }
     .top .btn { padding: 11px 14px 11px 12px; font-size: 14px; white-space: nowrap; }
@@ -141,7 +153,6 @@
     .credit-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .credit-title { grid-column: 1 / -1; }
     .shots, .links { grid-template-columns: minmax(0, 1fr); } .shots { grid-template-columns: 1fr 1fr; }
     .two { grid-template-columns: 1fr; }
-    .mock-note { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .head-pic .m { display: none; } }
 </style>
@@ -152,7 +163,7 @@
   </svg>
 
   <header class="top">
-    <a class="wordmark" href="/">Jason Snow<i>actor</i></a>
+    <a class="wordmark" href="/" title="Back to the front door">Jason Snow<i>actor</i></a>
     <nav class="top-links" aria-label="Page">
       <a href="#reel">Reel</a><a href="#resume">Resume</a><a href="#headshots">Headshots</a>
       <a class="btn" href="#contact">Casting</a>
@@ -178,7 +189,7 @@
       <div class="ctas">
         <a class="btn" href="#reel">Watch the reel</a>
         <a class="btn btn--line" href="/assets/jason-snow-headshot.jpg" download="Jason-Snow-Headshot.jpg">Download headshot</a>
-        <a class="btn btn--line" href="#" data-mock="resume.pdf">Resume PDF</a>
+        <a class="btn btn--line" href="/assets/jason-snow-resume.pdf" download="Jason-Snow-Resume.pdf">Resume PDF</a>
       </div>
     </div>
   </section>
@@ -208,14 +219,13 @@
           <div class="credit-row"><span class="credit-title">Rocky Horror Pizza Show</span><span class="credit-role">Frank N' Furter</span><span class="credit-co">Pizza Bib</span></div>
           <div class="credit-row"><span class="credit-title">The Compton Manor</span><span class="credit-role">Supporting</span><span class="credit-co">Rebecca O'Konski</span></div>
         </div></div>
-        <div class="group"><div class="group-name">Commercial<span>8</span></div><div>
+        <div class="group"><div class="group-name">Commercial<span>7</span></div><div>
           <div class="credit-row"><span class="credit-title">Uber x Delta</span><span class="credit-role">Lead</span><span class="credit-co">Uber</span></div>
-          <div class="credit-row"><span class="credit-title">Rocky Horror Pizza Show</span><span class="credit-role">Frank N' Furter</span><span class="credit-co">Pizza Bib</span></div>
           <div class="credit-row"><span class="credit-title">Horizon S Projectors</span><span class="credit-role">Model and actor</span><span class="credit-co">Dir. XGIMI</span></div>
           <div class="credit-row"><span class="credit-title">Money 20/20 Conference</span><span class="credit-role">Host</span><span class="credit-co">Dir. Naomi Hartridge-Dawes</span></div>
           <div class="credit-row"><span class="credit-title">TOSSIT</span><span class="credit-role">Brand spokesperson</span><span class="credit-co">Dir. Javier Ruedes</span></div>
           <div class="credit-row"><span class="credit-title">Master Kim's Korean BBQ</span><span class="credit-role">Lead</span><span class="credit-co">Dir. Kim Dejong</span></div>
-          <div class="credit-row"><span class="credit-title">Eric Roy LLP</span><span class="credit-role">Lead</span><span class="credit-co">Dir. James Farra</span></div>
+          <div class="credit-row"><span class="credit-title">Eric Roy Law Firm</span><span class="credit-role">Lead</span><span class="credit-co">Dir. James Farra</span></div>
           <div class="credit-row"><span class="credit-title">Neutonic</span><span class="credit-role">Lead</span><span class="credit-co">Dir. Jacob Jades</span></div>
         </div></div>
         <div class="group"><div class="group-name">Social<span>2</span></div><div>
@@ -238,11 +248,9 @@
     </section>
 
     <section class="sec" id="headshots" aria-labelledby="h-shots">
-      <div><h2 class="sec-title" id="h-shots">Headshots</h2><span class="sec-aside">Full size on click. Print files on request.</span></div>
+      <div><h2 class="sec-title" id="h-shots">Headshots</h2><span class="sec-aside">Full size on click. More looks and print files on request.</span></div>
       <div class="shots">
-        <button class="shot" data-src="/assets/jason-snow-headshot.jpg" data-cap="Jason Snow, commercial headshot"><span class="pic"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, commercial headshot"></span><span class="cap"><span>Commercial</span><span>2025</span></span></button>
-        <button class="shot" data-src="/assets/headshot.webp" data-cap="Jason Snow, theatrical headshot"><span class="pic"><img src="/assets/headshot.webp" alt="Jason Snow, theatrical headshot"></span><span class="cap"><span>Theatrical</span><span>2025</span></span></button>
-        <button class="shot" data-src="/assets/jason-snow-las-vegas-photographer.jpg" data-cap="Jason Snow, on set"><span class="pic"><img src="/assets/jason-snow-las-vegas-photographer.jpg" alt="Jason Snow on set" style="object-position:center 25%"></span><span class="cap"><span>On set</span><span>2025</span></span></button>
+        <button class="shot" data-src="/assets/jason-snow-headshot.jpg" data-cap="Jason Snow, headshot"><span class="pic"><img src="/assets/jason-snow-headshot.jpg" alt="Jason Snow, headshot"></span><span class="cap"><span>Headshot</span><span>2025</span></span></button>
       </div>
     </section>
 
@@ -258,7 +266,10 @@
     <section class="sec" id="contact" aria-labelledby="h-contact">
       <div><h2 class="sec-title" id="h-contact">Casting</h2><span class="sec-aside">Replies within a day. Self-tapes within 24 hours.</span></div>
       <form class="contact" id="contact-form">
+        <input type="hidden" name="access_key" value="8d0ae2dd-05eb-44ef-8c92-e0a61a79b38d">
+        <input type="hidden" name="subject" value="Casting inquiry from jasonwsnow.com">
         <input type="hidden" name="need" value="acting">
+        <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="two">
           <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
@@ -274,7 +285,7 @@
   </main>
 
   <footer class="foot">
-    <p class="switch">Jason also <a href="/video/">directs and shoots video</a> and <a href="/photo/">photographs headshots</a>. Different sites, same inbox.</p>
+    <p class="switch">Here for the video or photography work? <a href="/">Start from the front door.</a></p>
     <nav class="socials" aria-label="Elsewhere">
       <a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a>
       <a href="https://tiktok.com/@realjsnow" target="_blank" rel="noopener">TikTok</a>
@@ -287,7 +298,6 @@
     <div class="lb-bar"><span id="lb-cap"></span><span class="actions"><a id="lb-dl" href="#" download>Download</a><button type="button" id="lb-close">Close</button></span></div>
     <div class="lb-stage"><img id="lb-img" alt=""></div>
   </div>
-  <div class="mock-note">Mockup v7, acting</div>
 
 <script>
   (function () {
@@ -304,8 +314,36 @@
     });
     document.getElementById("lb-close").addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) close(); });
-    document.getElementById("contact-form").addEventListener("submit", function (e) { e.preventDefault(); document.getElementById("form-status").textContent = "Mockup: nothing was sent."; });
-    document.querySelectorAll("[data-mock]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); alert("Mockup: this will open " + a.dataset.mock + " on the live site."); }); });
+    var form = document.getElementById("contact-form"), st = document.getElementById("form-status");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (!form.checkValidity()) { st.textContent = "Add your name, an email address and the details."; return; }
+      var data = Object.fromEntries(new FormData(form).entries()); if (data.botcheck) return; delete data.botcheck;
+      btn.setAttribute("disabled", ""); st.textContent = "Sending…";
+      try {
+        var r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        var out = await r.json();
+        if (out.success) { st.textContent = "Sent. You'll hear back within a day."; form.reset(); } else { st.textContent = "That didn't go through. Try again in a minute."; }
+      } catch (err) { st.textContent = "That didn't go through. Try again in a minute."; }
+      btn.removeAttribute("disabled");
+    });
+  })();
+
+  // Home: the page's own colour floods out from the wordmark, then the front door comes up under it
+  (function () {
+    var h = document.querySelector(".wordmark");
+    h.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      var f = document.createElement("div"); f.className = "flood"; document.body.appendChild(f);
+      var go = function () { location.href = h.href; };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !f.animate) return go();
+      var r = h.getBoundingClientRect(), x = e.clientX || (r.left + r.width / 2), y = e.clientY || (r.top + r.height / 2);
+      var R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+      f.animate([{ clipPath: "circle(0px at " + x + "px " + y + "px)" }, { clipPath: "circle(" + R + "px at " + x + "px " + y + "px)" }], { duration: 520, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "forwards" }).onfinish = go;
+    });
+    addEventListener("pageshow", function (e) { if (e.persisted) document.querySelectorAll(".flood").forEach(function (f) { f.remove(); }); });
   })();
 </script>
 </body>

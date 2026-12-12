@@ -10,7 +10,7 @@
 <meta property="og:title" content="Jason Snow Video | Commercial, Conference and Social Video, Las Vegas">
 <meta property="og:description" content="Commercial, conference and social video, produced in Las Vegas.">
 <meta property="og:url" content="https://jasonwsnow.com/video/">
-<meta property="og:image" content="https://jasonwsnow.com/assets/og-share.jpg">
+<meta property="og:image" content="https://jasonwsnow.com/assets/og-video.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jasonwsnow.com/video/#service","name":"Jason Snow Video","url":"https://jasonwsnow.com/video/","image":"https://jasonwsnow.com/assets/og-share.jpg","description":"Commercial video director and editor in Las Vegas with a specialty in conferences. Commercial, social media and conference production, with a crew sized to the job.","areaServed":{"@type":"City","name":"Las Vegas"},"founder":{"@id":"https://jasonwsnow.com/#person"},"serviceType":["Brand video","Social content","Event video","Short film"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jasonwsnow.com/video/#service","name":"Jason Snow Video","url":"https://jasonwsnow.com/video/","image":"https://jasonwsnow.com/assets/og-video.jpg","description":"Commercial video director and editor in Las Vegas with a specialty in conferences. Commercial, social media and conference production, with a crew sized to the job.","areaServed":{"@type":"City","name":"Las Vegas"},"founder":{"@id":"https://jasonwsnow.com/#person"},"serviceType":["Brand video","Social content","Event video","Short film"]}
 </script>
 <style>
   /* VIDEO portfolio. The front door's language, in the video ink: blue is the ground here, not an accent. */
@@ -53,8 +53,10 @@
   .on-ink { background: var(--ink); color: var(--fg); }
 
   /* Top */
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--pad); }
+  .top { position: sticky; top: 0; z-index: 20; color: var(--fg); background: rgba(43,60,240,0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 16px var(--pad); }
   .wordmark { text-decoration: none; display: flex; align-items: baseline; gap: 10px; font-weight: 800; letter-spacing: -0.03em; font-size: 20px; }
+  .wordmark::before { content: "\2190"; display: inline-block; font-weight: 500; margin-right: 2px; transition: transform 0.3s var(--ease); }
+  .wordmark:hover::before, .wordmark:focus-visible::before { transform: translateX(-5px); }
   .wordmark i { font-style: normal; font-weight: 500; font-size: 15px; opacity: 0.8; }
   .top-links { display: flex; gap: 24px; align-items: center; font-weight: 600; font-size: 15px; }
   .top-links a { text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: border-color 0.25s; }
@@ -150,6 +152,13 @@
   .socials a { text-decoration: none; } .socials a:hover { color: var(--blue2); }
   .copy { grid-column: 1 / -1; color: var(--dim); }
 
+
+  /* Between pages: the front door's word floods in this colour, this page fades up under it; the wordmark floods back out */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 0.45s var(--ease) both vt-out; }
+  ::view-transition-new(root) { animation: 0.45s var(--ease) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
+  .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--blue); clip-path: circle(0px at 50% 50%); }
   @media (max-width: 860px) {
     .clients { padding: 26px var(--pad); }
     .clients ul { grid-template-columns: repeat(3, 1fr); gap: 26px 18px; }
@@ -193,13 +202,13 @@
 </style>
 </head>
 <body>
+  <header class="top">
+    <a class="wordmark" href="/" title="Back to the front door">Jason Snow <i>video</i></a>
+    <nav class="top-links" aria-label="Page">
+      <a href="#work">Work</a><a class="quote" href="#contact">Get a quote</a>
+    </nav>
+  </header>
   <div class="on-blue">
-    <header class="top">
-      <a class="wordmark" href="/">Jason Snow <i>video</i></a>
-      <nav class="top-links" aria-label="Page">
-        <a href="#work">Work</a><a class="quote" href="#contact">Get a quote</a>
-      </nav>
-    </header>
 
     <section class="hero" aria-label="Reel">
       <h1 class="hero-h cond">Commercial video director and editor, <em>with a specialty in conferences.</em></h1>
@@ -323,7 +332,7 @@
   </dialog>
 
   <footer class="foot small on-ink">
-    <p class="switch">Jason also shoots <a href="/photo/">headshots and photography</a> and works as an <a href="/acting/">actor</a>. One site, same person.</p>
+    <p class="switch">Here for the photography or the acting side? <a href="/">Start from the front door.</a></p>
     <nav class="socials" aria-label="Elsewhere">
       <a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a>
       <a href="https://tiktok.com/@realjsnow" target="_blank" rel="noopener">TikTok</a>
@@ -371,6 +380,22 @@
       } catch (err) { st.textContent = "That didn't go through. Try again in a minute."; }
       btn.removeAttribute("disabled");
     });
+  })();
+
+  // Home: the page's own colour floods out from the wordmark, then the front door comes up under it
+  (function () {
+    var h = document.querySelector(".wordmark");
+    h.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      var f = document.createElement("div"); f.className = "flood"; document.body.appendChild(f);
+      var go = function () { location.href = h.href; };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !f.animate) return go();
+      var r = h.getBoundingClientRect(), x = e.clientX || (r.left + r.width / 2), y = e.clientY || (r.top + r.height / 2);
+      var R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+      f.animate([{ clipPath: "circle(0px at " + x + "px " + y + "px)" }, { clipPath: "circle(" + R + "px at " + x + "px " + y + "px)" }], { duration: 520, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "forwards" }).onfinish = go;
+    });
+    addEventListener("pageshow", function (e) { if (e.persisted) document.querySelectorAll(".flood").forEach(function (f) { f.remove(); }); });
   })();
 </script>
 </body>
