@@ -123,19 +123,15 @@
   .tile.wide { grid-column: span 2; aspect-ratio: auto; }
   .tile.wide b { font-size: clamp(2.6rem, 5vw, 5.2rem); }
 
-  /* What I make: open rows, no accordion */
-  .rows { border-top: 1px solid rgba(255,255,255,0.45); }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 48px; padding: 26px 0 30px; border-bottom: 1px solid rgba(255,255,255,0.45); }
-  .row h3 { font-stretch: 72%; font-weight: 900; font-size: clamp(1.8rem, 3.6vw, 3.6rem); line-height: 0.95; letter-spacing: -0.01em; }
-  .row p { font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.4; max-width: 46ch; }
-  .row ul { list-style: none; display: grid; gap: 5px; margin-top: 12px; font-size: 15px; }
-  .row li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); margin-right: 10px; vertical-align: 2px; }
 
   /* Contact */
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; }
   form { display: grid; gap: 16px; }
   .field { display: grid; gap: 6px; }
   .field span { font-size: 13px; color: var(--dim); }
+  .on-blue .field span { color: rgba(255,255,255,0.78); }
+  .on-blue .lede, .on-blue .status { color: var(--fg); }
+  .on-blue ::placeholder { color: rgba(255,255,255,0.55); }
   input, select, textarea { font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--fg); border-radius: 0; padding: 10px 0; width: 100%; resize: vertical; }
   input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--blue2); }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--fg) 50%), linear-gradient(135deg, var(--fg) 50%, transparent 50%); background-position: calc(100% - 12px) 50%, calc(100% - 6px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
@@ -171,7 +167,7 @@
     .frame .play { background: none; align-items: flex-end; padding: 0 14px 18px; }
     .frame .play .cta { font-size: 1.5rem; }
     .frame .play .meta { font-size: 12px; }
-    .sec-head, .row, .contact { grid-template-columns: minmax(0, 1fr); }
+    .sec-head, .contact { grid-template-columns: minmax(0, 1fr); }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .tile { padding: 12px 12px; }
     .tile b { font-size: clamp(1.3rem, 6.4vw, 2rem); }
@@ -201,7 +197,7 @@
     <header class="top">
       <a class="wordmark" href="/">Jason Snow <i>video</i></a>
       <nav class="top-links" aria-label="Page">
-        <a href="#work">Work</a><a href="#make">What I make</a><a class="quote" href="#contact">Get a quote</a>
+        <a href="#work">Work</a><a class="quote" href="#contact">Get a quote</a>
       </nav>
     </header>
 
@@ -290,20 +286,11 @@
       <p class="also">Also shot or cut for Uber, Delta, Discovery Channel, XGIMI, Neutonic, AMP, Master Kim's and Eric Roy LLP.</p>
     </section>
 
-    <section class="sec on-blue" id="make" aria-labelledby="h-make">
-      <header class="sec-head"><h2 class="sec-title cond" id="h-make">What I make</h2><p class="lede">One point of contact from brief to delivery. The crew scales with the job, from a single camera to a full production team.</p></header>
-      <div class="rows">
-        <div class="row"><h3>Commercials and brand films</h3><div><p>Launch films, product demos and ads. Scripted, shot and cut for the platform they will run on, with the hooks and aspect ratios each one needs.</p><ul><li>Script and shot plan included</li><li>Studio or on location</li><li>Finished cuts in 16:9, 9:16 and 1:1</li></ul></div></div>
-        <div class="row"><h3>Conference and event production</h3><div><p>Keynotes, panels, sponsor spots and recaps. A same-week highlight cut while the event is still news, and clean coverage you can use all year.</p><ul><li>Same-week highlight edit</li><li>Speaker and sponsor cutdowns</li><li>Stills from the same day if you need them</li></ul></div></div>
-        <div class="row"><h3>Social media content</h3><div><p>Reels, TikToks and UGC-style spots, written, shot and cut in batches so your calendar stays full. Talent cast as the piece needs, me included if you want a familiar face.</p><ul><li>Batch days for a month of posts</li><li>Native captions and cover frames</li><li>Hooks tested on an account of 100K</li></ul></div></div>
-        <div class="row"><h3>Short film and narrative</h3><div><p>Writing, directing and editing. Prodrome went from script to screen with a cast and crew I put together. If your brand story needs an actual story, this is the door.</p><ul><li>Script to final grade</li><li>Casting through a working actor's network</li></ul></div></div>
-      </div>
-    </section>
 
-    <section class="sec on-ink" id="contact" aria-labelledby="h-contact">
+    <section class="sec on-blue" id="contact" aria-labelledby="h-contact">
       <header class="sec-head"><h2 class="sec-title cond" id="h-contact">Get a quote</h2><p class="lede">Dates, where it will run, and what you are hoping it does. You get a price and a plan back within a day.</p></header>
       <div class="contact">
-        <div><p class="small" style="color:var(--dim)">Las Vegas, Nevada. Available for travel.</p></div>
+        <div><p class="small" style="color:rgba(255,255,255,0.78)">Las Vegas, Nevada. Available for travel.</p></div>
         <form id="contact-form" novalidate>
           <input type="hidden" name="access_key" value="8d0ae2dd-05eb-44ef-8c92-e0a61a79b38d">
           <input type="hidden" name="subject" value="Video quote from jasonwsnow.com">
