@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("jws-seen"))document.documentElement.classList.add("now")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jason Snow","url":"https://jasonwsnow.com/","image":"https://jasonwsnow.com/assets/jason-snow-headshot.jpg","jobTitle":["Actor","Videographer","Photographer"],"address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"sameAs":["https://www.imdb.com/name/nm17354321/","https://www.backstage.com/tal/jason-w-snow","https://www.instagram.com/realjsnow/"]}
 </script>
@@ -78,6 +79,20 @@
   .big:hover .ink, .big:focus-visible .ink, .big[aria-pressed="true"] .ink { color: #fff; }
   .big.small { overflow: visible; color: #bdbdbd; background: none; mix-blend-mode: normal; padding: 0; margin: 0; font-weight: 500; font-stretch: 100%; font-size: 15px; letter-spacing: 0; text-transform: none; line-height: 1.3; transform: none; }
   .big.small:hover, .big.small:focus-visible, .big.small[aria-pressed="true"] { color: var(--text); }
+  .big .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .what { margin: 22px 0 0 0.04em; max-width: 46ch; font-size: 15px; line-height: 1.4; color: var(--mute); opacity: 0; transition: opacity 0.6s var(--ease) 0.6s; }
+  .picks.in .what { opacity: 1; }
+  .what b { font-weight: 500; color: #d4d4d4; }
+
+  /* Second visit in a session: the opening is already there, nothing types */
+  html.now .say h1, html.now .say p, html.now .picks .big, html.now .picks .row.links, html.now .what { transition: none !important; }
+
+  /* Leaving: the word's ink floods the screen from where you clicked, then the portfolio comes up under it */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 0.45s var(--ease) both vt-out; }
+  ::view-transition-new(root) { animation: 0.45s var(--ease) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
+  .flood { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--ink); clip-path: circle(0px at 50% 50%); }
 
   /* The answer opens under the opening: the full callout for that pick */
   .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
@@ -165,9 +180,10 @@
         <p>Which would you like to see more of?</p>
       </div>
       <div class="picks" id="picks" aria-label="Pick one">
-        <div class="row"><a class="big" href="/video/" data-k="video"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-video.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-video.mp4" type="video/mp4"></video></span><span class="ink">Videos</span></a></div>
-        <div class="row"><a class="big" href="/photo/" data-k="photo"><span class="ftg-box" aria-hidden="true"><span class="ftg slides"><img src="/assets/travel-photography-prague-street.jpg" alt="" style="--n:0"><img src="/assets/las-vegas-actor-headshot-jason-snow-01.jpg" alt="" style="--n:1"><img src="/assets/lifestyle-product-photography.jpg" alt="" style="--n:2"><img src="/assets/las-vegas-actor-headshot-jason-snow-05.jpg" alt="" style="--n:3"><img src="/assets/las-vegas-actor-headshot-jason-snow-08.jpg" alt="" style="--n:4"></span></span><span class="ink">Photos</span></a></div>
-        <div class="row"><a class="big" href="/acting/" data-k="acting"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-acting.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-acting.mp4" type="video/mp4"></video></span><span class="ink">Acting</span></a></div>
+        <div class="row"><a class="big" href="/video/" data-k="video"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-video.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-video.mp4" type="video/mp4"></video></span><span class="ink">Videos</span><span class="vh">, the video production portfolio</span></a></div>
+        <div class="row"><a class="big" href="/photo/" data-k="photo"><span class="ftg-box" aria-hidden="true"><span class="ftg slides"><img src="/assets/travel-photography-prague-street.jpg" alt="" style="--n:0"><img src="/assets/las-vegas-actor-headshot-jason-snow-01.jpg" alt="" style="--n:1"><img src="/assets/lifestyle-product-photography.jpg" alt="" style="--n:2"><img src="/assets/las-vegas-actor-headshot-jason-snow-05.jpg" alt="" style="--n:3"><img src="/assets/las-vegas-actor-headshot-jason-snow-08.jpg" alt="" style="--n:4"></span></span><span class="ink">Photos</span><span class="vh">, the photography portfolio</span></a></div>
+        <div class="row"><a class="big" href="/acting/" data-k="acting"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-acting.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-acting.mp4" type="video/mp4"></video></span><span class="ink">Acting</span><span class="vh">, the acting portfolio</span></a></div>
+        <p class="what"><b>Videos</b> are commercials, conference coverage and social content. <b>Photos</b> are headshots, portraits, events and product. <b>Acting</b> is the reel, resume and credits.</p>
         <div class="row links"><a class="big small" href="#pk-about" data-k="about" aria-pressed="false">More about me</a><a class="big small" href="#pk-contact" data-k="contact" aria-pressed="false">Contact me</a></div>
       </div>
     </div>
@@ -232,7 +248,10 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   var lines = document.querySelectorAll("#say h1, #say p"), picks = document.getElementById("picks");
+  var seen = document.documentElement.classList.contains("now");
+  try { sessionStorage.setItem("jws-seen", "1"); } catch (e) {}
   (async function () {
+    if (seen) { lines.forEach(function (l) { l.classList.add("in"); }); picks.classList.add("in"); return; }
     await wait(500);
     var h1 = lines[0];
     if (!reduce) {
@@ -286,6 +305,18 @@
     btn.removeAttribute("disabled");
   });
   picks.querySelectorAll(".big.small").forEach(function (b) { b.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); pick(b.dataset.k); }); });
+  function leave(a, e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+    e.preventDefault();
+    var r = a.getBoundingClientRect(), x = e.clientX || (r.left + r.width / 2), y = e.clientY || (r.top + r.height / 2);
+    var f = document.createElement("div"); f.className = "flood"; f.style.setProperty("--ink", getComputedStyle(a).getPropertyValue("--ink").trim() || "#fff"); document.body.appendChild(f);
+    var go = function () { location.href = a.href; };
+    if (reduce || !f.animate) return go();
+    var R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    f.animate([{ clipPath: "circle(0px at " + x + "px " + y + "px)" }, { clipPath: "circle(" + R + "px at " + x + "px " + y + "px)" }], { duration: 520, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "forwards" }).onfinish = go;
+  }
+  picks.querySelectorAll(".big:not(.small)").forEach(function (a) { a.addEventListener("click", function (e) { leave(a, e); }); });
+  addEventListener("pageshow", function (e) { if (e.persisted) document.querySelectorAll(".flood").forEach(function (f) { f.remove(); }); });
   if (location.hash === "#pk-about" || location.hash === "#pk-contact") pick(location.hash.slice(4));
 })();
 </script>
