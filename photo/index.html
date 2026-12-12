@@ -111,8 +111,18 @@
   .bring { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 14.5px; list-style: none; }
   .bring li { border-top: 1px solid var(--line); padding-top: 8px; }
 
-  .clients { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; color: var(--mute); }
-  .clients b { font-weight: 500; color: var(--ink); }
+  .wall-logos { --n: 6; --g: 28px; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 34px var(--g); align-items: center; max-width: 1400px; margin: 0 auto; padding: 8px 0 0; }
+  .wall-logos li { display: flex; align-items: center; justify-content: center; height: 40px; flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); }
+  .wall-logos img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: brightness(0); opacity: 0.85; }
+  .wall-logos .l-uber img, .wall-logos .l-xgimi img, .wall-logos .l-tossit img { max-height: 28px; }
+  .wall-logos .l-vinfast img, .wall-logos .l-bdc img { max-height: 44px; }
+  .wall-logos .l-delta img, .wall-logos .l-neutonic img { max-height: 24px; }
+  .wall-logos .l-battlebots img, .wall-logos .l-formuladrift img, .wall-logos .l-discovery img, .wall-logos .l-sorensen img { max-height: 30px; }
+  .wall-logos .l-formuladrift img { filter: none; opacity: 1; } /* pre-coloured: DRIFT letters are knocked out of the block */
+  .wall-logos .l-money2020 img, .wall-logos .l-gsight img, .wall-logos .l-ericroy img { max-height: 36px; }
+  .wall-logos .l-masterkims img { max-height: 40px; }
+  .wall-logos .l-amp img { max-height: 30px; }
+  .wall-logos .l-trak img { max-height: 26px; }
 
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -156,6 +166,7 @@
   .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--yellow); clip-path: circle(0px at 50% 50%); }
   .botcheck { position: absolute; left: -9999px; }
   @media (max-width: 860px) {
+    .wall-logos { --n: 3; --g: 18px; gap: 26px var(--g); } .wall-logos li { height: 32px; }
     .wordmark { white-space: nowrap; font-size: 16px; }
     .top .btn { padding: 11px 14px 11px 12px; font-size: 14px; white-space: nowrap; }
     .top-links a:not(.btn) { display: none; }
@@ -179,14 +190,14 @@
   <header class="top">
     <a class="wordmark" href="/" title="Back to the front door">Jason Snow <i>photographs</i></a>
     <nav class="top-links" aria-label="Page">
-      <a href="#wall">Gallery</a><a href="#sessions">Sessions</a><a href="#studio">Studio</a>
+      <a href="#wall">Gallery</a><a href="#sessions">Sessions</a><a href="#brands">Brands</a>
       <a class="btn" href="#book">Book a session</a>
     </nav>
   </header>
 
   <section class="intro">
     <h1 class="light">Headshots, portraits, events and product.</h1>
-    <p>A studio in Las Vegas, natural light and strobe, and on location anywhere in the valley. Retouched selects sized for casting sites, LinkedIn or print.</p>
+    <p>Most of my sessions are actor headshots, in a Las Vegas studio with natural light and strobe. The same eye goes on location for corporate portraits, team photos and events around the valley. Retouched selects sized for casting sites, LinkedIn or print.</p>
   </section>
 
   <div class="chips" role="group" aria-label="Filter the gallery">
@@ -223,13 +234,13 @@
           <ul><li><span>Looks</span><span>3 to 4</span></li><li><span>Time</span><span>About 90 minutes</span></li><li><span>You leave with</span><span>Retouched selects, web and print sizes</span></li></ul>
         </div>
         <div class="session">
-          <h3>Portraits for work</h3>
-          <p>Official, corporate and personal-brand portraits. In the studio, at your office, or somewhere that says what you do.</p>
+          <h3>Corporate portraits and teams</h3>
+          <p>Official, executive and personal-brand portraits, and whole teams photographed in one visit. In the studio, at your office, or somewhere that says what you do.</p>
           <ul><li><span>Looks</span><span>1 to 2</span></li><li><span>Time</span><span>About an hour</span></li><li><span>Teams</span><span>Half-day on site</span></li></ul>
         </div>
         <div class="session">
-          <h3>Brands and events</h3>
-          <p>Lifestyle and campaign imagery styled to your spec, and live events, appearances and conferences around Las Vegas.</p>
+          <h3>Events and brands</h3>
+          <p>Conferences, appearances and company events around Las Vegas, and lifestyle or campaign imagery styled to your spec.</p>
           <ul><li><span>Product</span><span>Per shot list</span></li><li><span>Events</span><span>Hourly or full day</span></li><li><span>Gallery</span><span>Within days</span></li></ul>
         </div>
         <div class="sessions-note"><span>Durations and look counts are starting points. Tell me what you need and I'll size the session to it.</span><a class="btn" href="#book">Book a session</a></div>
@@ -263,9 +274,27 @@
       </div>
     </section>
 
-    <section class="sec" id="clients" aria-labelledby="h-clients">
-      <header class="sec-head"><h2 class="sec-title light" id="h-clients">Photographed for</h2></header>
-      <p class="clients"><b>BattleBots</b><b>Sell Huggable</b><b>TOSSIT</b><b>Money 20/20</b><b>Master Kim's</b><b>Eric Roy Law Firm</b><span>and a few hundred actors in Las Vegas</span></p>
+    <section class="sec" id="brands" aria-labelledby="h-brands">
+      <header class="sec-head"><h2 class="sec-title light" id="h-brands">Brands I've worked with</h2><span class="small mute">Stills and video</span></header>
+      <ul class="wall-logos">
+      <li class="l-uber"><img src="/assets/logo-uber.svg" alt="Uber" loading="lazy"></li>
+      <li class="l-delta"><img src="/assets/logo-delta.svg" alt="Delta" loading="lazy"></li>
+      <li class="l-discovery"><img src="/assets/logo-discovery.svg" alt="Discovery Channel" loading="lazy"></li>
+      <li class="l-vinfast"><img src="/assets/logo-vinfast.svg" alt="VinFast" loading="lazy"></li>
+      <li class="l-battlebots"><img src="/assets/logo-battlebots.png" alt="BattleBots" loading="lazy"></li>
+      <li class="l-money2020"><img src="/assets/logo-money2020.png" alt="Money 20/20" loading="lazy"></li>
+      <li class="l-formuladrift"><img src="/assets/logo-formuladrift-dark.svg" alt="Formula Drift" loading="lazy"></li>
+      <li class="l-xgimi"><img src="/assets/logo-xgimi.svg" alt="XGIMI" loading="lazy"></li>
+      <li class="l-neutonic"><img src="/assets/logo-neutonic.svg" alt="Neutonic" loading="lazy"></li>
+      <li class="l-gsight"><img src="/assets/logo-gsight.png" alt="G-Sight" loading="lazy"></li>
+      <li class="l-sorensen"><img src="/assets/logo-sorensen.png" alt="Sorensen Motorsports" loading="lazy"></li>
+      <li class="l-bdc"><img src="/assets/logo-bdc.svg" alt="Brewing &amp; Distilling Center" loading="lazy"></li>
+      <li class="l-ericroy"><img src="/assets/logo-ericroy.png" alt="Eric Roy Law Firm" loading="lazy"></li>
+      <li class="l-tossit"><img src="/assets/logo-tossit.png" alt="TOSSIT" loading="lazy"></li>
+      <li class="l-masterkims"><img src="/assets/logo-masterkims.png" alt="Master Kim's Korean BBQ" loading="lazy"></li>
+      <li class="l-amp"><img src="/assets/logo-amp.png" alt="AMP" loading="lazy"></li>
+      <li class="l-trak"><img src="/assets/logo-trak.svg" alt="TRAK Machine Tools" loading="lazy"></li>
+      </ul>
     </section>
 
     <section class="sec faq" id="faq" aria-labelledby="h-faq">
