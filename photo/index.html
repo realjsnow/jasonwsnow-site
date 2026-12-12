@@ -93,6 +93,8 @@
   .session li { padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.25); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
   .session li span:last-child { color: rgba(0,0,0,0.6); white-space: nowrap; }
   .sessions .btn { background: var(--ink); color: #fff; } .sessions .btn::before { background: #fff; } .sessions .btn:hover { color: var(--ink); }
+  .contact .inl-link, .session .inl-link { display: inline-block; margin-top: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
+  .contact .inl-link:hover, .session .inl-link:hover { text-decoration-color: var(--ink); }
   .sessions-note { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(0,0,0,0.25); padding-top: 18px; font-size: 14px; }
 
   /* How a session goes */
@@ -165,11 +167,14 @@
   @keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
   .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--yellow); clip-path: circle(0px at 50% 50%); }
   .botcheck { position: absolute; left: -9999px; }
+  @media (max-width: 430px) { .wordmark i { display: none; } }
   @media (max-width: 860px) {
     .wall-logos { --n: 3; --g: 18px; gap: 26px var(--g); } .wall-logos li { height: 32px; }
     .wordmark { white-space: nowrap; font-size: 16px; }
     .top .btn { padding: 11px 14px 11px 12px; font-size: 14px; white-space: nowrap; }
     .top-links a:not(.btn) { display: none; }
+    .top-links { gap: 0; }
+    .sec-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; }
     .intro, .studio, .contact, .foot { grid-template-columns: minmax(0, 1fr); }
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 10px; }
     .sessions { grid-template-columns: minmax(0, 1fr); }
@@ -191,7 +196,7 @@
     <a class="wordmark" href="/" title="Back to the front door">Jason Snow <i>photographs</i></a>
     <nav class="top-links" aria-label="Page">
       <a href="#wall">Gallery</a><a href="#sessions">Sessions</a><a href="#brands">Brands</a>
-      <a class="btn" href="#book">Book a session</a>
+      <a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a>
     </nav>
   </header>
 
@@ -226,12 +231,13 @@
     </section>
 
     <section class="sec" id="sessions" aria-labelledby="h-sessions">
-      <header class="sec-head"><h2 class="sec-title light" id="h-sessions">Sessions</h2><span class="small mute">Quote with your date, usually same day</span></header>
+      <header class="sec-head"><h2 class="sec-title light" id="h-sessions">Sessions</h2><span class="small mute">Headshots book online. Everything else, send a date.</span></header>
       <div class="sessions">
         <div class="session">
           <h3>Actor headshots</h3>
-          <p>Studio and natural light, several looks, retouched selects ready to upload to Actors Access and Backstage the same week.</p>
-          <ul><li><span>Looks</span><span>3 to 4</span></li><li><span>Time</span><span>About 90 minutes</span></li><li><span>You leave with</span><span>Retouched selects, web and print sizes</span></li></ul>
+          <p>An hour in the studio, chest up, the focus on your eyes and expression. Usually a full-length frame too when the light allows. Come makeup-ready with a change of clothes.</p>
+          <ul><li><span>Time</span><span>One hour</span></li><li><span>Retouched</span><span>Two of your choice</span></li><li><span>Plus</span><span>The full edited series, 10 to 25</span></li></ul>
+          <a class="inl-link" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Pick a time</a>
         </div>
         <div class="session">
           <h3>Corporate portraits and teams</h3>
@@ -243,7 +249,7 @@
           <p>Conferences, appearances and company events around Las Vegas, and lifestyle or campaign imagery styled to your spec.</p>
           <ul><li><span>Product</span><span>Per shot list</span></li><li><span>Events</span><span>Hourly or full day</span></li><li><span>Gallery</span><span>Within days</span></li></ul>
         </div>
-        <div class="sessions-note"><span>Durations and look counts are starting points. Tell me what you need and I'll size the session to it.</span><a class="btn" href="#book">Book a session</a></div>
+        <div class="sessions-note"><span>Headshots book straight into the calendar. For teams, events and brands, send your date and I'll size the shoot to it.</span><a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a></div>
       </div>
     </section>
 
@@ -265,7 +271,7 @@
           <p>A daylight studio in Las Vegas with strobes for when the light goes. Big window, clean backdrops, a mirror and somewhere to change. Parking at the door.</p>
           <p>I'm an actor too, so I know what a casting director is scanning for in a thumbnail, and what a nervous first-timer needs to hear to relax in front of a lens.</p>
           <ul class="bring">
-            <li>Bring three to four tops, plain colours, no logos</li>
+            <li>Bring a change of clothes, plain colours, no logos</li>
             <li>Come with hair and makeup done the way you'd walk into an audition</li>
             <li>Glasses, props and a change of look are welcome</li>
             <li>On-location sessions anywhere in the valley</li>
@@ -299,7 +305,7 @@
 
     <section class="sec faq" id="faq" aria-labelledby="h-faq">
       <header class="sec-head"><h2 class="sec-title light" id="h-faq">Questions</h2></header>
-      <details><summary>How many photos do I get?</summary><p>Every usable frame goes in your proof gallery. You choose the selects to retouch; a headshot session usually ends with three to five finished images, more if you want them.</p></details>
+      <details><summary>How many photos do I get?</summary><p>For headshots, two fully retouched images of your choice, plus the whole edited series, usually 10 to 25 photos. Teams, events and brands are scoped per shoot.</p></details>
       <details><summary>How soon will I have them?</summary><p>Proofs within two days, retouched finals within the week. Need them for a submission tomorrow? Say so when you book and I'll turn one around the same day.</p></details>
       <details><summary>What does retouching include?</summary><p>Skin, stray hairs, lint and blemishes, done so you still look like you on the day you walk into the room. Nothing that changes your face.</p></details>
     </section>
@@ -308,7 +314,8 @@
       <header class="sec-head"><h2 class="sec-title light" id="h-book">Book a session</h2><span class="small mute">Replies within a day</span></header>
       <div class="contact">
         <div>
-          <p class="lede">Tell me what the photos are for and roughly when. I'll come back with dates and a price.</p>
+          <p class="lede">Headshots: <a class="inl-link" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">pick a time in the calendar</a> and you're booked.</p>
+          <p class="lede" style="margin-top:14px">Everything else: tell me what the photos are for and roughly when. I'll come back with dates and a price.</p>
           <p class="mute" style="margin-top:16px;font-size:14px">Las Vegas, Nevada. Studio and on location.</p>
         </div>
         <form id="contact-form">
@@ -322,7 +329,7 @@
           </div>
           <div class="two">
             <label class="field"><span>What kind of session</span>
-              <select name="kind"><option>Actor headshots</option><option>Portraits for work</option><option>Team or office</option><option>Brand or product</option><option>Event</option><option>Something else</option></select>
+              <select name="kind"><option>Corporate portraits</option><option>Actor headshots, a question first</option><option>Team or office</option><option>Brand or product</option><option>Event</option><option>Something else</option></select>
             </label>
             <label class="field"><span>Dates that work</span><input name="dates" placeholder="Next two weeks, weekday mornings"></label>
           </div>
