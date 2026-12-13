@@ -16,9 +16,8 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(/assets/fonts/archivo-normal-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
 <script>try{if(sessionStorage.getItem("jws-seen"))document.documentElement.classList.add("now")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jason Snow","url":"https://jasonwsnow.com/","image":"https://jasonwsnow.com/assets/jason-snow-headshot.jpg","jobTitle":["Actor","Videographer","Photographer"],"address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"sameAs":["https://www.imdb.com/name/nm17354321/","https://www.backstage.com/tal/jason-w-snow","https://www.instagram.com/realjsnow/"]}
@@ -181,7 +180,7 @@
       </div>
       <div class="picks" id="picks" aria-label="Pick one">
         <div class="row"><a class="big" href="/video/" data-k="video"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-video.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-video.mp4" type="video/mp4"></video></span><span class="ink">Videos</span><span class="vh">, the video production portfolio</span></a></div>
-        <div class="row"><a class="big" href="/photo/" data-k="photo"><span class="ftg-box" aria-hidden="true"><span class="ftg slides"><img src="/assets/travel-photography-prague-street.jpg" alt="" style="--n:0"><img src="/assets/las-vegas-actor-headshot-jason-snow-01.jpg" alt="" style="--n:1"><img src="/assets/lifestyle-product-photography.jpg" alt="" style="--n:2"><img src="/assets/las-vegas-actor-headshot-jason-snow-05.jpg" alt="" style="--n:3"><img src="/assets/las-vegas-actor-headshot-jason-snow-08.jpg" alt="" style="--n:4"></span></span><span class="ink">Photos</span><span class="vh">, the photography portfolio</span></a></div>
+        <div class="row"><a class="big" href="/photo/" data-k="photo"><span class="ftg-box" aria-hidden="true"><span class="ftg slides"><img src="/assets/travel-photography-prague-street-800.jpg" srcset="/assets/travel-photography-prague-street-800.jpg 800w, assets/travel-photography-prague-street.jpg 1066w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:0"><img src="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg 800w, assets/las-vegas-actor-headshot-jason-snow-01.jpg 1280w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:1"><img src="/assets/lifestyle-product-photography-800.jpg" srcset="/assets/lifestyle-product-photography-800.jpg 800w, assets/lifestyle-product-photography.jpg 1069w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:2"><img src="/assets/las-vegas-actor-headshot-jason-snow-05-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-05-800.jpg 800w, assets/las-vegas-actor-headshot-jason-snow-05.jpg 1280w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:3"><img src="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg 800w, assets/las-vegas-actor-headshot-jason-snow-08.jpg 1280w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:4"></span></span><span class="ink">Photos</span><span class="vh">, the photography portfolio</span></a></div>
         <div class="row"><a class="big" href="/acting/" data-k="acting"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-acting.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-acting.mp4" type="video/mp4"></video></span><span class="ink">Acting</span><span class="vh">, the acting portfolio</span></a></div>
         <p class="what"><b>Videos</b> are commercials, conference coverage and social content. <b>Photos</b> are headshots, portraits, events and product. <b>Acting</b> is the reel, resume and credits.</p>
         <div class="row links"><a class="big small" href="#pk-about" data-k="about" aria-pressed="false">More about me</a><a class="big small" href="#pk-contact" data-k="contact" aria-pressed="false">Contact me</a></div>
@@ -217,7 +216,7 @@
         <a href="https://tossitusa.com" target="_blank" rel="noopener">TOSSIT</a>
       </nav>
       <div class="duo">
-        <figure><div class="pic"><video class="roll" muted loop playsinline autoplay preload="metadata" poster="/assets/about-prodrome.jpg" aria-label="A scene from Prodrome, the short film Jason Snow wrote, directed and shot"><source src="/assets/about-prodrome.mp4" type="video/mp4"></video></div><figcaption><b>Wrote, directed, shot</b><span>Prodrome</span></figcaption></figure>
+        <figure><div class="pic"><video class="roll" muted loop playsinline preload="none" poster="/assets/about-prodrome.jpg" data-loop="/assets/about-prodrome.mp4" aria-label="A scene from Prodrome, the short film Jason Snow wrote, directed and shot"></video></div><figcaption><b>Wrote, directed, shot</b><span>Prodrome</span></figcaption></figure>
         <figure><div class="pic"><img src="/assets/about-battlebots.jpg" alt="Cast and crew on the BattleBots set in Las Vegas" loading="lazy"></div><figcaption><b>On set</b><span>BattleBots, Las Vegas</span></figcaption></figure>
       </div>
     </div>
@@ -252,7 +251,7 @@
   try { sessionStorage.setItem("jws-seen", "1"); } catch (e) {}
   (async function () {
     if (seen) { lines.forEach(function (l) { l.classList.add("in"); }); picks.classList.add("in"); return; }
-    await wait(500);
+    await wait(100);
     var h1 = lines[0];
     if (!reduce) {
       var segs = []; h1.childNodes.forEach(function (n) { segs.push({ t: n.textContent, b: n.nodeName === "B" }); });
@@ -261,12 +260,12 @@
       for (var si = 0; si < segs.length; si++) {
         var holder = segs[si].b ? document.createElement("b") : document.createTextNode("");
         h1.insertBefore(holder, caret);
-        for (var ci = 0; ci < segs[si].t.length; ci++) { holder.textContent += segs[si].t[ci]; await wait(segs[si].b ? 95 : 55); }
+        for (var ci = 0; ci < segs[si].t.length; ci++) { holder.textContent += segs[si].t[ci]; await wait(segs[si].b ? 55 : 35); }
       }
-      await wait(500); caret.remove();
+      await wait(250); caret.remove();
     }
     h1.classList.add("in");
-    for (var i = 1; i < lines.length; i++) { lines[i].classList.add("in"); await wait(1000); }
+    for (var i = 1; i < lines.length; i++) { lines[i].classList.add("in"); await wait(220); }
     picks.classList.add("in");
   })();
 
@@ -274,7 +273,7 @@
   async function pick(k) {
     picks.querySelectorAll(".big.small").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === k)); });
     if (cur) { ans.classList.remove("in"); await wait(350); }
-    wrap.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "pk-" + k; });
+    wrap.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "pk-" + k; if (!p.hidden) p.querySelectorAll("video[data-loop]").forEach(function (v) { if (!v.src) v.src = v.dataset.loop; v.play().catch(function () {}); }); });
     cur = k; ans.classList.add("in");
     var top = ans.getBoundingClientRect().top + window.scrollY;
     if (reduce) { window.scrollTo(0, top); return; }
