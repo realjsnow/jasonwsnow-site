@@ -77,6 +77,10 @@
   .intro .proof { margin-top: 20px; max-width: 30ch; font-weight: 300; font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
   .intro .proof mark { background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%); color: inherit; padding: 0 0.08em; margin: 0 -0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .intro .proof span { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--mute); margin-top: 8px; }
+  /* a pen arrow from the copy to the card; on phones it drops in from above the card */
+  .offer { position: relative; }
+  .offer .arrow { position: absolute; right: 100%; margin-right: 12px; top: 22%; width: clamp(96px, 10vw, 150px); height: auto; opacity: 0.8; transform: rotate(6deg); pointer-events: none; }
+  @media (max-width: 1100px) and (min-width: 861px) { .offer .arrow { display: none; } }
   .offer { background: var(--yellow); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 16px; align-items: center; text-decoration: none; }
   .offer img { grid-row: 1 / 4; width: 64px; height: 80px; object-fit: cover; object-position: 50% 20%; border-radius: 6px; }
   .offer b { font-weight: 500; font-size: 1.1rem; letter-spacing: -0.01em; line-height: 1.15; }
@@ -87,7 +91,13 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px var(--pad) 22px; }
   .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; transition: background 0.25s, border-color 0.25s; }
   .chip:hover { border-color: var(--ink); }
-  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip { position: relative; }
+  .chip[aria-pressed="true"] { background: var(--yellow); border-color: transparent; }
+  .chip .ring { position: absolute; left: -7px; top: -6px; width: calc(100% + 14px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+  .chip .ring path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 420; stroke-dashoffset: 420; opacity: 0; }
+  .chip[aria-pressed="true"] .ring path { animation: ring-draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  @keyframes ring-draw { from { stroke-dashoffset: 420; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .chip[aria-pressed="true"] .ring path { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 
   /* The wall. Each print develops out of yellow on load. */
   .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 var(--pad); grid-auto-flow: dense; scroll-margin-top: 140px; } /* links land with the filter buttons in view */
@@ -220,7 +230,7 @@
   .send-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
 
   /* Footer: one block of the page's yellow */
-  .foot { background: var(--yellow); padding: clamp(36px, 4.6vw, 72px) var(--pad) 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(36px, 5vw, 76px) 40px; align-items: end; }
+  .foot { background: var(--yellow); padding: clamp(36px, 4.6vw, 72px) var(--pad) 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 5vw, 76px) 40px; align-items: end; }
   .foot a { text-decoration: none; } .foot a:hover, .foot-base a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .foot-name { font-size: clamp(3.4rem, 9vw, 9rem); margin-left: -0.05em; letter-spacing: -0.045em; line-height: 0.9; }
   .foot-line { margin-top: clamp(16px, 1.8vw, 26px); max-width: 44ch; font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.4; text-wrap: pretty; }
@@ -280,6 +290,7 @@
     .rng .ink { left: auto; right: -4px; top: -8px; transform: none; height: 116px; max-width: 48%; opacity: 0.42; }
     .ink-q { position: absolute; right: 0; top: -14px; height: 78px; margin: 0; }
     .intro { gap: 16px; }
+    .offer .arrow { right: 10px; margin: 0; top: -58px; width: 72px; transform: rotate(68deg); opacity: 0.75; }
     .nudge { left: 10px; right: 10px; bottom: 10px; width: auto; }
     .two { grid-template-columns: 1fr; }
   }
@@ -330,7 +341,7 @@
       <p class="lede">Walk out with the best photo anyone has ever taken of you. One hour in a daylight studio, two retouched selects and the full edited series, proofs in two days. For casting sites, LinkedIn or print. Portraits, events and product too.</p>
       <p class="proof">&ldquo;<mark>Jason takes the best head shots in Las&nbsp;Vegas.</mark>&rdquo; <span>Rebecca Onkoski, casting director</span></p>
     </div>
-    <a class="offer" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">
+    <a class="offer" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener"><img class="arrow" src="/assets/ink-arrow.png" alt="" width="420" height="146" decoding="async">
       <img src="/assets/las-vegas-actor-headshot-jason-snow-02-800.jpg" alt="">
       <b>Headshots, one hour in the studio</b>
       <span>Actor, corporate or LinkedIn. Two retouched selects and the full edited series. Proofs in two days.</span>
@@ -533,14 +544,9 @@
       <p class="foot-name light">Jason Snow</p>
       <p class="foot-line">Headshots, portraits, events and product photos. Las Vegas, Nevada, in the studio and on location.</p>
     </div>
-    <nav class="foot-links" aria-label="Book and follow">
-      <a href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a>
-      <a href="#book">Request dates</a>
-      <a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a>
-    </nav>
     <div class="foot-base">
       <p>Here for the video work or the acting side? <a href="/">Start from the home page.</a></p>
-      <p><a class="totop" href="#top">Back to top</a><a href="/privacy/">Privacy</a><span>&copy; Jason Snow</span></p>
+      <p><a class="totop" href="#top">Back to top</a><a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a><a href="/privacy/">Privacy</a><span>&copy; Jason Snow</span></p>
     </div>
   </footer>
 
@@ -578,6 +584,7 @@
     });
 
     // Filters
+    document.querySelectorAll(".chip").forEach(function (c) { c.insertAdjacentHTML("beforeend", '<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M54 3C82 2 98 11 97 21c-1 11-24 17-48 16C23 37 2 31 3 20 4 9 27 1 53 2c27 2 45 9 44 19-1 8-16 13-30 15"/></svg>'); });
     document.querySelectorAll(".chip").forEach(function (c) {
       c.addEventListener("click", function () {
         document.querySelectorAll(".chip").forEach(function (o) { o.setAttribute("aria-pressed", o === c); });
