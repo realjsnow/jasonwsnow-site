@@ -106,7 +106,7 @@
   .tile.media::before { content: "Play"; position: absolute; top: 16px; right: 18px; z-index: 1; font-weight: 800; font-stretch: 78%; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 2px; border-bottom: 2px solid var(--fg); opacity: 0; transform: translateY(-4px); transition: opacity 0.3s, transform 0.3s var(--ease); }
   .tile.media:hover::before, .tile.media:focus-visible::before { opacity: 1; transform: none; }
   .also { margin-top: 22px; font-size: 15px; color: var(--dim); max-width: 70ch; }
-  .player { border: 0; padding: 0; background: var(--ink); color: var(--fg); width: min(1200px, 94vw); max-width: none; border-radius: 10px; overflow: hidden; }
+  .player { border: 0; margin: auto; padding: 0; background: var(--ink); color: var(--fg); width: min(1200px, 94vw, calc((100vh - 100px) * 16 / 9)); max-width: none; max-height: none; border-radius: 10px; overflow: hidden; }
   .player::backdrop { background: rgba(0,0,0,0.82); }
   .player-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; }
   .player-bar b { font-stretch: 72%; font-weight: 900; font-size: 20px; letter-spacing: -0.01em; }
@@ -114,7 +114,7 @@
   .player-close:hover { color: var(--blue2); }
   .player-frame { aspect-ratio: 16 / 9; background: #000; }
   .player-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
-  .player.vertical { width: min(520px, 94vw); }
+  .player.vertical { width: min(520px, 94vw, calc((100vh - 100px) * 9 / 16)); }
   .player.vertical .player-frame { aspect-ratio: 9 / 16; }
   .tile.alt { background: var(--blue2); }
   .tile.pale { background: var(--paper); color: var(--ink); }
@@ -123,7 +123,7 @@
   .tile:hover img, .tile:hover video { transform: scale(1.04); }
   .tile b { font-stretch: 72%; font-weight: 900; font-size: clamp(1.9rem, 3.4vw, 3.4rem); line-height: 0.92; letter-spacing: -0.015em; }
   .tile span { display: block; margin-top: 8px; font-size: 14px; font-weight: 500; opacity: 0.85; }
-  .tile.wide { grid-column: span 2; aspect-ratio: auto; }
+  .tile.wide { grid-column: span 2; grid-row: span 2; } /* keeps its 16:10: that height sets the first two rows */
   .tile.wide b { font-size: clamp(2.6rem, 5vw, 5.2rem); }
 
 
@@ -182,8 +182,8 @@
     .tile { padding: 12px 12px; }
     .tile b { font-size: clamp(1.3rem, 6.4vw, 2rem); }
     .tile span { font-size: 12px; }
-    .tile.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
-    .tile.m-wide { grid-column: span 2; }
+    .tile.wide { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+    .tile.m-wide { grid-column: span 2; } .tile.pale.m-wide b { font-size: 2.6rem; }
     .tile.tall { grid-row: span 2; }
     .tile.media::before, .tile.media::after { display: none; }
     .tile.media { aspect-ratio: auto; padding: 0; justify-content: flex-start; }
@@ -323,7 +323,7 @@
           <video muted loop playsinline preload="none" poster="/assets/work-masterkims.jpg" aria-hidden="true" data-loop="/assets/work-masterkims.mp4"></video>
           <b>Master Kim's</b><span>Restaurant commercial. On the crew and in the cast.</span>
         </button>
-        <a class="tile pale wide" href="https://instagram.com/realjsnow" target="_blank" rel="noopener"><b>@realjsnow</b><span>Reels and TikToks for an audience of 100K.</span></a>
+        <a class="tile pale m-wide" href="https://instagram.com/realjsnow" target="_blank" rel="noopener"><b>@realjsnow</b><span>Reels and TikToks for an audience of 100K.</span></a>
       </div>
       <p class="also">Also shot or cut for Uber, Delta, Discovery Channel, TRAK Machine Tools, XGIMI, Neutonic and AMP.</p>
     </section>
