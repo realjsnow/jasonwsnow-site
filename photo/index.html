@@ -293,6 +293,7 @@
     .ink-q { position: absolute; right: 0; top: -14px; height: 78px; margin: 0; }
     .intro { gap: 16px; }
     .offer .arrow { right: 10px; margin: 0; top: -58px; width: 72px; transform: rotate(68deg); opacity: 0.75; }
+    html[data-ad]:not([data-ad="portrait"]) .offer .arrow { display: none; } /* no quote above the card there, so it would cross the text */
     .nudge { left: 10px; right: 10px; bottom: 10px; width: auto; }
     .two { grid-template-columns: 1fr; }
   }
@@ -360,13 +361,13 @@
       realestate: ["Real estate photography in Las Vegas.", "Homes photographed inside and out, ready for the listing.", "Real estate", "/assets/real-estate-photography-home-exterior-800.jpg", "Homes, inside and out"]
     };
     var k = new URLSearchParams(location.search).get("k"), a = Object.prototype.hasOwnProperty.call(A, k) && A[k]; if (!a) return;
-    var i = document.querySelector(".intro"), o = i.querySelector(".offer"), c = i.querySelector(".calls .btn"), h = document.querySelector(".top .btn");
+    var i = document.querySelector(".intro"), o = i.querySelector(".offer"), h = document.querySelector(".top .btn");
     document.documentElement.dataset.ad = k;
     i.querySelector("h1").textContent = a[0]; i.querySelector(".lede").textContent = a[1];
     if (k !== "portrait") i.querySelector(".proof").hidden = true;
-    [o, c, h].forEach(function (l) { l.href = "#book"; l.removeAttribute("target"); l.dataset.ask = a[2]; });
-    c.textContent = h.textContent = "Request dates"; o.querySelector(".btn").textContent = "Request dates";
-    o.querySelector("img").src = a[3]; o.querySelector("b").textContent = a[4]; o.querySelector("span:not(.btn)").textContent = "Tell me what you need and roughly when. I'll come back with dates and a price.";
+    [o, h].forEach(function (l) { l.href = "#book"; l.removeAttribute("target"); l.dataset.ask = a[2]; });
+    h.textContent = "Request dates"; o.querySelector(".btn").textContent = "Request dates";
+    o.querySelector("img:not(.arrow)").src = a[3]; o.querySelector("b").textContent = a[4]; o.querySelector("span:not(.btn)").textContent = "Tell me what you need and roughly when. I'll come back with dates and a price.";
   })();
   </script>
 
