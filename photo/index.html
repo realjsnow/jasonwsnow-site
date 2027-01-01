@@ -85,7 +85,7 @@
   .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
   /* The wall. Each print develops out of yellow on load. */
-  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 var(--pad); grid-auto-flow: dense; }
+  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 var(--pad); grid-auto-flow: dense; scroll-margin-top: 140px; } /* links land with the filter buttons in view */
   .ph { position: relative; display: block; width: 100%; align-self: start; }
   .ph.hide { display: none; } /* gone at once: fading an absolute tile out made it swell to the full wall width */
   .ph .pic { display: block; position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 5; background: #f1f1ee; }
@@ -94,7 +94,7 @@
   .ph.wide { grid-column: span 2; }
   /* crops for files that are not 4:5 */
   .ph.crop-top .pic img { object-position: 50% 0; } .ph.crop-trak .pic img { object-position: 20% 50%; } .ph.crop-show .pic img { object-position: 36% 50%; }
-  .ph.crop-set .pic img { object-position: 50% 41%; } .ph.crop-player .pic img { object-position: 20% 50%; } .ph.crop-darts .pic img { object-position: 30.5% 50%; }
+  .ph.crop-player .pic img { object-position: 20% 50%; } .ph.crop-darts .pic img { object-position: 30.5% 50%; }
   .ph .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
   .ph .pic .y { filter: url(#yellow); opacity: 1; transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transform: translate(4px, 3px); }
   .wall.developed .ph .pic .y { opacity: 0; transform: none; transition-delay: var(--d, 0s); }
@@ -123,17 +123,16 @@
   .rev--pic { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 10vw, 148px); grid-template-rows: 1fr auto; gap: 20px 24px; }
   .rev--pic img { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
 
-  /* What I shoot: one picture per kind of work, each one a way in */
-  .range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .rng { position: relative; display: grid; gap: 12px; align-content: start; text-decoration: none; }
-  .rng .pic { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #f1f1ee; }
-  .rng .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
-  .rng:hover .pic img { transform: scale(1.035); }
-  .rng .tag { position: absolute; top: 10px; left: 10px; background: var(--yellow); border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 500; }
-  .rng b { display: block; font-weight: 500; font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.1; margin-bottom: 6px; }
-  .rng .txt > span { display: block; font-size: 14.5px; color: #444; }
-  .rng .go { display: inline-block; margin-top: 10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
-  .rng:hover .go { text-decoration-color: var(--ink); }
+  /* What I shoot: words only, the gallery above already shows the pictures. Each row books, or filters the gallery. */
+  .range { list-style: none; }
+  .rng { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.3fr) minmax(190px, auto); gap: 12px clamp(24px, 4vw, 64px); align-items: center; padding: clamp(22px, 2.6vw, 38px) 0; border-bottom: 1px solid var(--line); }
+  .rng:first-child { padding-top: 0; }
+  .rng h3 { font-weight: 300; font-size: clamp(1.7rem, 2.9vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+  .rng p { font-size: 15.5px; line-height: 1.45; color: #444; max-width: 52ch; }
+  .rng .act { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 15px; }
+  .rng .act a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
+  .rng .act .ask { font-weight: 500; }
+  .rng .act a:not(.btn):hover { text-decoration-color: var(--ink); }
   .contact .inl-link { display: inline-block; margin-top: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
   .contact .inl-link:hover { text-decoration-color: var(--ink); }
 
@@ -241,8 +240,9 @@
     .intro, .studio, .contact, .foot { grid-template-columns: minmax(0, 1fr); }
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 10px; }
     .reviews { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rev-side { grid-template-rows: auto; }
-    .range { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
-    .rng b { font-size: 1.1rem; }
+    .wall { scroll-margin-top: 180px; }
+    .rng { grid-template-columns: 1fr; padding: 26px 0; }
+    .rng .act { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 6px; }
     .intro { gap: 16px; }
     .nudge { left: 10px; right: 10px; bottom: 10px; width: auto; }
     .two { grid-template-columns: 1fr; }
@@ -325,7 +325,7 @@
       <button class="ph" data-f="portrait" data-src="/assets/las-vegas-actor-headshot-jason-snow-04.jpg" data-cap="Hon. Krystal Bradford, official portrait"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-04-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-04-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-04.jpg 1066w" sizes="(max-width: 860px) 50vw, 33vw" alt="Judge Krystal Bradford, official portrait"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-04-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-04-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-04.jpg 1066w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>Hon. K. Bradford</b><span>Official portrait</span></span></button>
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-03.jpg" data-cap="Isaac, actor"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-03-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-03-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-03.jpg 1066w" sizes="(max-width: 860px) 50vw, 33vw" alt="Isaac, actor headshot"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-03-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-03-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-03.jpg 1066w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>Isaac</b><span>Actor</span></span></button>
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-01.jpg" data-cap="Kellbi, actress"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-01.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="Kellbi, actress headshot"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-01.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>Kellbi</b><span>Actress</span></span></button>
-      <button class="ph wide crop-set" data-f="product" data-src="/assets/tossit-game-set-product-photography.jpg" data-cap="TOSSIT game set"><span class="pic"><img class="c" src="/assets/tossit-game-set-product-photography-800.jpg" srcset="/assets/tossit-game-set-product-photography-800.jpg 800w, /assets/tossit-game-set-product-photography.jpg 1800w" sizes="(max-width: 860px) 94vw, 45vw" alt="TOSSIT darts, box and bag on white, product photography"><img class="y" src="/assets/tossit-game-set-product-photography-800.jpg" srcset="/assets/tossit-game-set-product-photography-800.jpg 800w, /assets/tossit-game-set-product-photography.jpg 1800w" sizes="(max-width: 860px) 94vw, 45vw" alt="" aria-hidden="true"></span><span class="cap"><b>TOSSIT</b><span>Product</span></span></button>
+      <button class="ph wide" data-f="product" data-src="/assets/tossit-game-set-product-photography.jpg" data-cap="TOSSIT game set"><span class="pic"><img class="c" src="/assets/tossit-game-set-product-photography-tile-800.jpg" srcset="/assets/tossit-game-set-product-photography-tile-800.jpg 800w, /assets/tossit-game-set-product-photography-tile.jpg 1600w" sizes="(max-width: 860px) 94vw, 45vw" alt="TOSSIT darts, box and bag on white, product photography"><img class="y" src="/assets/tossit-game-set-product-photography-tile-800.jpg" srcset="/assets/tossit-game-set-product-photography-tile-800.jpg 800w, /assets/tossit-game-set-product-photography-tile.jpg 1600w" sizes="(max-width: 860px) 94vw, 45vw" alt="" aria-hidden="true"></span><span class="cap"><b>TOSSIT</b><span>Product</span></span></button>
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-09.jpg" data-cap="David, actor"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-09.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="David, actor headshot"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-09.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>David</b><span>Actor</span></span></button>
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-08.jpg" data-cap="Robert, actor"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-08.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="Robert, actor headshot"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-08.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>Robert</b><span>Actor</span></span></button>
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-10.jpg" data-cap="Courtney, headshot"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-10-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-10-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-10.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="Courtney, headshot by Jason Snow, Las Vegas"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-10-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-10-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-10.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>Courtney</b><span>Headshot</span></span></button>
@@ -365,24 +365,12 @@
 
     <section class="sec" id="range" aria-labelledby="h-range">
       <header class="sec-head"><h2 class="sec-title light" id="h-range">What I shoot</h2><span class="small mute">Headshots book online. Everything else, send a date.</span></header>
-      <div class="range">
-        <a class="rng" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">
-          <span class="pic"><img src="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg" alt="Actor headshot" loading="lazy"><span class="tag">Books online</span></span>
-          <span class="txt"><b>Actor headshots</b><span>An hour in the studio, chest up, the focus on your eyes and expression. Two retouched selects plus the full series, proofs within two days.</span><span class="go">Pick a time</span></span>
-        </a>
-        <a class="rng" href="#book">
-          <span class="pic"><img src="/assets/las-vegas-actor-headshot-jason-snow-04-800.jpg" alt="Official portrait" loading="lazy"></span>
-          <span class="txt"><b>Corporate portraits and teams</b><span>Executive, official and personal-brand portraits, or a whole team photographed in one visit, at the studio or your office.</span><span class="go">Request dates</span></span>
-        </a>
-        <a class="rng" href="#book">
-          <span class="pic"><img src="/assets/donny-osmond-battlebots-las-vegas-800.jpg" alt="Donny Osmond at the BattleBots Arena" loading="lazy"></span>
-          <span class="txt"><b>Events</b><span>Conferences, appearances and company events around Las Vegas. Hourly or full day, gallery within days.</span><span class="go">Request dates</span></span>
-        </a>
-        <a class="rng" href="#book">
-          <span class="pic"><img src="/assets/lifestyle-product-photography-800.jpg" alt="Product photography" loading="lazy"></span>
-          <span class="txt"><b>Product and brand</b><span>Lifestyle and campaign imagery styled to your spec, shot to a list and delivered ready for the store or the feed.</span><span class="go">Request dates</span></span>
-        </a>
-      </div>
+      <ul class="range">
+        <li class="rng"><h3>Actor headshots</h3><p>An hour in the studio, chest up, the focus on your eyes and expression. Two retouched selects plus the full series, proofs within two days.</p><div class="act"><a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Pick a time</a><a href="#wall" data-show="headshot">See headshots</a></div></li>
+        <li class="rng"><h3>Corporate portraits and teams</h3><p>Executive, official and personal-brand portraits, or a whole team photographed in one visit, at the studio or your office.</p><div class="act"><a class="ask" href="#book" data-ask="Corporate portraits">Request dates</a><a href="#wall" data-show="portrait">See portraits</a></div></li>
+        <li class="rng"><h3>Events</h3><p>Conferences, appearances and company events around Las Vegas. Hourly or full day, gallery within days.</p><div class="act"><a class="ask" href="#book" data-ask="Event">Request dates</a><a href="#wall" data-show="event">See events</a></div></li>
+        <li class="rng"><h3>Product and brand</h3><p>Lifestyle and campaign imagery styled to your spec, shot to a list and delivered ready for the store or the feed.</p><div class="act"><a class="ask" href="#book" data-ask="Brand or product">Request dates</a><a href="#wall" data-show="product">See product work</a></div></li>
+      </ul>
     </section>
 
     <section class="sec" id="studio" aria-labelledby="h-studio">
@@ -561,6 +549,9 @@
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
     }, { passive: true });
 
+    // What I shoot: "See events" filters the gallery on the way up, "Request dates" picks the matching kind in the form.
+    document.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { document.querySelector('.chip[data-f="' + a.dataset.show + '"]').click(); }); });
+    document.querySelectorAll("[data-ask]").forEach(function (a) { a.addEventListener("click", function () { document.querySelector('select[name="kind"]').value = a.dataset.ask; }); });
     // Ads: /photo/?k=headshot lands on the headshot filter. Clicks on the booking link and sent forms count as events in GoatCounter.
     var k = new URLSearchParams(location.search).get("k"), kc = k && document.querySelector('.chip[data-f="' + k + '"]');
     if (kc) kc.click();
