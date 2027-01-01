@@ -141,7 +141,10 @@
   .rev--lead figcaption { display: flex; align-items: flex-end; gap: 18px; } .rev--lead figcaption img { width: clamp(88px, 9vw, 132px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; } .rev--lead figcaption .who { color: inherit; }
   .rev--pic { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 10vw, 148px); grid-template-rows: 1fr auto; gap: 20px 24px; }
   .rev--pic img { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
-  .rev--wide { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 34px); margin-top: clamp(0px, 1vw, 14px); } .rev--wide blockquote { max-width: 34em; }
+  /* reviews past the first three: two columns, a lone one runs the full width */
+  .rev-all { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); margin-top: clamp(20px, 2.4vw, 34px); outline: none; } .rev-all[hidden] { display: none; }
+  .rev-all .rev { border-top: 1px solid var(--line); padding: clamp(20px, 2.4vw, 34px) 0; } .rev-all .rev:only-child { grid-column: 1 / -1; padding-bottom: 0; } .rev-all blockquote { max-width: 34em; }
+  #rev-box { padding-top: clamp(24px, 2.6vw, 36px); }
 
   /* What I shoot: words only, the gallery above already shows the pictures. Each row books, or filters the gallery. */
   .range { list-style: none; }
@@ -287,6 +290,7 @@
     .sec-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; }
     .intro, .studio, .contact, .foot { grid-template-columns: minmax(0, 1fr); }
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 10px; }
+    .rev-all { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
     .reviews { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rev-side { grid-template-rows: auto; }
     .wall { scroll-margin-top: 180px; }
     .rng { grid-template-columns: 1fr; padding: 26px 0; gap: 12px; } .rng .btn { margin-top: 6px; }
@@ -323,7 +327,7 @@
   .sent .word > span:first-child { animation: none; opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .sent .word > span { animation: none; } }
 </style>
-<noscript><style>.wall.short .ph { display: block !important; } .more { display: none; } .ph .pic .y { display: none; }</style></noscript>
+<noscript><style>.wall.short .ph { display: block !important; } .more { display: none; } .rev-all[hidden] { display: grid; } .ph .pic .y { display: none; }</style></noscript>
 <script data-goatcounter="https://jasonwsnow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -446,12 +450,16 @@
             <figcaption><b>David Malewicz</b><span>Las Vegas actor</span></figcaption>
           </figure>
         </div>
-        <figure class="rev rev--pic rev--wide">
+      </div>
+      <!-- More reviews: paste one <figure class="rev rev--pic"> per review in here. The button counts them. -->
+      <div class="rev-all" id="rev-all" tabindex="-1" hidden>
+        <figure class="rev rev--pic">
           <blockquote>“Jason was so easy to work with and the photos came out incredible! Make sure to book ahead of time as it can be hard to get an appointment.”</blockquote>
           <img src="/assets/las-vegas-actor-headshot-jason-snow-10-800.jpg" alt="Courtney's headshot by Jason Snow" loading="lazy" width="800" height="1000">
           <figcaption><b>Courtney</b><span>Headshot client</span></figcaption>
         </figure>
       </div>
+      <div class="more" id="rev-box"><button class="btn btn--line" type="button" id="rev-more" aria-controls="rev-all">Show all 4 reviews</button></div>
     </section>
 
     <section class="sec" id="range" aria-labelledby="h-range">
@@ -585,6 +593,10 @@
     requestAnimationFrame(function () { setTimeout(function () { wall.classList.add("developed"); }, 150); });
 
     // "All" opens on the first rows; the button, or any filter, shows the rest
+    // Reviews: the first three show, the rest open from the button
+    var revAll = document.getElementById("rev-all"), revMore = document.getElementById("rev-more");
+    revMore.textContent = "Show all " + document.querySelectorAll("#reviews .rev").length + " reviews";
+    revMore.addEventListener("click", function () { revAll.hidden = false; document.getElementById("rev-box").hidden = true; revAll.focus({ preventScroll: true }); });
     var opened = false, moreBox = document.getElementById("more-box"), more = document.getElementById("more");
     more.textContent = "Show all " + phs.length + " photos";
     more.addEventListener("click", function () {
