@@ -119,7 +119,7 @@
   .hosting { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
   .hosting .sec-head { display: block; margin-bottom: 0; }
   .hosting .lede { margin-top: 18px; }
-  .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 280px)); gap: 12px; }
+  .clips { display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); gap: 12px; }
   .clip { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; background: #1a1a1a; color: var(--fg); isolation: isolate; padding: 16px; width: 100%; text-align: left; }
   .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 0.7s var(--ease); }
   .clip:hover video { transform: scale(1.04); }
@@ -320,6 +320,7 @@
         <header class="sec-head"><h2 class="sec-title cond" id="h-hosting">Commercials and hosting</h2><p class="lede">Brand spots and social cuts. To camera, on the fly, sound on.</p></header>
         <div class="clips">
           <button class="clip" type="button" data-full="/assets/full-tossit-howto.mp4" data-ar="wide" data-cap="TOSSIT, how to play, 0:44" aria-label="Play: TOSSIT, how to play, 44 seconds"><video muted loop playsinline preload="none" poster="/assets/work-tossit-spot.jpg" data-loop="/assets/work-tossit-spot.mp4" aria-hidden="true" tabindex="-1"></video><span class="go">Play</span><b>TOSSIT</b><span>Brand spot, how to play, 0:44</span></button>
+          <button class="clip" type="button" data-full="/assets/full-masterkims.mp4" data-ar="wide" data-cap="Master Kim's Korean BBQ, commercial, 2:13" aria-label="Play: Master Kim's Korean BBQ, commercial, 2 minutes 13"><video muted loop playsinline preload="none" poster="/assets/work-masterkims-acting.jpg" data-loop="/assets/work-masterkims-acting.mp4" aria-hidden="true" tabindex="-1"></video><span class="go">Play</span><b>Master Kim's</b><span>Restaurant commercial, lead, 2:13</span></button>
           <button class="clip" type="button" data-full="/assets/full-host-battlebots.mp4" data-cap="BattleBots Destructathon, social cut, 1:48" aria-label="Play: BattleBots Destructathon, social cut, 1 minute 48"><video muted loop playsinline preload="none" poster="/assets/work-host-battlebots.jpg" data-loop="/assets/work-host-battlebots.mp4" aria-hidden="true" tabindex="-1"></video><span class="go">Play</span><b>BattleBots Destructathon</b><span>Social cut from the set, 1:48</span></button>
         </div>
       </div>
@@ -330,7 +331,7 @@
       <div class="looks">
         <button class="tile" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Headshot, 2026"><img src="/assets/jason-snow-headshot-1200.jpg" alt="Jason Snow, headshot" loading="lazy"><b>Headshot</b><span>2026</span></button>
         <button class="tile tight" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Close, 2026"><img src="/assets/jason-snow-headshot-1200.jpg" alt="Jason Snow, close" loading="lazy"><b>Close</b><span>2026</span></button>
-        <button class="tile low" type="button" data-src="/assets/jason-snow-headshot.jpg" data-cap="Three quarter, 2026"><img src="/assets/jason-snow-headshot-1200.jpg" alt="Jason Snow, three quarter" loading="lazy"><b>Three quarter</b><span>2026</span></button>
+        <button class="tile" type="button" data-src="/assets/jason-snow-denim.jpg" data-cap="On set, Master Kim's commercial"><img src="/assets/jason-snow-denim.jpg" alt="Jason Snow laughing at the table in a denim jacket, Master Kim's commercial" loading="lazy"><b>On set</b><span>Master Kim's commercial</span></button>
         <button class="tile" type="button" data-src="/assets/jason-snow-headshot-2025.jpg" data-cap="Headshot, 2025"><img src="/assets/jason-snow-headshot-2025-1200.jpg" alt="Jason Snow, 2025 headshot" loading="lazy"><b>Headshot</b><span>2025</span></button>
       </div>
       <p class="looks-note"><a href="/assets/jason-snow-headshot.jpg" download="Jason-Snow-Headshot.jpg">Download the headshot</a><span>2194 × 2743, print ready</span></p>
