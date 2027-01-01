@@ -84,7 +84,7 @@
 
   /* The wall. Each print develops out of yellow on load. */
   .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 var(--pad); grid-auto-flow: dense; }
-  .ph { position: relative; display: block; width: 100%; transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
+  .ph { position: relative; display: block; width: 100%; align-self: start; transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
   .ph.hide { opacity: 0; transform: scale(0.96); pointer-events: none; position: absolute; }
   .ph .pic { display: block; position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 5; background: #f1f1ee; }
   .ph.wide .pic { aspect-ratio: 3 / 2; }
