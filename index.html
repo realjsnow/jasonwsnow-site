@@ -94,9 +94,7 @@
   .flood { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--ink); clip-path: circle(0px at 50% 50%); }
 
   /* The answer opens under the opening: the full callout for that pick */
-  .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
-  .ans.in { grid-template-rows: 1fr; }
-  .ans > div { overflow: hidden; }
+  .ans { display: block; }
   /* Pill buttons: the dot floods the button */
   .ans .btn { --fg: #fff; --bar: var(--dot); --bar2: #fff; --fg2: var(--dot); position: relative; display: inline-block; padding: 0 0 0.22em; margin-left: -0.02em; border: 0; border-radius: 0; background: none; font-weight: 900; font-stretch: 78%; font-size: clamp(1.7rem, 2.7vw, 2.7rem); letter-spacing: -0.025em; text-transform: uppercase; line-height: 1; text-decoration: none; color: var(--fg); cursor: pointer; transition: color 0.35s var(--ease); }
   .ans .btn::before, .ans .btn::after { content: ""; position: absolute; left: 0.02em; right: 0; bottom: 0; height: 0.14em; background: var(--bar); }
@@ -118,7 +116,15 @@
   .ans .peek-about p { max-width: 56ch; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.5; color: #d4d4d4; }
   .ans .peek-about .inl { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--c3); }
   .ans .peek-about .inl:hover, .ans .peek-about .inl:focus-visible { color: var(--c3); }
-  .ans .acts { display: grid; gap: 16px; align-content: start; justify-items: start; justify-self: end; }
+  .ans .peek-about .txt { display: grid; gap: 26px; align-content: start; }
+  .ans .acts { display: grid; gap: 16px; align-content: start; justify-items: start; }
+  .ans .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: start; }
+  .ans .duo figure { margin: 0; }
+  .ans .duo .pic { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #161616; }
+  .ans .duo img, .ans .duo video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
+  .ans .duo figure:hover img, .ans .duo figure:hover video { transform: scale(1.03); }
+  .ans .duo figcaption { font-size: 12px; padding: 8px 2px 0; display: flex; justify-content: space-between; gap: 8px; color: #8a8a86; }
+  .ans .duo figcaption b { color: #fff; font-weight: 600; }
   .ans .acts .btn { font-size: clamp(1.3rem, 1.8vw, 1.8rem); --bar: var(--c3); --bar2: #fff; --fg2: var(--c3); }
   .ans .wall { grid-column: 1 / -1; border-top: 1px solid #2a2a2a; padding-top: 28px; }
   .ans .wall ul { --n: 7; --g: 28px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 26px var(--g); align-items: center; }
@@ -168,12 +174,11 @@
     .head { width: 112px; height: 112px; }
     .say h1, .say p { max-width: none; }
     .picks .row:first-child { margin-top: 28px; }
-    .picks .row.links { margin-top: 32px; }
     .big { font-size: 22vw; font-stretch: 88%; letter-spacing: -0.035em; }
 
     .ans .peek { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 22px; }
     .ans .cform { justify-self: start; max-width: 100%; }
-    .ans .acts { justify-self: start; }
+    .ans .duo figcaption { flex-direction: column; gap: 2px; }
     .ans .wall ul { --n: 3; --g: 18px; gap: 18px var(--g); } .ans .wall li { height: 32px; } .ans .wall img { max-height: 24px; } .ans .wall .l-money2020 img, .ans .wall .l-ericroy img, .ans .wall .l-masterkims img, .ans .wall .l-rubrik img, .ans .wall .l-vinfast img, .ans .wall .l-bdc img { max-height: 30px; }
     .ans .foot { flex-direction: column; align-items: flex-start; }
   }
@@ -195,21 +200,24 @@
         <div class="row"><a class="big" href="/photo/" data-k="photo"><span class="ftg-box" aria-hidden="true"><span class="ftg slides"><img src="/assets/travel-photography-prague-street-800.jpg" srcset="/assets/travel-photography-prague-street-800.jpg 800w, /assets/travel-photography-prague-street.jpg 1066w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:0"><img src="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-01.jpg 1280w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:1"><img src="/assets/lifestyle-product-photography-800.jpg" srcset="/assets/lifestyle-product-photography-800.jpg 800w, /assets/lifestyle-product-photography.jpg 1069w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:2"><img src="/assets/las-vegas-actor-headshot-jason-snow-05-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-05-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-05.jpg 1280w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:3"><img src="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-08.jpg 1280w" sizes="(max-width: 860px) 100vw, 60vw" alt="" style="--n:4"></span></span><span class="ink">Photos</span><span class="vh">, the photography portfolio</span></a></div>
         <div class="row"><a class="big" href="/acting/" data-k="acting"><span class="ftg-box" aria-hidden="true"><video class="ftg" muted loop playsinline autoplay poster="/assets/clip-acting.jpg" aria-hidden="true" tabindex="-1"><source src="/assets/clip-acting.mp4" type="video/mp4"></video></span><span class="ink">Acting</span><span class="vh">, the acting portfolio</span></a></div>
         <p class="what">Pick <b>Videos</b> for the production work: brand spots, conference coverage and social content. <b>Photos</b> for headshots, portraits, events and product. <b>Acting</b> for me on camera: the reel, resume and credits.</p>
-        <div class="row links"><a class="big small" href="#pk-about" data-k="about" aria-pressed="false">More about me</a><a class="big small" href="#pk-contact" data-k="contact" aria-pressed="false">Contact me</a></div>
       </div>
     </div>
   </section>
 
-  <div class="ans" id="ans" aria-live="polite"><div id="ans-wrap">
-  <section class="panel" id="pk-about" hidden>
+  <div class="ans" id="ans"><div id="ans-wrap">
+  <section class="panel" id="pk-about">
     <div class="peek peek-about">
       <h2>Same person, both sides of the camera.</h2>
-      <div>
+      <div class="txt">
         <p>I'm Jason Snow, an actor, director, videographer and photographer in Las Vegas. Ten years in production: on camera for Uber, Discovery Channel and a Barry Manilow Christmas special, behind it for Delta, BattleBots and Money 20/20, and in the studio for a lot of actors who needed a <a class="inl" href="/photo/">headshot</a> that looks like them. I also wrote, directed and shot a short film, <a class="inl" href="https://theprodrome.com" target="_blank" rel="noopener">Prodrome</a>.</p>
-      </div>
-      <div class="acts">
+        <div class="acts">
         <a class="btn" href="/photo/">Book headshots</a>
         <a class="btn open-contact" href="#pk-contact">Contact me</a>
+        </div>
+      </div>
+      <div class="duo">
+        <figure><div class="pic"><video class="roll" muted loop playsinline preload="none" poster="/assets/about-prodrome.jpg" data-loop="/assets/about-prodrome.mp4" aria-label="A scene from Prodrome, the short film Jason Snow wrote, directed and shot"></video></div><figcaption><b>Wrote, directed, shot</b><span>Prodrome</span></figcaption></figure>
+        <figure><div class="pic"><img src="/assets/about-battlebots.jpg" alt="Cast and crew on the BattleBots set in Las Vegas" loading="lazy"></div><figcaption><b>On set</b><span>BattleBots, Las Vegas</span></figcaption></figure>
       </div>
       <div class="wall" aria-label="Clients"><ul>
         <li class="l-uber"><img src="/assets/logo-uber.svg" alt="Uber" loading="lazy"></li>
@@ -233,20 +241,9 @@
         <li class="l-blackhat"><img src="/assets/logo-blackhat.svg" alt="Black Hat" loading="lazy"></li>
         <li class="l-trak"><img src="/assets/logo-trak.svg" alt="Trak" loading="lazy"></li>
       </ul></div>
-      <div class="foot">
-        <nav aria-label="Jason Snow elsewhere">
-          <a href="https://www.imdb.com/name/nm17354321/" target="_blank" rel="noopener">IMDb</a>
-          <a href="https://www.backstage.com/u/jason-w-snow/" target="_blank" rel="noopener">Backstage</a>
-          <a href="https://resumes.actorsaccess.com/jasonsnow" target="_blank" rel="noopener">Actors Access</a>
-          <a href="https://instagram.com/realjsnow" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://tiktok.com/@realjsnow" target="_blank" rel="noopener">TikTok</a>
-          <a href="https://youtube.com/@realjsnow" target="_blank" rel="noopener">YouTube</a>
-        </nav>
-        <a class="totop" href="#top">Back to top</a>
-      </div>
     </div>
   </section>
-  <section class="panel" id="pk-contact" hidden>
+  <section class="panel" id="pk-contact">
     <div class="peek peek-contact">
       <div>
         <h2>Get in touch.</h2>
@@ -310,16 +307,16 @@
     picks.classList.add("in");
   })();
 
-  var ans = document.getElementById("ans"), wrap = document.getElementById("ans-wrap"), cur = null;
-  async function pick(k) {
-    picks.querySelectorAll(".big.small").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === k)); });
-    if (cur) { ans.classList.remove("in"); await wait(350); }
-    wrap.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "pk-" + k; if (!p.hidden) p.querySelectorAll("video[data-loop]").forEach(function (v) { if (!v.src) v.src = v.dataset.loop; v.play().catch(function () {}); }); });
-    cur = k; ans.classList.add("in");
-    var top = ans.getBoundingClientRect().top + window.scrollY;
+  var wrap = document.getElementById("ans-wrap");
+  function pick(k) {
+    var top = document.getElementById("pk-" + k).getBoundingClientRect().top + window.scrollY;
     if (reduce) { window.scrollTo(0, top); return; }
-    await glide(top, 700);
-    if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top: top, behavior: "smooth" });
+    glide(top, 700);
+  }
+  var loops = document.querySelectorAll("#pk-about video[data-loop]");
+  if ("IntersectionObserver" in window && !reduce) {
+    var lio = new IntersectionObserver(function (es) { es.forEach(function (x) { var v = x.target; if (x.isIntersecting) { if (!v.src) v.src = v.dataset.loop; v.play().catch(function () {}); } else v.pause(); }); }, { rootMargin: "160px" });
+    loops.forEach(function (v) { lio.observe(v); });
   }
   function glide(to, ms) {
     var from = window.scrollY, t0 = performance.now();
@@ -374,7 +371,6 @@
     if (reduce || !box.animate) return done();
     var o = box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease", fill: "forwards" }); o.onfinish = function () { done(); o.cancel(); };
   });
-  picks.querySelectorAll(".big.small").forEach(function (b) { b.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); pick(b.dataset.k); }); });
   function leave(a, e) {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
     e.preventDefault();
