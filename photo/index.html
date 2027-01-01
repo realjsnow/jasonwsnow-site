@@ -141,6 +141,7 @@
   .rev--lead figcaption { display: flex; align-items: flex-end; gap: 18px; } .rev--lead figcaption img { width: clamp(88px, 9vw, 132px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; } .rev--lead figcaption .who { color: inherit; }
   .rev--pic { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 10vw, 148px); grid-template-rows: 1fr auto; gap: 20px 24px; }
   .rev--pic img { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .rev--wide { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 34px); margin-top: clamp(0px, 1vw, 14px); } .rev--wide blockquote { max-width: 34em; }
 
   /* What I shoot: words only, the gallery above already shows the pictures. Each row books, or filters the gallery. */
   .range { list-style: none; }
@@ -427,7 +428,7 @@
     <div class="more" id="more-box"><button class="btn btn--line" type="button" id="more">Show all 40 photos</button></div>
 
     <section class="sec" id="reviews" aria-labelledby="h-reviews">
-      <header class="sec-head"><h2 class="sec-title light" id="h-reviews">Reviews</h2><span class="small mute">From casting, agents and actors</span></header>
+      <header class="sec-head"><h2 class="sec-title light" id="h-reviews">Reviews</h2><span class="small mute">From casting, agents and clients</span></header>
       <div class="reviews">
         <figure class="rev rev--lead">
           <blockquote>“Jason takes the best head shots in Las Vegas. All my actors use him and many casting directors recommend him.”</blockquote>
@@ -445,6 +446,11 @@
             <figcaption><b>David Malewicz</b><span>Las Vegas actor</span></figcaption>
           </figure>
         </div>
+        <figure class="rev rev--pic rev--wide">
+          <blockquote>“Jason was so easy to work with and the photos came out incredible! Make sure to book ahead of time as it can be hard to get an appointment.”</blockquote>
+          <img src="/assets/las-vegas-actor-headshot-jason-snow-10-800.jpg" alt="Courtney's headshot by Jason Snow" loading="lazy" width="800" height="1000">
+          <figcaption><b>Courtney</b><span>Headshot client</span></figcaption>
+        </figure>
       </div>
     </section>
 
