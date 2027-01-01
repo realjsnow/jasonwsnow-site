@@ -129,6 +129,7 @@
   .vlb { position: fixed; inset: 0; z-index: 110; background: rgba(0,0,0,0.96); display: none; align-items: center; justify-content: center; padding: 56px var(--pad) 20px; color: var(--fg); }
   .vlb.open { display: flex; }
   .vlb video { height: 100%; max-height: calc(100vh - 76px); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 8px; background: #000; }
+  .vlb.wide video { height: auto; width: 100%; max-width: calc((100vh - 76px) * 16 / 9); aspect-ratio: 16 / 9; }
   .vlb .cap { position: absolute; left: var(--pad); top: 18px; font-size: 14px; color: var(--dim); }
   .vlb .x { position: absolute; top: 18px; right: var(--pad); font-size: 14px; font-weight: 600; }
 
@@ -225,11 +226,12 @@
     .skills { columns: 2; }
     .two { grid-template-columns: 1fr; }
     .hosting { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .clips { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+    .clips { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
     .clips::-webkit-scrollbar { display: none; }
     .clips .clip { flex: 0 0 64vw; scroll-snap-align: start; }
     .vlb { padding: 52px 10px 10px; }
     .vlb video { max-height: calc(100vh - 62px); }
+    .vlb.wide video { max-width: calc((100vh - 62px) * 16 / 9); }
     .lb { --wing: 10px; --foot: 64px; }
     .lb-stage img { max-height: calc(100% - 20px); }
     .lb-arrow, .lb-thumbs { display: none; }
@@ -313,8 +315,9 @@
   <main>
     <section class="sec on-ink" id="hosting" aria-labelledby="h-hosting">
       <div class="hosting">
-        <header class="sec-head"><h2 class="sec-title cond" id="h-hosting">Commercials and hosting</h2><p class="lede">Spots and social cuts. To camera, on the fly, sound on.</p></header>
+        <header class="sec-head"><h2 class="sec-title cond" id="h-hosting">Commercials and hosting</h2><p class="lede">Brand spots and social cuts. To camera, on the fly, sound on.</p></header>
         <div class="clips">
+          <button class="clip" type="button" data-full="/assets/full-tossit-howto.mp4" data-ar="wide" data-cap="TOSSIT, how to play, 0:44" aria-label="Play: TOSSIT, how to play, 44 seconds"><video muted loop playsinline preload="none" poster="/assets/work-tossit-spot.jpg" data-loop="/assets/work-tossit-spot.mp4" aria-hidden="true" tabindex="-1"></video><span class="go">Play</span><b>TOSSIT</b><span>Brand spot, how to play, 0:44</span></button>
           <button class="clip" type="button" data-full="/assets/full-host-battlebots.mp4" data-cap="BattleBots Destructathon, social cut, 1:48" aria-label="Play: BattleBots Destructathon, social cut, 1 minute 48"><video muted loop playsinline preload="none" poster="/assets/work-host-battlebots.jpg" data-loop="/assets/work-host-battlebots.mp4" aria-hidden="true" tabindex="-1"></video><span class="go">Play</span><b>BattleBots Destructathon</b><span>Social cut from the set, 1:48</span></button>
         </div>
       </div>
@@ -364,14 +367,16 @@
           <div class="credit-row"><span class="credit-title">Rocky Horror Pizza Show</span><span class="credit-role">Frank N' Furter</span><span class="credit-co">Pizza Bib</span></div>
           <div class="credit-row"><span class="credit-title">The Compton Manor</span><span class="credit-role">Supporting</span><span class="credit-co">Rebecca O'Konski</span></div>
         </div></div>
-        <div class="group"><div class="group-name">Commercial<span>7</span></div><div>
+        <div class="group"><div class="group-name">Commercial<span>9</span></div><div>
           <div class="credit-row"><span class="credit-title">Uber x Delta</span><span class="credit-role">Lead</span><span class="credit-co">Uber</span></div>
+          <div class="credit-row"><span class="credit-title">Bellagio</span><span class="credit-role">Actor</span><span class="credit-co">Las Vegas</span></div>
+          <div class="credit-row"><span class="credit-title">Rubrik AI</span><span class="credit-role">Brand spokesperson</span><span class="credit-co">Rubrik</span></div>
           <div class="credit-row"><span class="credit-title">Horizon S Projectors</span><span class="credit-role">Model and actor</span><span class="credit-co">Dir. XGIMI</span></div>
           <div class="credit-row"><span class="credit-title">Money 20/20 Conference</span><span class="credit-role">Host</span><span class="credit-co">Dir. Naomi Hartridge-Dawes</span></div>
           <div class="credit-row"><span class="credit-title">TOSSIT</span><span class="credit-role">Brand spokesperson</span><span class="credit-co">Dir. Javier Ruedes</span></div>
           <div class="credit-row"><span class="credit-title">Master Kim's Korean BBQ</span><span class="credit-role">Lead</span><span class="credit-co">Dir. Kim Dejong</span></div>
           <div class="credit-row"><span class="credit-title">Eric Roy Law Firm</span><span class="credit-role">Lead</span><span class="credit-co">Dir. James Farra</span></div>
-          <div class="credit-row"><span class="credit-title">Neutonic</span><span class="credit-role">Lead</span><span class="credit-co">Dir. Jacob Jades</span></div>
+          <div class="credit-row"><span class="credit-title">Neutonic</span><span class="credit-role">Actor</span><span class="credit-co">Dir. Jacob Jades</span></div>
         </div></div>
         <div class="group"><div class="group-name">Social<span>2</span></div><div>
           <div class="credit-row"><span class="credit-title">AMP with Kai Cenat</span><span class="credit-role">Supporting</span><span class="credit-co">Dir. AMP</span></div>
@@ -450,7 +455,7 @@
       rolls.forEach(function (v) { io.observe(v); });
     }
     function vopen(b) {
-      opener = b; vcap.textContent = b.dataset.cap; vv.src = b.dataset.full;
+      opener = b; vcap.textContent = b.dataset.cap; vv.src = b.dataset.full; vlb.classList.toggle("wide", b.dataset.ar === "wide");
       vlb.classList.add("open"); document.body.style.overflow = "hidden"; vv.play().catch(function () {}); vx.focus();
       if (history.pushState) { history.pushState({ vlb: 1 }, ""); vpushed = true; }
     }
