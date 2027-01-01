@@ -54,9 +54,15 @@
   .top-links { display: flex; gap: 22px; align-items: center; }
   .top-links a:not(.btn) { text-decoration: none; font-size: 14px; } .top-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
 
-  .intro { padding: clamp(28px, 4vw, 56px) var(--pad) 18px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; }
-  .intro h1 { font-size: clamp(2rem, 4.6vw, 4.6rem); max-width: 16ch; }
-  .intro p { color: var(--mute); font-size: 15.5px; max-width: 40ch; }
+  /* Intro: the work starts inside the first screen, the headshot offer sits beside the headline */
+  .intro { padding: clamp(22px, 3vw, 40px) var(--pad) 8px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr); gap: 18px 40px; align-items: end; }
+  .intro h1 { font-size: clamp(1.9rem, 3.6vw, 3.6rem); max-width: 18ch; }
+  .intro .lede { color: var(--mute); font-size: 15.5px; max-width: 44ch; margin-top: 12px; }
+  .offer { background: var(--yellow); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 16px; align-items: center; text-decoration: none; }
+  .offer img { grid-row: 1 / 4; width: 64px; height: 80px; object-fit: cover; object-position: 50% 20%; border-radius: 6px; }
+  .offer b { font-weight: 500; font-size: 1.1rem; letter-spacing: -0.01em; line-height: 1.15; }
+  .offer span { font-size: 14px; line-height: 1.4; color: rgba(0,0,0,0.68); }
+  .offer .btn { justify-self: start; margin-top: 8px; padding: 10px 16px 10px 12px; font-size: 14px; background: var(--ink); color: #fff; } .offer .btn::before { background: #fff; } .offer .btn:hover { color: var(--ink); }
 
   /* Filters */
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px var(--pad) 22px; }
@@ -84,24 +90,29 @@
   .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: clamp(22px, 3vw, 40px); }
   .sec-title { font-size: clamp(2rem, 4.2vw, 4.2rem); }
 
-  /* Sessions: three columns on yellow */
-  .sessions { background: var(--yellow); border-radius: 14px; padding: clamp(24px, 3.6vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .session h3 { font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 10px; }
-  .session p { font-size: 15px; max-width: 34ch; }
-  .session ul { list-style: none; margin-top: 14px; border-top: 1px solid rgba(0,0,0,0.25); }
-  .session li { padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.25); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
-  .session li span:last-child { color: rgba(0,0,0,0.6); white-space: nowrap; }
-  .sessions .btn { background: var(--ink); color: #fff; } .sessions .btn::before { background: #fff; } .sessions .btn:hover { color: var(--ink); }
-  .contact .inl-link, .session .inl-link { display: inline-block; margin-top: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
-  .contact .inl-link:hover, .session .inl-link:hover { text-decoration-color: var(--ink); }
-  .sessions-note { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(0,0,0,0.25); padding-top: 18px; font-size: 14px; }
+  /* What I shoot: one picture per kind of work, each one a way in */
+  .range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .rng { position: relative; display: grid; gap: 12px; align-content: start; text-decoration: none; }
+  .rng .pic { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #f1f1ee; }
+  .rng .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+  .rng:hover .pic img { transform: scale(1.035); }
+  .rng .tag { position: absolute; top: 10px; left: 10px; background: var(--yellow); border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 500; }
+  .rng b { display: block; font-weight: 500; font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.1; margin-bottom: 6px; }
+  .rng .txt > span { display: block; font-size: 14.5px; color: #444; }
+  .rng .go { display: inline-block; margin-top: 10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
+  .rng:hover .go { text-decoration-color: var(--ink); }
+  .contact .inl-link { display: inline-block; margin-top: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); }
+  .contact .inl-link:hover { text-decoration-color: var(--ink); }
 
-  /* How a session goes */
-  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
-  .flow div { border-top: 1px solid var(--ink); padding-top: 14px; }
-  .flow div::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-size: 13px; color: var(--mute); margin-bottom: 28px; font-variant-numeric: tabular-nums; }
-  .flow h3 { font-weight: 500; font-size: 1.25rem; letter-spacing: -0.015em; margin-bottom: 6px; }
-  .flow p { font-size: 15px; color: #444; }
+  /* Nudge: one card, once a visit, after the first screen */
+  .nudge { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: min(380px, calc(100vw - 36px)); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.16); padding: 16px 16px 16px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; opacity: 0; transform: translateY(24px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+  .nudge.in { opacity: 1; transform: none; }
+  .nudge[hidden] { display: none; }
+  .nudge img { width: 64px; height: 80px; object-fit: cover; object-position: 50% 20%; border-radius: 6px; }
+  .nudge b { display: block; font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; margin: 2px 28px 4px 0; }
+  .nudge span { display: block; font-size: 14px; line-height: 1.4; color: #444; margin-bottom: 12px; }
+  .nudge .btn { padding: 10px 16px 10px 12px; font-size: 14px; }
+  .nudge-x { position: absolute; top: 4px; right: 6px; font-size: 24px; font-weight: 300; line-height: 1; padding: 6px 8px; color: var(--mute); } .nudge-x:hover { color: var(--ink); }
 
   /* Studio */
   .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: center; }
@@ -195,8 +206,10 @@
     .sec-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; }
     .intro, .studio, .contact, .foot { grid-template-columns: minmax(0, 1fr); }
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 10px; }
-    .sessions { grid-template-columns: minmax(0, 1fr); }
-    .flow { grid-template-columns: 1fr 1fr; }
+    .range { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+    .rng b { font-size: 1.1rem; }
+    .intro { gap: 16px; }
+    .nudge { left: 10px; right: 10px; bottom: 10px; width: auto; }
     .two { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -213,14 +226,22 @@
   <header class="top">
     <a class="wordmark" href="/" title="Back to the front door">Jason Snow <i>photographs</i></a>
     <nav class="top-links" aria-label="Page">
-      <a href="#wall">Gallery</a><a href="#sessions">Sessions</a><a href="#brands">Brands</a>
+      <a href="#wall">Gallery</a><a href="#range">Sessions</a><a href="#brands">Brands</a>
       <a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a>
     </nav>
   </header>
 
   <section class="intro">
-    <h1 class="light">Headshots, portraits, events and product.</h1>
-    <p>Most of my sessions are actor headshots, in a Las Vegas studio with natural light and strobe. The same eye goes on location for corporate portraits, team photos and events around the valley. Retouched selects sized for casting sites, LinkedIn or print.</p>
+    <div>
+      <h1 class="light">Headshots, portraits, events and product. Las Vegas.</h1>
+      <p class="lede">A daylight studio with strobes, and on location anywhere in the valley. Retouched selects sized for casting sites, LinkedIn or print.</p>
+    </div>
+    <a class="offer" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">
+      <img src="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg" alt="">
+      <b>Actor headshots, one hour in the studio</b>
+      <span>Two retouched selects and the full edited series. Proofs in two days.</span>
+      <span class="btn">Book a time</span>
+    </a>
   </section>
 
   <div class="chips" role="group" aria-label="Filter the gallery">
@@ -247,38 +268,28 @@
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-08.jpg" data-cap="Robert, actor"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-08.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="Robert, actor headshot"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-08-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-08.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>Robert</b><span>Actor</span></span></button>
       <button class="ph" data-f="headshot" data-src="/assets/las-vegas-actor-headshot-jason-snow-09.jpg" data-cap="David, actor"><span class="pic"><img class="c" src="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-09.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="David, actor headshot"><img class="y" src="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg" srcset="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg 800w, /assets/las-vegas-actor-headshot-jason-snow-09.jpg 1280w" sizes="(max-width: 860px) 50vw, 33vw" alt="" aria-hidden="true"></span><span class="cap"><b>David</b><span>Actor</span></span></button>
       <button class="ph" data-f="portrait" data-src="/assets/jason-snow-headshot.jpg" data-cap="Jason Snow, portrait"><span class="pic"><img class="c" src="/assets/jason-snow-headshot-1200.jpg" alt="Jason Snow, portrait"><img class="y" src="/assets/jason-snow-headshot-1200.jpg" alt="" aria-hidden="true"></span><span class="cap"><b>Jason</b><span>Portrait</span></span></button>
+      <!-- ingest: new cards land above this line -->
     </section>
 
-    <section class="sec" id="sessions" aria-labelledby="h-sessions">
-      <header class="sec-head"><h2 class="sec-title light" id="h-sessions">Sessions</h2><span class="small mute">Headshots book online. Everything else, send a date.</span></header>
-      <div class="sessions">
-        <div class="session">
-          <h3>Actor headshots</h3>
-          <p>An hour in the studio, chest up, the focus on your eyes and expression. Usually a full-length frame too when the light allows. Come makeup-ready with a change of clothes.</p>
-          <ul><li><span>Time</span><span>One hour</span></li><li><span>Retouched</span><span>Two of your choice</span></li><li><span>Plus</span><span>The full edited series, 10 to 25</span></li></ul>
-          <a class="inl-link" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Pick a time</a>
-        </div>
-        <div class="session">
-          <h3>Corporate portraits and teams</h3>
-          <p>Official, executive and personal-brand portraits, and whole teams photographed in one visit. In the studio, at your office, or somewhere that says what you do.</p>
-          <ul><li><span>Looks</span><span>1 to 2</span></li><li><span>Time</span><span>About an hour</span></li><li><span>Teams</span><span>Half-day on site</span></li></ul>
-        </div>
-        <div class="session">
-          <h3>Events and brands</h3>
-          <p>Conferences, appearances and company events around Las Vegas, and lifestyle or campaign imagery styled to your spec.</p>
-          <ul><li><span>Product</span><span>Per shot list</span></li><li><span>Events</span><span>Hourly or full day</span></li><li><span>Gallery</span><span>Within days</span></li></ul>
-        </div>
-        <div class="sessions-note"><span>Headshots book straight into the calendar. For teams, events and brands, send your date and I'll size the shoot to it.</span><a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a></div>
-      </div>
-    </section>
-
-    <section class="sec" id="how" aria-labelledby="h-how">
-      <header class="sec-head"><h2 class="sec-title light" id="h-how">How a session goes</h2></header>
-      <div class="flow">
-        <div><h3>Book</h3><p>Pick a date and tell me what the photos are for. I'll send a short guide on what to bring.</p></div>
-        <div><h3>Shoot</h3><p>We work through looks one at a time. You see frames as we go, so nothing is a surprise later.</p></div>
-        <div><h3>Choose</h3><p>A proof gallery lands within two days. You pick your selects; I'll flag the ones casting directors tend to like.</p></div>
-        <div><h3>Deliver</h3><p>Retouched finals, sized for web and print, in your inbox within the week.</p></div>
+    <section class="sec" id="range" aria-labelledby="h-range">
+      <header class="sec-head"><h2 class="sec-title light" id="h-range">What I shoot</h2><span class="small mute">Headshots book online. Everything else, send a date.</span></header>
+      <div class="range">
+        <a class="rng" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">
+          <span class="pic"><img src="/assets/las-vegas-actor-headshot-jason-snow-01-800.jpg" alt="Actor headshot" loading="lazy"><span class="tag">Books online</span></span>
+          <span class="txt"><b>Actor headshots</b><span>An hour in the studio, chest up, the focus on your eyes and expression. Two retouched selects plus the full series, proofs within two days.</span><span class="go">Pick a time</span></span>
+        </a>
+        <a class="rng" href="#book">
+          <span class="pic"><img src="/assets/las-vegas-actor-headshot-jason-snow-04-800.jpg" alt="Official portrait" loading="lazy"></span>
+          <span class="txt"><b>Corporate portraits and teams</b><span>Executive, official and personal-brand portraits, or a whole team photographed in one visit, at the studio or your office.</span><span class="go">Request dates</span></span>
+        </a>
+        <a class="rng" href="#book">
+          <span class="pic"><img src="/assets/donny-osmond-battlebots-las-vegas-800.jpg" alt="Donny Osmond at the BattleBots Arena" loading="lazy"></span>
+          <span class="txt"><b>Events</b><span>Conferences, appearances and company events around Las Vegas. Hourly or full day, gallery within days.</span><span class="go">Request dates</span></span>
+        </a>
+        <a class="rng" href="#book">
+          <span class="pic"><img src="/assets/lifestyle-product-photography-800.jpg" alt="Product photography" loading="lazy"></span>
+          <span class="txt"><b>Product and brand</b><span>Lifestyle and campaign imagery styled to your spec, shot to a list and delivered ready for the store or the feed.</span><span class="go">Request dates</span></span>
+        </a>
       </div>
     </section>
 
@@ -324,6 +335,7 @@
 
     <section class="sec faq" id="faq" aria-labelledby="h-faq">
       <header class="sec-head"><h2 class="sec-title light" id="h-faq">Questions</h2></header>
+      <details><summary>How does a session go?</summary><p>Pick a date and tell me what the photos are for; I'll send a short guide on what to bring. We work through looks one at a time and you see frames as we go. Proofs land within two days, you pick your selects, and retouched finals are in your inbox within the week.</p></details>
       <details><summary>How many photos do I get?</summary><p>For headshots, two fully retouched images of your choice, plus the whole edited series, usually 10 to 25 photos. Teams, events and brands are scoped per shoot.</p></details>
       <details><summary>How soon will I have them?</summary><p>Proofs within two days, retouched finals within the week. Need them for a submission tomorrow? Say so when you book and I'll turn one around the same day.</p></details>
       <details><summary>What does retouching include?</summary><p>Skin, stray hairs, lint and blemishes, done so you still look like you on the day you walk into the room. Nothing that changes your face.</p></details>
@@ -367,6 +379,12 @@
     </nav>
     <span class="copy">&copy; Jason Snow, Las Vegas, Nevada</span>
   </footer>
+
+  <aside class="nudge" id="nudge" hidden aria-label="Book headshots">
+    <img src="/assets/las-vegas-actor-headshot-jason-snow-09-800.jpg" alt="">
+    <div><b>Need headshots?</b><span>One hour in the studio, two retouched selects and the full series. Pick a time and you're booked.</span><a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book a time</a></div>
+    <button type="button" class="nudge-x" id="nudge-x" aria-label="Close">&times;</button>
+  </aside>
 
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-size photograph">
     <div class="lb-bar"><span class="n" id="lb-n"></span><button type="button" id="lb-close">Close</button></div>
@@ -452,6 +470,23 @@
       } catch (err) { st.textContent = "That didn't go through. Try again in a minute."; }
       btn.removeAttribute("disabled");
     });
+  })();
+
+  // Nudge: once a visit, after the first screen scrolls past or 14 seconds, never over the lightbox
+  (function () {
+    var n = document.getElementById("nudge"), key = "jws-nudge", shown = false, t;
+    try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+    function showIt() {
+      if (shown) return;
+      if (document.getElementById("lb").classList.contains("open")) { t = setTimeout(showIt, 4000); return; }
+      shown = true; n.hidden = false; requestAnimationFrame(function () { n.classList.add("in"); });
+      try { sessionStorage.setItem(key, "1"); } catch (e) {}
+    }
+    function hide() { n.classList.remove("in"); setTimeout(function () { n.hidden = true; }, 400); }
+    document.getElementById("nudge-x").addEventListener("click", hide);
+    n.querySelector(".btn").addEventListener("click", hide);
+    t = setTimeout(showIt, 14000);
+    addEventListener("scroll", function () { if (!shown && scrollY > innerHeight * 0.9) { clearTimeout(t); showIt(); } }, { passive: true });
   })();
 
   // Home: the page's own colour floods out from the wordmark, then the front door comes up under it
