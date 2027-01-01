@@ -269,7 +269,7 @@
   @keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
   .flood { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--yellow); clip-path: circle(0px at 50% 50%); }
   .botcheck { position: absolute; left: -9999px; }
-  @media (max-width: 430px) { .wordmark i { display: none; } }
+  @media (max-width: 860px) { .wordmark i span { display: none; } } /* phones: "photos" */
   @media (max-width: 860px) {
     .wall-logos { --n: 3; --g: 18px; gap: 26px var(--g); } .wall-logos li { height: 32px; }
     .lb { --wing: 10px; --foot: 64px; }
@@ -279,6 +279,8 @@
     .lb-cap button { visibility: visible; }
     .wordmark { white-space: nowrap; font-size: 16px; }
     .top .btn { padding: 11px 14px 11px 12px; font-size: 14px; white-space: nowrap; }
+    @media (max-width: 400px) { .wordmark { gap: 6px; } .top .btn { gap: 8px; padding: 11px 13px 11px 11px; } }
+    @media (max-width: 345px) { .wordmark i { display: none; } }
     .top-links a:not(.btn) { display: none; }
     .top-links { gap: 0; }
     .sec-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; }
@@ -328,7 +330,7 @@
   </svg>
 
   <header class="top">
-    <a class="wordmark" href="/" title="Back to the home page">Jason Snow <i>photographs</i></a>
+    <a class="wordmark" href="/" title="Back to the home page">Jason Snow <i>photo<span>graph</span>s</i></a>
     <nav class="top-links" aria-label="Page">
       <a href="#wall">Gallery</a><a href="#reviews">Reviews</a><a href="#range">What I shoot</a><a href="#brands">Brands</a><a href="#book">Book</a>
       <a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a>
