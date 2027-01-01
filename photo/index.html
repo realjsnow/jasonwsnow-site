@@ -451,7 +451,7 @@
           </figure>
         </div>
       </div>
-      <!-- More reviews: paste one <figure class="rev rev--pic"> per review in here. The button counts them. -->
+      <!-- More reviews: paste one <figure class="rev rev--pic"> per review in here. -->
       <div class="rev-all" id="rev-all" tabindex="-1" hidden>
         <figure class="rev rev--pic">
           <blockquote>“Jason was so easy to work with and the photos came out incredible! Make sure to book ahead of time as it can be hard to get an appointment.”</blockquote>
@@ -459,7 +459,7 @@
           <figcaption><b>Courtney</b><span>Headshot client</span></figcaption>
         </figure>
       </div>
-      <div class="more" id="rev-box"><button class="btn btn--line" type="button" id="rev-more" aria-controls="rev-all">Show all 4 reviews</button></div>
+      <div class="more" id="rev-box"><button class="btn btn--line" type="button" id="rev-more" aria-controls="rev-all">Show all reviews</button></div>
     </section>
 
     <section class="sec" id="range" aria-labelledby="h-range">
@@ -595,7 +595,6 @@
     // "All" opens on the first rows; the button, or any filter, shows the rest
     // Reviews: the first three show, the rest open from the button
     var revAll = document.getElementById("rev-all"), revMore = document.getElementById("rev-more");
-    revMore.textContent = "Show all " + document.querySelectorAll("#reviews .rev").length + " reviews";
     revMore.addEventListener("click", function () { revAll.hidden = false; document.getElementById("rev-box").hidden = true; revAll.focus({ preventScroll: true }); });
     var opened = false, moreBox = document.getElementById("more-box"), more = document.getElementById("more");
     more.textContent = "Show all " + phs.length + " photos";
