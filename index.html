@@ -149,6 +149,23 @@
   .ans .cform .botcheck { position: absolute; left: -9999px; }
   .ans .cform .btn { justify-self: start; --fg: #fff; --bar: #fff; --bar2: var(--c1); --fg2: #fff; font-size: clamp(1.4rem, 2vw, 2rem); }
   .ans .cstatus { margin: 0; font-size: 14px; min-height: 1.4em; }
+  /* Sending: the button's bar runs until the reply comes back */
+  .ans .cform.busy .btn { pointer-events: none; }
+  .ans .cform.busy .btn::after { animation: run 0.9s var(--ease) infinite; }
+  @keyframes run { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+  /* Sent: the three inks flood the panel from the button, then the word comes up with footage inside it, like the front door */
+  .ans .peek-contact { position: relative; }
+  .sent { position: absolute; inset: 0; z-index: 2; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 64px) var(--pad); color: #fff; }
+  .sent[hidden] { display: none; }
+  .sent:focus { outline: none; }
+  .sent .wash { position: absolute; inset: 0; background: var(--w); clip-path: circle(0px at 50% 50%); }
+  .sent .line { position: relative; overflow: hidden; }
+  .sent .big { --ink: #4f63ff; display: block; width: max-content; font-size: min(40vw, 62vh); }
+  .sent .big .ftg { opacity: 0.62; }
+  .sent .after { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 40px; margin-top: clamp(18px, 2.4vw, 32px); }
+  .sent .after p { margin: 0; font-size: clamp(1.05rem, 1.45vw, 1.4rem); line-height: 1.35; letter-spacing: -0.012em; font-weight: 500; overflow-wrap: anywhere; }
+  .sent .again { font: inherit; font-size: 15px; font-weight: 500; color: #bdbdbd; background: none; border: 0; padding: 10px 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .sent .again:hover, .sent .again:focus-visible { color: #fff; }
 
   @media (max-width: 860px) {
     .open { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: auto; min-height: 100svh; gap: 20px; align-items: start; padding-top: 22px; }
@@ -238,6 +255,11 @@
         <button type="submit" class="btn">Send message</button>
         <p class="cstatus" role="status" aria-live="polite"></p>
       </form>
+      <div class="sent" id="sent" tabindex="-1" role="group" aria-label="Message sent" hidden>
+        <i class="wash" style="--w:#ffb000"></i><i class="wash" style="--w:#ff2d8a"></i><i class="wash" style="--w:#2b3cf0"></i><i class="wash" style="--w:#000"></i>
+        <div class="line"><span class="big" aria-hidden="true"><span class="ftg-box"><video class="ftg" muted loop playsinline preload="none" poster="/assets/clip-acting.jpg" data-src="/assets/clip-acting.mp4" tabindex="-1"></video></span><span class="ink">Sent</span></span></div>
+        <div class="after"><p id="sent-p"></p><button type="button" class="again">Send another</button></div>
+      </div>
     </div>
   </section>
   </div></div>
@@ -295,13 +317,43 @@
     var st = f.querySelector(".cstatus"), btn = f.querySelector(".btn");
     if (!f.checkValidity()) { st.textContent = "Add your name, an email address and a message."; return; }
     var data = Object.fromEntries(new FormData(f).entries()); if (data.botcheck) return; delete data.botcheck;
-    btn.setAttribute("disabled", ""); st.textContent = "Sending…";
+    if (f.classList.contains("busy")) return; f.classList.add("busy"); btn.setAttribute("aria-disabled", "true"); st.textContent = "Sending…";
     try {
       var r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
       var out = await r.json();
-      if (out.success) { st.textContent = "Sent. I'll get back to you soon."; f.reset(); } else { st.textContent = "That didn't go through. Try again in a minute."; }
+      if (out.success) { st.textContent = ""; f.reset(); sent(f, btn, data.name); } else { st.textContent = "That didn't go through. Try again in a minute."; }
     } catch (err) { st.textContent = "That didn't go through. Try again in a minute."; }
-    btn.removeAttribute("disabled");
+    f.classList.remove("busy"); btn.removeAttribute("aria-disabled");
+  });
+  // Sent: three inks flood from the button, black closes over them, then SENT rises with footage inside
+  function sent(f, btn, name) {
+    var box = document.getElementById("sent"), word = box.querySelector(".big"), after = box.querySelector(".after"), v = box.querySelector("video");
+    var first = String(name || "").trim().split(/\s+/)[0].slice(0, 24);
+    var b = btn.getBoundingClientRect();
+    if (!v.src) v.src = v.dataset.src;
+    box.hidden = false; f.inert = true; f.previousElementSibling.inert = true;
+    document.getElementById("sent-p").textContent = (first ? "Thanks, " + first + "." : "Thanks.") + " I'll get back to you soon.";
+    box.focus({ preventScroll: true });
+    var washes = box.querySelectorAll(".wash");
+    if (reduce || !box.animate) { washes[3].style.clipPath = "none"; return; }
+    v.play().catch(function () {});
+    var r = box.getBoundingClientRect(), x = b.left + b.width / 2 - r.left, y = b.top + b.height / 2 - r.top;
+    var R = Math.ceil(Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y))), at = "px at " + x + "px " + y + "px)";
+    washes.forEach(function (w, i) { w.animate([{ clipPath: "circle(0" + at }, { clipPath: "circle(" + R + at }], { duration: 760, delay: i * 150, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "both" }); });
+    var rise = { duration: 850, delay: 820, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" };
+    word.animate([{ transform: "translateY(108%) skewY(5deg)", transformOrigin: "left bottom" }, { transform: "none", transformOrigin: "left bottom" }], rise);
+    // the word passes through the same three inks and settles on blue
+    word.querySelector(".ink").animate([{ color: "#ffb000" }, { color: "#ffb000", offset: 0.3 }, { color: "#ff2d8a", offset: 0.6 }, { color: "#4f63ff" }], { duration: 1900, delay: 820, fill: "backwards" });
+    after.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 1450, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "both" });
+    if (r.top < 0 || r.bottom > innerHeight) glide(window.scrollY + r.top + (r.height - innerHeight) / 2, 700);
+  }
+  document.querySelector("#sent .again").addEventListener("click", function () {
+    var box = document.getElementById("sent"), f = document.getElementById("cform");
+    f.inert = false; f.previousElementSibling.inert = false;
+    var done = function () { box.hidden = true; box.querySelector("video").pause(); box.getAnimations({ subtree: true }).forEach(function (a) { if (!(a instanceof CSSAnimation)) a.cancel(); }); };
+    f.elements.name.focus({ preventScroll: true });
+    if (reduce || !box.animate) return done();
+    var o = box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease", fill: "forwards" }); o.onfinish = function () { done(); o.cancel(); };
   });
   picks.querySelectorAll(".big.small").forEach(function (b) { b.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); pick(b.dataset.k); }); });
   function leave(a, e) {

@@ -113,6 +113,25 @@
   .looks-note { margin-top: 18px; color: var(--dim); font-size: 14px; display: flex; gap: 24px; flex-wrap: wrap; }
   .looks-note a { color: var(--fg); text-decoration: none; box-shadow: inset 0 -2px var(--mag); } .looks-note a:hover { color: var(--mag2); }
 
+  /* Hosting: vertical social cuts. Tiles loop muted once in view; click opens the full clip with sound */
+  #looks { border-top: 1px solid var(--line); }
+  .hosting { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .hosting .sec-head { display: block; margin-bottom: 0; }
+  .hosting .lede { margin-top: 18px; }
+  .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 280px)); gap: 12px; }
+  .clip { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; background: #1a1a1a; color: var(--fg); isolation: isolate; padding: 16px; width: 100%; text-align: left; }
+  .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 0.7s var(--ease); }
+  .clip:hover video { transform: scale(1.04); }
+  .clip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 62%, rgba(0,0,0,0.7)); }
+  .clip b { font-stretch: 72%; font-weight: 900; font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 0.92; letter-spacing: -0.015em; }
+  .clip span { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; opacity: 0.85; }
+  .clip .go { position: absolute; top: 14px; right: 16px; margin: 0; opacity: 1; font-weight: 800; font-stretch: 78%; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 2px; border-bottom: 2px solid var(--mag); }
+  .vlb { position: fixed; inset: 0; z-index: 110; background: rgba(0,0,0,0.96); display: none; align-items: center; justify-content: center; padding: 56px var(--pad) 20px; color: var(--fg); }
+  .vlb.open { display: flex; }
+  .vlb video { height: 100%; max-height: calc(100vh - 76px); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 8px; background: #000; }
+  .vlb .cap { position: absolute; left: var(--pad); top: 18px; font-size: 14px; color: var(--dim); }
+  .vlb .x { position: absolute; top: 18px; right: var(--pad); font-size: 14px; font-weight: 600; }
+
   /* Resume on paper, with the Backstage strip and the big profile links first */
   .resume-meta { display: grid; gap: 14px; }
   .resume-meta .cta { justify-self: start; }
@@ -205,6 +224,12 @@
     .credit-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .credit-title { grid-column: 1 / -1; }
     .skills { columns: 2; }
     .two { grid-template-columns: 1fr; }
+    .hosting { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .clips { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+    .clips::-webkit-scrollbar { display: none; }
+    .clips .clip { flex: 0 0 64vw; scroll-snap-align: start; }
+    .vlb { padding: 52px 10px 10px; }
+    .vlb video { max-height: calc(100vh - 62px); }
     .lb { --wing: 10px; --foot: 64px; }
     .lb-stage img { max-height: calc(100% - 20px); }
     .lb-arrow, .lb-thumbs { display: none; }
@@ -267,6 +292,15 @@
   </div>
 
   <main>
+    <section class="sec on-ink" id="hosting" aria-labelledby="h-hosting">
+      <div class="hosting">
+        <header class="sec-head"><h2 class="sec-title cond" id="h-hosting">Hosting</h2><p class="lede">Floor and backstage host for BattleBots Destructathon on Discovery Channel. Short cuts from the shoot, sound on.</p></header>
+        <div class="clips">
+          <button class="clip" type="button" data-full="/assets/full-host-battlebots.mp4" data-cap="BattleBots Destructathon, host, 1:48" aria-label="Play: BattleBots Destructathon, hosting, 1 minute 48"><video muted loop playsinline preload="none" poster="/assets/work-host-battlebots.jpg" data-loop="/assets/work-host-battlebots.mp4" aria-hidden="true" tabindex="-1"></video><span class="go">Play</span><b>BattleBots Destructathon</b><span>Host for Discovery Channel, 1:48</span></button>
+        </div>
+      </div>
+    </section>
+
     <section class="sec on-ink" id="looks" aria-labelledby="h-looks">
       <header class="sec-head"><h2 class="sec-title cond" id="h-looks">Looks</h2><p class="lede">The current headshot and more looks. Full size on click, print files on request.</p></header>
       <div class="looks">
@@ -369,6 +403,8 @@
     <span class="copy">&copy; Jason Snow, Las Vegas, Nevada</span>
   </footer>
 
+  <div class="vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Video"><span class="cap" id="vlb-cap"></span><button class="x" type="button" id="vlb-x">Close</button><video id="vlb-v" controls playsinline preload="none"></video></div>
+
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-size photograph">
     <div class="lb-bar"><span class="n" id="lb-n"></span><span class="actions"><a id="lb-dl" href="#" download>Download</a><button type="button" id="lb-close">Close</button></span></div>
     <button type="button" class="lb-arrow prev" id="lb-prev" aria-label="Previous">&larr;</button>
@@ -381,6 +417,32 @@
   </div>
 
 <script>
+  (function () {
+    // Hosting clips: the tile loop loads when it scrolls into view; the button opens the full clip with sound
+    var vlb = document.getElementById("vlb"), vv = document.getElementById("vlb-v"), vcap = document.getElementById("vlb-cap"), vx = document.getElementById("vlb-x"), opener = null, vpushed = false;
+    var rolls = document.querySelectorAll(".clip video[data-loop]");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.loop; v.play().catch(function () {}); } else if (v.src) { v.pause(); } }); }, { rootMargin: "160px" });
+      rolls.forEach(function (v) { io.observe(v); });
+    }
+    function vopen(b) {
+      opener = b; vcap.textContent = b.dataset.cap; vv.src = b.dataset.full;
+      vlb.classList.add("open"); document.body.style.overflow = "hidden"; vv.play().catch(function () {}); vx.focus();
+      if (history.pushState) { history.pushState({ vlb: 1 }, ""); vpushed = true; }
+    }
+    function vclose(fromPop) {
+      if (!vlb.classList.contains("open")) return;
+      vv.pause(); vv.removeAttribute("src"); vv.load();
+      vlb.classList.remove("open"); document.body.style.overflow = ""; if (opener) opener.focus();
+      if (vpushed && !fromPop) { vpushed = false; history.back(); } else { vpushed = false; }
+    }
+    document.querySelectorAll(".clip").forEach(function (b) { b.addEventListener("click", function () { vopen(b); }); });
+    vx.addEventListener("click", function () { vclose(); });
+    vlb.addEventListener("click", function (e) { if (e.target === vlb) vclose(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") vclose(); });
+    window.addEventListener("popstate", function () { if (vlb.classList.contains("open")) vclose(true); });
+  })();
+
   (function () {
     // Reel: the loop plays on load, the reel itself replaces it on click
     var frame = document.getElementById("frame");
