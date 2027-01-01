@@ -65,7 +65,9 @@
   .wordmark:hover::before, .wordmark:focus-visible::before { transform: translateX(-5px); }
   .wordmark i { font-style: normal; font-weight: 300; color: var(--mute); }
   .top-links { display: flex; gap: 22px; align-items: center; }
-  .top-links a:not(.btn) { text-decoration: none; font-size: 14px; } .top-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .top-links a:not(.btn) { text-decoration: none; font-size: 14px; padding: 2px 0; box-shadow: inset 0 0 var(--yellow); transition: box-shadow 0.35s var(--ease); } .top-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  /* the section on screen gets the same marker swipe as a hovered caption */
+  .top-links a[aria-current="true"] { box-shadow: inset 0 -0.5em var(--yellow); }
 
   /* Intro: the work starts inside the first screen, the headshot offer sits beside the headline */
   .intro { padding: clamp(22px, 3vw, 40px) var(--pad) 8px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr); gap: 18px 40px; align-items: end; }
@@ -317,7 +319,7 @@
   <header class="top">
     <a class="wordmark" href="/" title="Back to the home page">Jason Snow <i>photographs</i></a>
     <nav class="top-links" aria-label="Page">
-      <a href="#wall">Gallery</a><a href="#reviews">Reviews</a><a href="#range">Sessions</a><a href="#brands">Brands</a>
+      <a href="#wall">Gallery</a><a href="#reviews">Reviews</a><a href="#range">What I shoot</a><a href="#brands">Brands</a><a href="#book">Book</a>
       <a class="btn" href="https://fantastical.app/realjsnow/headshots-with-jason-snow" target="_blank" rel="noopener">Book headshots</a>
     </nav>
   </header>
@@ -538,7 +540,7 @@
     </nav>
     <div class="foot-base">
       <p>Here for the video work or the acting side? <a href="/">Start from the home page.</a></p>
-      <p><a href="/privacy/">Privacy</a><span>&copy; Jason Snow</span></p>
+      <p><a class="totop" href="#top">Back to top</a><a href="/privacy/">Privacy</a><span>&copy; Jason Snow</span></p>
     </div>
   </footer>
 
@@ -652,6 +654,18 @@
       try { if (window.adsConv && adsConv[name]) gtag("event", "conversion", { send_to: adsConv[name] }); } catch (e) {} }
     document.querySelectorAll('a[href="#book"]').forEach(function (a) { a.addEventListener("click", function () { hit("request-dates"); }); });
     document.querySelectorAll('a[href*="fantastical.app"]').forEach(function (a) { a.addEventListener("click", function () { hit("book-headshots"); }); });
+    // Top links: the section on screen is marked; the marker moves as you scroll
+    var links = Array.prototype.slice.call(document.querySelectorAll('.top-links a[href^="#"]'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    function markNav() {
+      var y = window.scrollY + window.innerHeight * 0.38, hit = -1;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) hit = i; });
+      if (window.scrollY < 80) hit = -1;
+      links.forEach(function (a, i) { if (i === hit) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }
+    window.addEventListener("scroll", markNav, { passive: true }); window.addEventListener("resize", markNav); markNav();
+    var tt = document.querySelector(".totop");
+    if (tt) tt.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
     var form = document.getElementById("contact-form"), st = document.getElementById("form-status");
     // Sent: inks flood from the button, the last one stays as the ground, then the word rises
     var box = document.getElementById("sent"), rm = matchMedia("(prefers-reduced-motion: reduce)");
